@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柏原の見解 ─ Rigetti｜FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
+<meta name="description" content="柏原の見解 ─ Rigetti。次に見る数字は2026年通期売上の会社見通し2000万ドルです。2027年3月3日の通期決算でC-DACシステムの検収と売上計上が第4四半期に入ったか、第4四半期売上が905万1000ドルへ届いたかを確認します。2028年半ばを目標とする300量子ビット超のシステムに向けた進捗開示…">
+<link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/company/rigetti.html">
+<meta property="og:site_name" content="FRONTIER LAB">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:title" content="柏原の見解 ─ Rigetti｜FRONTIER LAB">
+<meta property="og:description" content="柏原の見解 ─ Rigetti。次に見る数字は2026年通期売上の会社見通し2000万ドルです。2027年3月3日の通期決算でC-DACシステムの検収と売上計上が第4四半期に入ったか、第4四半期売上が905万1000ドルへ届いたかを確認します。2028年半ばを目標とする300量子ビット超のシステムに向けた進捗開示…">
+<meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/company/rigetti.html">
+<meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="柏原の見解 ─ Rigetti｜FRONTIER LAB">
+<meta name="twitter:description" content="柏原の見解 ─ Rigetti。次に見る数字は2026年通期売上の会社見通し2000万ドルです。2027年3月3日の通期決算でC-DACシステムの検収と売上計上が第4四半期に入ったか、第4四半期売上が905万1000ドルへ届いたかを確認します。2028年半ばを目標とする300量子ビット超のシステムに向けた進捗開示…">
+<meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
+.num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
+
+:root{--ink:#17242f;--sub:#5a7185;--line:#dfe8ef;--blue:#0a4d8c;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 28px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;gap:12px;padding:14px 28px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:16px;color:var(--ink);text-decoration:none}
+.brand .mk{width:24px;height:24px;color:var(--blue)} .brand .mk svg{width:100%;height:100%;display:block}
+header.top nav{margin-left:auto;display:flex;gap:24px;font-size:13px;color:var(--sub);font-weight:700}
+header.top nav a{color:var(--sub);text-decoration:none}
+.cohead{display:flex;align-items:center;gap:18px;margin:42px 0 4px}
+.clogo{width:64px;height:64px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:9px;overflow:hidden;flex:none;background:#fff}
+.clogo img{max-width:100%;max-height:100%}
+.clogo .mono{font-family:'Inter',sans-serif;font-weight:800;font-size:26px;color:#5b7a94}
+h1{font-family:'Shippori Mincho',serif;font-size:31px;font-weight:700;color:var(--navy);line-height:1.4}
+.dchip{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 13px;margin-top:6px}
+.dchip.ok{background:#e8f3fb;color:var(--blue);border:1px solid var(--line)}
+.dchip.est{background:#fdf6e3;color:#7a5b12;border:1px solid var(--gold)}
+h2.sec{font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;color:var(--navy);margin:40px 0 8px;padding-top:26px;border-top:1px solid var(--line)}
+p.body{font-size:14.5px;line-height:1.95;color:#33506b}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:20px 22px;font-size:13.5px;color:var(--sub);line-height:1.9}
+.numgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.numcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.numcard .nl{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.04em}
+.numcard .nv{font-family:'Inter',sans-serif;font-size:19px;font-weight:800;color:var(--navy);line-height:1.5;margin:4px 0 4px;font-variant-numeric:tabular-nums}
+.numcard .nn{font-size:13px;line-height:1.85;color:#33506b}
+.numcard .ns{font-size:12px;margin-top:6px}
+ul.slist{list-style:none;margin-top:4px}
+ul.slist li{font-size:14.5px;line-height:1.95;color:#33506b;padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative}
+ul.slist li:before{content:'';position:absolute;left:0;top:20px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.weakbox{background:#fdf6e3;border:1px solid var(--gold);border-radius:12px;padding:16px 20px;font-size:14.5px;line-height:1.95;color:#33506b}
+ul.srclist{list-style:none;margin-top:4px}
+ul.srclist li{font-size:13.5px;line-height:1.9;padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:620px){.numgrid{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:13.5px;padding:11px 24px;border-radius:999px;text-decoration:none}
+footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:60px}
+footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
+footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
+@media(max-width:620px){header.top nav{display:none}}
+</style>
+<style id="fl-mode">
+/* --- mode switch (M7) --- */
+.modebar{position:fixed;left:14px;bottom:14px;z-index:300;display:flex;gap:4px;background:rgba(13,34,54,.92);border-radius:999px;padding:4px;box-shadow:0 10px 30px rgba(13,34,54,.28)}
+.modebar button{border:0;background:transparent;color:#cfe3f2;font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.08em;padding:12px 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.modebar button.on{background:#fff;color:#0d2236}
+body.shoot .modebar{opacity:.45}
+body.shoot .modebar:hover{opacity:1}
+body.browse .flx{cursor:pointer}
+.flx .flxp.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.flx.open{box-shadow:0 0 0 2px #2f7fc4,0 14px 34px rgba(11,48,84,.13)}
+.flx .flxhint{display:none}
+body.browse .flx.ready .flxhint{display:block;font-size:11px;font-weight:800;color:#2f7fc4;margin-top:8px;letter-spacing:.06em;line-height:1.5}
+.flx.open .flxhint{display:none}
+body.browse .src{padding-bottom:78px}
+body.shoot .slide{padding-bottom:13vh}
+@media(min-width:900px){body.shoot .slide{padding-right:23vw}}
+body.shoot .src span:last-child{visibility:hidden}
+body.shoot .hero .hin{padding-bottom:25vh}
+body.shoot .hero .credit{display:none}
+@media(min-width:900px){body.shoot .hero .hin{max-width:920px}}
+@media print{.modebar{display:none}.flx .flxp.clamped{display:block;-webkit-line-clamp:unset;overflow:visible}.flx .flxhint{display:none}}
+</style>
+<style id="fl-pack">
+/* === FL PACK 2026-11-28: view presentation layer (staging proposal) === */
+.wrap{max-width:940px}
+p.body{font-size:15.5px}
+.numcard{border-radius:14px}
+.numcard .nv{font-size:23px}
+.clogo{width:76px;height:76px;padding:11px}
+h2.sec{font-size:22px}
+body.shoot header.top,body.shoot footer.site{display:none}
+body.shoot{background:#fff}
+body.shoot .wrap{max-width:1200px;padding:0 40px}
+body.shoot h1{font-size:46px}
+body.shoot .clogo{width:96px;height:96px;padding:13px}
+body.shoot .dchip{font-size:14px;padding:5px 16px}
+body.shoot h2.sec{font-size:29px;margin-top:52px}
+body.shoot p.body{font-size:19.5px;line-height:2}
+body.shoot .numgrid{gap:16px}
+body.shoot .numcard{padding:22px 24px}
+body.shoot .numcard .nl{font-size:14px}
+body.shoot .numcard .nv{font-size:31px}
+body.shoot .numcard .nn{font-size:16.5px;line-height:1.9}
+body.shoot ul.slist li{font-size:18.5px;line-height:2}
+body.shoot .weakbox{font-size:18.5px;line-height:2}
+body.shoot .modebar{opacity:0}
+body.shoot .modebar:hover{opacity:1}
+</style></head><body>
+<header class="top"><div class="in"><a class="brand" href="../../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../../index.html#calendar">決算カレンダー</a><a href="../archive.html">資料保管庫</a><a href="../join.html">会員募集</a></nav></div></header>
+<div class="wrap" id="app"><div class="cohead"><span class="clogo"><img src="data:image/png;base64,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" alt="" onerror="this.parentNode.innerHTML='<span class=mono>R</span>'"></span><div><h1>Rigetti の決算</h1><span class="dchip est">発表：3月3日（見込み）</span></div></div><h2 class="sec">事業の概要</h2><p class="body">僕はRigettiを、超伝導方式の量子コンピューターを自社工場Fab-1で製造し、国立研究所や量子計算センターへ据置型システムで売る会社として見ています。クラウド提供QCSも行い、売上はシステムの検収で立つ構造です。2026年7-9月期の売上は141万1000ドルへ減り、通期2000万ドルの会社見通しは第4四半期のC-DAC検収に懸かる形になりました。</p><h2 class="sec">主要数字</h2><div class="numgrid"><div class="numcard"><div class="nl">売上（2026年第3四半期）</div><div class="nv">141万1000ドル（前年同期比28%減）</div><div class="nn">前年同期は194万7000ドルでした。第3四半期にシステム販売の売上計上はなく、検収の有無で四半期売上が大きく振れる構造がそのまま出ました。</div><div class="ns"><a href="https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm" target="_blank" rel="noopener">出典</a></div></div><div class="numcard"><div class="nl">売上（2026年1〜9月）</div><div class="nv">1094万9000ドル（前年同期比110%増）</div><div class="nn">前年同期は522万ドルでした。累計の伸びは第1四半期と第2四半期に計上したシステム販売が作りました。経常的な売上基盤ではなく検収売上が成長の正体です。</div><div class="ns"><a href="https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm" target="_blank" rel="noopener">出典</a></div></div><div class="numcard"><div class="nl">営業損失（2026年第3四半期）</div><div class="nv">3318万6000ドル</div><div class="nn">売上141万1000ドルの23倍を超える費用を先行して投じる段階です。GAAP純損失はワラント負債の評価益を受けて313万7000ドルまで縮みました。非GAAP純損失は2046万8000ドルで、事業の損失の実態に近い水準です。</div><div class="ns"><a href="https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm" target="_blank" rel="noopener">出典</a></div></div><div class="numcard"><div class="nl">現金と売却可能投資（2026年9月30日時点）</div><div class="nv">4億9710万ドル</div><div class="nn">借入はありません。四半期の営業損失3318万6000ドルを大きく上回る資金を持ち、検収がずれても開発を止めずに済む期間を確保しています。</div><div class="ns"><a href="https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm" target="_blank" rel="noopener">出典</a></div></div><div class="numcard"><div class="nl">会社見通し（2026年通期売上）</div><div class="nv">2000万ドル</div><div class="nn">9か月累計1094万9000ドルとの差は905万1000ドルです。第4四半期だけで第3四半期の6倍を超える売上が必要になります。前提はC-DACシステムの顧客検収と売上計上です。</div><div class="ns"><a href="https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm" target="_blank" rel="noopener">出典</a></div></div></div><h2 class="sec">強み</h2><ul class="slist"><li>Cepheus-1-108Qは2量子ビットゲート忠実度の中央値99.5%を達成しました。12個の9量子ビットチップレットをつなぐ方式で100量子ビット超でも性能を保てる点を実証し、規模を広げる方式そのものが競争力になります。</li><li>現金と売却可能投資は4億9710万ドルで借入がありません。売上が検収次第で振れる段階でも研究開発を削らずに済み、300量子ビット超のシステム開発を続けられます。</li><li>米商務省と最大1億ドルのCHIPS賞の確定契約を結びました。読み出し電子回路と新型低温装置と高接続チップ製造の3計画へ外部資金が入り、自社資金の消耗を抑えながら開発を進められます。</li></ul><h2 class="sec">弱点</h2><div class="weakbox">弱点は売上の計上が単一の検収へ集中する構造です。通期見通し2000万ドルに対し9か月累計は1094万9000ドルで、残り905万1000ドルはインドのC-DAC向け108量子ビットシステムの第4四半期検収に懸かります。第3四半期の営業損失は3318万6000ドルまで広がりました。検収が2027年へずれれば通期売上は見通しを大きく割り、損失を埋める売上の計上が翌年へ移ります。</div><h2 class="sec">次に見る数字</h2><p class="body">次に見る数字は2026年通期売上の会社見通し2000万ドルです。2027年3月3日の通期決算でC-DACシステムの検収と売上計上が第4四半期に入ったか、第4四半期売上が905万1000ドルへ届いたかを確認します。2028年半ばを目標とする300量子ビット超のシステムに向けた進捗開示も見ます。</p><h2 class="sec">出典一覧</h2><ul class="srclist"><li><a href="https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm" target="_blank" rel="noopener">Rigetti Computing Reports Third Quarter 2026 Financial Results（2026年11月10日、SEC Form 8-K Exhibit 99.1）</a></li></ul><p style="margin-top:34px"><a href="../../index.html#map">← 注目企業マップへ戻る</a></p></div>
+<footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
+<script id="fl-mode-js">
+(function(){
+var KEY='fl-mode',mode='browse';
+try{mode=localStorage.getItem(KEY)||'browse'}catch(e){}
+if(/[?&]mode=shoot/.test(location.search))mode='shoot';
+if(/[?&]mode=browse/.test(location.search))mode='browse';
+var bar=document.createElement('div');bar.className='modebar';bar.setAttribute('role','group');bar.setAttribute('aria-label','表示モード');
+bar.innerHTML='<button type="button" data-m="browse">閲覧モード</button><button type="button" data-m="shoot">撮影モード</button>';
+document.body.appendChild(bar);
+var CARDSEL='.card,.ncard,.tcard,.xcard,.layer,.frow,.theme,.prow';
+function setup(){
+  document.querySelectorAll(CARDSEL).forEach(function(c){
+    if(c.dataset.flx)return;
+    var best=null,bl=0;
+    c.querySelectorAll('p').forEach(function(p){var L=(p.textContent||'').length;if(L>bl){bl=L;best=p}});
+    if(best&&bl>110){
+      c.dataset.flx='1';c.classList.add('flx');best.classList.add('flxp');
+      var h=document.createElement('span');h.className='flxhint';h.textContent='タップで開く \u25B8';
+      if(best.parentNode)best.parentNode.insertBefore(h,best.nextSibling);else c.appendChild(h);
+      c.addEventListener('click',function(ev){
+        if(document.body.classList.contains('shoot'))return;
+        if(ev.target.closest('a'))return;
+        var open=c.classList.toggle('open');
+        best.classList.toggle('clamped',!open);
+      });
+    }
+  });
+  document.querySelectorAll('.flx').forEach(function(c){
+    var p=c.querySelector('.flxp');if(!p)return;
+    if(mode==='browse'){c.classList.add('ready');if(!c.classList.contains('open'))p.classList.add('clamped')}
+    else{c.classList.remove('ready','open');p.classList.remove('clamped')}
+  });
+}
+function apply(){
+  document.body.classList.toggle('shoot',mode==='shoot');
+  document.body.classList.toggle('browse',mode==='browse');
+  bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode)});
+  try{localStorage.setItem(KEY,mode)}catch(e){}
+  setup();
+}
+bar.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;apply()})});
+apply();
+})();
+</script>
+<!-- fl-analytics: mode=prod page=company-rigetti id=G-2F0RM27PMP -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
+(function(){
+  var PAGE_ID = 'company-rigetti';
+  var MID = 'G-2F0RM27PMP';
+  function baseParams(extra){
+    var p = {page_id: PAGE_ID, page_path: location.pathname, page_location: location.href, page_title: document.title};
+    if (extra) for (var k in extra) p[k] = extra[k];
+    return p;
+  }
+  window.flTrack = function(eventName, params){
+    try { gtag('event', eventName, baseParams(params || {})); } catch(e) {}
+  };
+  // page_view
+  window.flTrack('page_view', {});
+  // click: data-event を持つ要素（委譲で動的要素にも対応）
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-event]') : null;
+    if (!el) return;
+    var name = el.getAttribute('data-event');
+    if (!name) return;
+    var params = {};
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      if (a.name.indexOf('data-event-') === 0) params[a.name.slice(11).replace(/-/g, '_')] = a.value;
+    }
+    if (el.getAttribute('href')) params.link_url = el.getAttribute('href');
+    var txt = (el.textContent || '').trim().slice(0, 80);
+    if (txt) params.link_text = txt;
+    window.flTrack(name, params);
+  }, true);
+})();
+</script>
+</body></html>
