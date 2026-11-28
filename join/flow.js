@@ -40,11 +40,16 @@
     if (!a.email) { location.replace(pay.getAttribute('data-fl-back') || 'apply.html'); return; }
     document.querySelectorAll('[data-fl-show]').forEach(function (el) { el.textContent = a[el.getAttribute('data-fl-show')] || ''; });
     var boxes = document.querySelectorAll('input[data-fl-agree]');
-    var upd = function () { pay.disabled = [].some.call(boxes, function (b) { return !b.checked; }); };
+    var upd = function () { pay.disabled = !api || [].some.call(boxes, function (b) { return !b.checked; }); };
     [].forEach.call(boxes, function (b) { b.addEventListener('change', upd); }); upd();
+    if (!api) {
+      // 決済worker未接続の間は、完了を装わず「受付準備中」を正直に出す（2026-11-28 深掘り監査F1の修理）
+      pay.textContent = '現在、入会受付の準備中です';
+      err('決済の受付準備が整っていないため、まだお申し込みいただけません。受付を開始したら、このページでご案内します。');
+    }
     if (q.get('canceled')) err('決済は完了していません。内容を確かめて、もう一度お進みください。');
     pay.addEventListener('click', function () {
-      if (!api) { location.href = (pay.getAttribute('data-fl-thanks') || 'thanks.html') + '?demo=1'; return; }
+      if (!api) { err('決済の受付準備が整っていないため、まだお申し込みいただけません。受付を開始したら、このページでご案内します。'); return; }
       var label = pay.textContent; pay.disabled = true; pay.textContent = '決済画面を準備しています';
       fetch(api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nickname: a.nickname, email: a.email, source: a.source || a.ref || '', agreed: true }) })
@@ -67,8 +72,7 @@
       var n = document.createElement('p'); n.textContent = '1回だけ使えるリンクです。有効期限：' + new Date(d.expires_at).toLocaleString('ja-JP') + 'まで';
       box.append(b, n);
     };
-    if (q.get('demo')) show({ invite_url: 'https://discord.gg/demo', expires_at: Date.now() + 7 * 864e5, nickname: get().nickname || 'テスト', member_token: 'demo' });
-    else if (sid && api) {
+    if (sid && api) {
       var tries = 0;
       (function poll() {
         fetch(api + '/invite?session_id=' + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (d) {
