@@ -61,6 +61,52 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:60px
 footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
 footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
 @media(max-width:620px){header.top nav{display:none}}
+</style><style id="fl-mode">
+/* --- mode switch (M7) --- */
+.modebar{position:fixed;left:14px;bottom:14px;z-index:300;display:flex;gap:4px;background:rgba(13,34,54,.92);border-radius:999px;padding:4px;box-shadow:0 10px 30px rgba(13,34,54,.28)}
+.modebar button{border:0;background:transparent;color:#cfe3f2;font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.08em;padding:12px 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.modebar button.on{background:#fff;color:#0d2236}
+body.shoot .modebar{opacity:.45}
+body.shoot .modebar:hover{opacity:1}
+body.browse .flx{cursor:pointer}
+.flx .flxp.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.flx.open{box-shadow:0 0 0 2px #2f7fc4,0 14px 34px rgba(11,48,84,.13)}
+.flx .flxhint{display:none}
+body.browse .flx.ready .flxhint{display:block;font-size:11px;font-weight:800;color:#2f7fc4;margin-top:8px;letter-spacing:.06em;line-height:1.5}
+.flx.open .flxhint{display:none}
+body.browse .src{padding-bottom:78px}
+body.shoot .slide{padding-bottom:13vh}
+@media(min-width:900px){body.shoot .slide{padding-right:23vw}}
+body.shoot .src span:last-child{visibility:hidden}
+body.shoot .hero .hin{padding-bottom:25vh}
+body.shoot .hero .credit{display:none}
+@media(min-width:900px){body.shoot .hero .hin{max-width:920px}}
+@media print{.modebar{display:none}.flx .flxp.clamped{display:block;-webkit-line-clamp:unset;overflow:visible}.flx .flxhint{display:none}}
+</style><style id="fl-pack">
+/* === FL PACK 2026-11-28: view presentation layer (staging proposal) === */
+.wrap{max-width:940px}
+p.body{font-size:15.5px}
+.numcard{border-radius:14px}
+.numcard .nv{font-size:23px}
+.clogo{width:76px;height:76px;padding:11px}
+h2.sec{font-size:22px}
+body.shoot header.top,body.shoot footer.site{display:none}
+body.shoot{background:#fff}
+body.shoot .wrap{max-width:1200px;padding:0 40px}
+body.shoot h1{font-size:46px}
+body.shoot .clogo{width:96px;height:96px;padding:13px}
+body.shoot .dchip{font-size:14px;padding:5px 16px}
+body.shoot h2.sec{font-size:29px;margin-top:52px}
+body.shoot p.body{font-size:19.5px;line-height:2}
+body.shoot .numgrid{gap:16px}
+body.shoot .numcard{padding:22px 24px}
+body.shoot .numcard .nl{font-size:14px}
+body.shoot .numcard .nv{font-size:31px}
+body.shoot .numcard .nn{font-size:16.5px;line-height:1.9}
+body.shoot ul.slist li{font-size:18.5px;line-height:2}
+body.shoot .weakbox{font-size:18.5px;line-height:2}
+body.shoot .modebar{opacity:0}
+body.shoot .modebar:hover{opacity:1}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="top.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="top.html#calendar">決算カレンダー</a><a href="archive.html">資料保管庫</a><a href="join.html">会員募集</a></nav></div></header>
 <div class="wrap" id="app"></div>
@@ -128,4 +174,47 @@ if (!d) {
   }
 }
 </script>
-</body></html>
+<script id="fl-mode-js">
+(function(){
+var KEY='fl-mode',mode='browse';
+try{mode=localStorage.getItem(KEY)||'browse'}catch(e){}
+if(/[?&]mode=shoot/.test(location.search))mode='shoot';
+if(/[?&]mode=browse/.test(location.search))mode='browse';
+var bar=document.createElement('div');bar.className='modebar';bar.setAttribute('role','group');bar.setAttribute('aria-label','表示モード');
+bar.innerHTML='<button type="button" data-m="browse">閲覧モード</button><button type="button" data-m="shoot">撮影モード</button>';
+document.body.appendChild(bar);
+var CARDSEL='.card,.ncard,.tcard,.xcard,.layer,.frow,.theme,.prow';
+function setup(){
+  document.querySelectorAll(CARDSEL).forEach(function(c){
+    if(c.dataset.flx)return;
+    var best=null,bl=0;
+    c.querySelectorAll('p').forEach(function(p){var L=(p.textContent||'').length;if(L>bl){bl=L;best=p}});
+    if(best&&bl>110){
+      c.dataset.flx='1';c.classList.add('flx');best.classList.add('flxp');
+      var h=document.createElement('span');h.className='flxhint';h.textContent='タップで開く \u25B8';
+      if(best.parentNode)best.parentNode.insertBefore(h,best.nextSibling);else c.appendChild(h);
+      c.addEventListener('click',function(ev){
+        if(document.body.classList.contains('shoot'))return;
+        if(ev.target.closest('a'))return;
+        var open=c.classList.toggle('open');
+        best.classList.toggle('clamped',!open);
+      });
+    }
+  });
+  document.querySelectorAll('.flx').forEach(function(c){
+    var p=c.querySelector('.flxp');if(!p)return;
+    if(mode==='browse'){c.classList.add('ready');if(!c.classList.contains('open'))p.classList.add('clamped')}
+    else{c.classList.remove('ready','open');p.classList.remove('clamped')}
+  });
+}
+function apply(){
+  document.body.classList.toggle('shoot',mode==='shoot');
+  document.body.classList.toggle('browse',mode==='browse');
+  bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode)});
+  try{localStorage.setItem(KEY,mode)}catch(e){}
+  setup();
+}
+bar.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;apply()})});
+apply();
+})();
+</script></body></html>
