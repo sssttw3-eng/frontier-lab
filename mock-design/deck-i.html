@@ -483,4 +483,42 @@ document.addEventListener('click',function(e){ if(e.target.closest&&e.target.clo
 sched();
 })();
 </script>
+<!-- fl-analytics: mode=prod page=deck-i id=G-2F0RM27PMP -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
+(function(){
+  var PAGE_ID = 'deck-i';
+  var MID = 'G-2F0RM27PMP';
+  function baseParams(extra){
+    var p = {page_id: PAGE_ID, page_path: location.pathname, page_location: location.href, page_title: document.title};
+    if (extra) for (var k in extra) p[k] = extra[k];
+    return p;
+  }
+  window.flTrack = function(eventName, params){
+    try { gtag('event', eventName, baseParams(params || {})); } catch(e) {}
+  };
+  // page_view
+  window.flTrack('page_view', {});
+  // click: data-event を持つ要素（委譲で動的要素にも対応）
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-event]') : null;
+    if (!el) return;
+    var name = el.getAttribute('data-event');
+    if (!name) return;
+    var params = {};
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      if (a.name.indexOf('data-event-') === 0) params[a.name.slice(11).replace(/-/g, '_')] = a.value;
+    }
+    if (el.getAttribute('href')) params.link_url = el.getAttribute('href');
+    var txt = (el.textContent || '').trim().slice(0, 80);
+    if (txt) params.link_text = txt;
+    window.flTrack(name, params);
+  }, true);
+})();
+</script>
 </body></html>

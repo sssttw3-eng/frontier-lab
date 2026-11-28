@@ -189,27 +189,23 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 
 <footer class="site"><div class="wrap"><div style="display:flex;gap:22px;flex-wrap:wrap;font-size:12px;margin-bottom:14px"><a href="legal.html">特定商取引法に基づく表記</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#terms">利用規約</a><a href="legal.html#disclaimer">免責事項</a><a href="archive.html">資料保管庫</a><a href="guide.html">活用ガイド</a><a href="top.html">トップへ</a></div><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
 <script>if(location.search){document.querySelectorAll('a[href="apply.html"]').forEach(function(a){a.href='apply.html'+location.search;});}</script>
-<!-- fl-analytics: mode=test page=join id= -->
+<!-- fl-analytics: mode=prod page=join id=G-2F0RM27PMP -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
 <script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 (function(){
   var PAGE_ID = 'join';
-  var KEY = 'fl_analytics_events';
-  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { return []; } }
-  function save(list){ try { localStorage.setItem(KEY, JSON.stringify(list.slice(-200))); } catch(e) {} }
+  var MID = 'G-2F0RM27PMP';
   function baseParams(extra){
     var p = {page_id: PAGE_ID, page_path: location.pathname, page_location: location.href, page_title: document.title};
     if (extra) for (var k in extra) p[k] = extra[k];
     return p;
   }
   window.flTrack = function(eventName, params){
-    var entry = {event: eventName, params: baseParams(params || {}), ts: new Date().toISOString()};
-    var list = load(); list.push(entry); save(list);
-    try { console.log('[FL Analytics:test]', eventName, entry.params); } catch(e) {}
-    return entry;
-  };
-  window.flAnalytics = {
-    getEvents: function(){ return load(); },
-    clear: function(){ try { localStorage.removeItem(KEY); } catch(e) {} }
+    try { gtag('event', eventName, baseParams(params || {})); } catch(e) {}
   };
   // page_view
   window.flTrack('page_view', {});
