@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>検索結果 ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
+<meta name="description" content="FRONTIER LABの横断検索。企業・論点・資料デッキ・ページを横断して探せます。">
+<link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/search.html">
+<meta property="og:site_name" content="FRONTIER LAB">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:title" content="検索結果 ─ FRONTIER LAB">
+<meta property="og:description" content="FRONTIER LABの横断検索。企業・論点・資料デッキ・ページを横断して探せます。">
+<meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/search.html">
+<meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fl-features.css">
+<style>
+:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:820px;margin:0 auto;padding:0 28px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;gap:12px;padding:14px 28px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:16px;color:var(--ink);text-decoration:none}
+.brand .mk{width:24px;height:24px;color:var(--blue)} .brand .mk svg{width:100%;height:100%;display:block}
+header.top nav{margin-left:auto;display:flex;gap:24px;font-size:13px;color:var(--sub);font-weight:700}
+header.top nav a{color:var(--sub);text-decoration:none}
+h1{font-family:'Shippori Mincho',serif;font-size:30px;font-weight:700;color:var(--navy);margin:44px 0 8px}
+.intro{font-size:14.5px;color:var(--sub);line-height:1.95}
+.searchbox{margin-top:22px;display:flex;gap:10px}
+.searchbox input{flex:1;padding:13px 16px;font-size:16px;font-family:inherit;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.searchbox input:focus{outline:none;border-color:var(--blue)}
+.searchbox button{border:none;background:var(--blue);color:#fff;font-family:inherit;font-weight:800;font-size:14px;padding:13px 26px;border-radius:999px;cursor:pointer}
+.count{font-size:13px;color:var(--sub);margin-top:14px}
+footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
+footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
+footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
+@media(max-width:620px){header.top nav{display:none}}
+</style></head><body>
+<header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../index.html">トップ</a><a href="archive.html">資料保管庫</a><a href="guide.html">活用ガイド</a><a href="join.html">会員募集</a></nav></div></header>
+<div class="wrap">
+<h1>検索結果</h1>
+<p class="intro">企業（114社）・論点・資料デッキ・ページを横断して探せます。会社名・ティッカー・分野・キーワードで検索できます。</p>
+<form class="searchbox" id="fl-search-form" action="search.html" method="get">
+<input type="search" name="q" id="fl-search-q" placeholder="会社名・分野・キーワード（例：Palantir、量子、メモリ）" aria-label="検索ワード">
+<button type="submit">検索</button>
+</form>
+<p class="count" id="fl-search-count"></p>
+<div id="fl-search-results"></div>
+<div id="fl-search-empty" style="display:none">
+<div class="fl-empty"><b>該当するものがありませんでした。</b><br>表記ゆれがある場合は、会社名の一部や分野（例：量子、半導体）でお試しください。見解のない会社は、企業一覧で「見解ページはまだありません」と表示されます。<br><a href="company/index.html">企業一覧で探す →</a>　<a href="guide.html">活用ガイドを見る →</a></div>
+<div class="fl-vote" data-fl-vote>
+<h3>次に追う企業のリクエスト投票</h3>
+<p>探していた会社やテーマが見つからなかったら、投票で教えてください。投票はこのブラウザに保存されます。送信・集計の仕組みは準備中のため、運営への正式なリクエストは frontierlab.jp@gmail.com へお送りください。</p>
+<div class="fl-vote-opts">
+<button type="button" data-fl-vote-opt="SpaceX">SpaceX</button>
+<button type="button" data-fl-vote-opt="Quantinuum">Quantinuum</button>
+<button type="button" data-fl-vote-opt="キオクシア">キオクシア</button>
+<button type="button" data-fl-vote-opt="オムロン">オムロン</button>
+<button type="button" data-fl-vote-opt="キーエンス">キーエンス</button>
+</div>
+<p class="fl-vote-msg" style="font-weight:800;color:var(--navy)"></p>
+</div>
+</div>
+</div>
+<footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
+<script src="../fl-search-data.js"></script>
+<script src="../fl-features.js" defer></script>
+<script>
+(function(){
+  var q=(new URLSearchParams(location.search).get('q')||'').trim();
+  var input=document.getElementById('fl-search-q');
+  input.value=q;
+  var box=document.getElementById('fl-search-results');
+  var count=document.getElementById('fl-search-count');
+  var empty=document.getElementById('fl-search-empty');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function search(term){
+    term=term.toLowerCase();
+    var hits=[];
+    var D=window.FL_SEARCH||{companies:[],themes:[],decks:[]};
+    D.companies.forEach(function(c){
+      var hay=[c.name,c.ticker||'',c.sector,c.note,c.desc||'',c.slug].join(' ').toLowerCase();
+      if(hay.indexOf(term)!==-1) hits.push({kind:'企業',title:c.name+(c.ticker?'（'+c.ticker+'）':''),desc:(c.desc||c.note||'')+(c.hasView?' ─ 見解あり':' ─ 見解ページはまだありません'),url:'company/'+c.slug+'.html'});
+    });
+    D.themes.forEach(function(t){
+      if(t.title.toLowerCase().indexOf(term)!==-1) hits.push({kind:'論点',title:t.title,desc:'今週の論点・アーカイブ',url:t.url});
+    });
+    D.decks.forEach(function(d){
+      if((d.name+' デッキ 資料').toLowerCase().indexOf(term)!==-1) hits.push({kind:'資料デッキ',title:d.name+'の資料デッキ',desc:d.slides?('全'+d.slides+'スライド'):'',url:d.url});
+    });
+    var pages=[
+      {kind:'ページ',title:'紹介LP ─ 申込みの入口',desc:'料金・無料サンプル・よくある質問',url:'lp.html',keys:'申込み 入会 料金 無料 サンプル lp'},
+      {kind:'ページ',title:'会員募集 ─ 料金と申込み',desc:'料金・得られるもの・よくある質問',url:'join.html',keys:'申込み 入会 料金 募集'},
+      {kind:'ページ',title:'活用ガイド',desc:'入会後の5ステップ',url:'guide.html',keys:'ガイド 使い方 初回'},
+      {kind:'ページ',title:'上場予定',desc:'Anthropic / OpenAI の上場状況',url:'../ipo.html',keys:'上場 ipo anthropic openai アンソロピック'},
+      {kind:'ページ',title:'注目企業',desc:'6社を切り替えて読む企業理解コンテンツ',url:'../map.html',keys:'マップ 注目企業 6社'},
+      {kind:'ページ',title:'資料保管庫',desc:'決算速報・講座動画',url:'archive.html',keys:'保管庫 動画 講座'},
+      {kind:'ページ',title:'マイページ',desc:'プラン・追う企業・あとで読む・決算アラート',url:'mypage.html',keys:'マイページ 設定 解約'},
+      {kind:'ページ',title:'法務情報',desc:'特商法・利用規約・プライバシー・免責',url:'legal.html',keys:'法務 特商法 規約 免責 解約 返金'}
+    ];
+    pages.forEach(function(p){
+      if((p.title+' '+p.desc+' '+p.keys).toLowerCase().indexOf(term)!==-1) hits.push({kind:p.kind,title:p.title,desc:p.desc,url:p.url});
+    });
+    return hits;
+  }
+  function render(){
+    var term=input.value.trim();
+    box.innerHTML='';
+    if(!term){count.textContent='検索ワードを入力してください。';empty.style.display='none';return;}
+    var hits=search(term);
+    count.textContent='「'+term+'」の検索結果：'+hits.length+'件';
+    if(!hits.length){empty.style.display='block';return;}
+    empty.style.display='none';
+    hits.forEach(function(h){
+      var a=document.createElement('a');
+      a.className='fl-result'; a.href=h.url;
+      a.innerHTML='<span class="k">'+esc(h.kind)+'</span><div class="t">'+esc(h.title)+'</div><div class="d">'+esc(h.desc)+'</div>';
+      box.appendChild(a);
+    });
+  }
+  document.getElementById('fl-search-form').addEventListener('submit',function(e){e.preventDefault();render();});
+  input.addEventListener('input',render);
+  render();
+})();
+</script>
+</body></html>
