@@ -33,7 +33,7 @@
     { label: '上場予定', href: 'ipo.html', key: 'ipo' },
     { label: '資料保管庫', href: 'mock-design/archive.html', key: 'archive' },
     { label: '活用ガイド', href: 'mock-design/guide.html', key: 'guide' },
-    { label: 'マイページ', href: 'mock-design/mypage.html', key: 'mypage' }
+    { label: 'My Page', href: 'mock-design/mypage.html', key: 'mypage' }
   ];
   function pageKey() {
     if (/\/$|index\.html$/.test(path) && path.indexOf('mock-design') === -1) return 'top';
@@ -120,7 +120,7 @@
       { label: '論点', icon: '◈', href: 'index.html#themes', k: 'themes' },
       { label: '企業', icon: '▦', href: 'mock-design/company/index.html', k: 'companies' },
       { label: '保管庫', icon: '▤', href: 'mock-design/archive.html', k: 'archive' },
-      { label: 'マイページ', icon: '○', href: 'mock-design/mypage.html', k: 'mypage' }
+      { label: 'My Page', icon: '○', href: 'mock-design/mypage.html', k: 'mypage' }
     ];
     var nav = document.createElement('nav');
     nav.className = 'fl-tabbar'; nav.setAttribute('aria-label', '下部ナビゲーション');
@@ -167,7 +167,7 @@
       { kind: 'ページ', title: '上場予定', desc: 'Anthropic / OpenAI の上場状況', url: 'ipo.html', keys: '上場 ipo anthropic openai アンソロピック' },
       { kind: 'ページ', title: '注目企業', desc: '6社を切り替えて読む企業理解コンテンツ', url: 'map.html', keys: 'マップ 注目企業 6社' },
       { kind: 'ページ', title: '資料保管庫', desc: '決算速報・講座動画', url: 'mock-design/archive.html', keys: '保管庫 動画 講座' },
-      { kind: 'ページ', title: 'マイページ', desc: 'プラン・追う企業・あとで読む・決算アラート', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
+      { kind: 'ページ', title: 'My Page', desc: 'プラン・追う企業・あとで読む・決算アラート', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
       { kind: 'ページ', title: '法務情報', desc: '特商法・利用規約・プライバシー・免責', url: 'mock-design/legal.html', keys: '法務 特商法 規約 免責 解約 返金' }
     ];
     pages.forEach(function (p) {
@@ -347,7 +347,7 @@
       sp.className = 'fl-special'; sp.id = 'fl-special';
       sp.innerHTML = '<div class="lab">SPECIAL ─ 特別コンテンツ</div>' +
         '<b>上場予定・深く追う6社は、タイミングで現れる特別コンテンツです。</b><br>' +
-        'いまは静かな時期のため、スポットライトには出していません。上場の申請・価格決定・上場日などの節目や、6社の決算・大きな材料のタイミングで、ここにカードとして現れます。<br>' +
+        'いまは静かな時期のため、スポットライトには出していません。節目（上場の申請・価格決定・上場日）や、6社の決算・大きな材料のタイミングで、ここにカードとして現れます。<br>' +
         '<a href="' + navHref({ href: 'ipo.html' }) + '" style="color:#0a4d8c;font-weight:800">上場予定を見る →</a>　' +
         '<a href="' + navHref({ href: 'mock-design/company/index.html' }) + '" style="color:#0a4d8c;font-weight:800">深く追う6社の置き場（企業一覧） →</a>';
       ctl.after(sp);
@@ -362,10 +362,10 @@
     if (!wrap) return;
     var b = document.createElement('div');
     b.className = 'fl-welcome';
-    b.innerHTML = '<h3>はじめまして。最初にやることは3つだけです。</h3>' +
-      '<ol><li><a href="#themes">今週の論点を読む</a> ─ 今週見るべきものはここに集まっています。</li>' +
-      '<li><a href="' + navHref({ href: 'mock-design/company/index.html' }) + '">気になる企業を1社見る</a> ─ 114社から探せます。</li>' +
-      '<li><a href="' + navHref({ href: 'mock-design/guide.html' }) + '">活用ガイドで5ステップを確認</a> ─ 毎週の流れが分かります。</li></ol>' +
+    b.innerHTML = '<h3>まずは、ここから。</h3>' +
+      '<ol><li><a href="#themes">今週の論点を読む</a> ─ 今週の市場の論点 4本</li>' +
+      '<li><a href="' + navHref({ href: 'mock-design/company/index.html' }) + '">気になる企業を1社見る</a> ─ 深く追う6社・114社から</li>' +
+      '<li><a href="' + navHref({ href: 'mock-design/guide.html' }) + '">活用ガイドを開く</a> ─ 毎週の流れ 5ステップ</li></ol>' +
       '<button type="button" class="fl-dismiss">閉じる（次回から表示しません）</button>';
     wrap.insertBefore(b, wrap.firstChild);
     b.querySelector('.fl-dismiss').addEventListener('click', function () {
@@ -379,11 +379,12 @@
       var id = cb.getAttribute('data-fl-guide-step');
       var done = read('fl-guide', {});
       cb.checked = !!done[id];
-      cb.closest('li, .step, div').classList.toggle('done', !!done[id]);
+      var host = cb.closest('.step') || cb.closest('li, div');
+      if (host) host.classList.toggle('done', !!done[id]);
       cb.addEventListener('change', function () {
         var d = read('fl-guide', {});
         d[id] = cb.checked; store('fl-guide', d);
-        cb.closest('li, .step, div').classList.toggle('done', cb.checked);
+        if (host) host.classList.toggle('done', cb.checked);
       });
     });
   }
@@ -437,7 +438,7 @@
     syncIpo();
   }
 
-  /* ============ 11. リクエスト投票（企業一覧・マイページ） ============ */
+  /* ============ 11. リクエスト投票（企業一覧・My Page） ============ */
   function vote() {
     $all('[data-fl-vote]').forEach(function (box) {
       var voted = read('fl-vote', null);
@@ -447,7 +448,7 @@
           b.classList.toggle('on', voted === b.getAttribute('data-fl-vote-opt'));
         });
         var msg = box.querySelector('.fl-vote-msg');
-        if (msg) msg.textContent = voted ? '投票しました：' + voted + '（このブラウザに保存しました。1人1票として集計します）' : '';
+        if (msg) msg.textContent = voted ? '投票しました：' + voted + '（このブラウザに保存しました）' : '';
       }
       btns.forEach(function (b) {
         b.addEventListener('click', function () {
