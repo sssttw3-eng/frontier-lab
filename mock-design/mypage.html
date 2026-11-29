@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>マイページ ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
-<meta name="description" content="FRONTIER LABのマイページ。プラン、支払い履歴、追う企業、あとで読む、決算アラートの設定、解約・休会の案内を1か所に集めました。">
+<title>My Page ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
+<meta name="description" content="FRONTIER LABのMy Page。プラン、支払い履歴、追う企業、あとで読む、決算アラートの設定、解約・休会の案内を1か所に集めました。">
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
 <meta property="og:site_name" content="FRONTIER LAB">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
-<meta property="og:title" content="マイページ ─ FRONTIER LAB">
-<meta property="og:description" content="FRONTIER LABのマイページ。プラン、支払い履歴、追う企業、あとで読む、決算アラートの設定、解約・休会の案内を1か所に集めました。">
+<meta property="og:title" content="My Page ─ FRONTIER LAB">
+<meta property="og:description" content="FRONTIER LABのMy Page。プラン、支払い履歴、追う企業、あとで読む、決算アラートの設定、解約・休会の案内を1か所に集めました。">
 <meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
 <meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -48,40 +48,55 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../index.html">トップ</a><a href="archive.html">資料保管庫</a><a href="guide.html">活用ガイド</a><a href="join.html">会員募集</a></nav></div></header>
 <div class="wrap">
-<h1>マイページ</h1>
-<p class="intro">プラン、支払い履歴、追う企業、あとで読む、決算アラートの設定、解約・休会の案内を1か所に集めました。追う企業とあとで読むは、このブラウザに保存されます。</p>
+<h1>My Page</h1>
+<p class="intro">プラン、支払い履歴、追う企業、あとで読む、決算アラート、解約・休会を1か所に集めました。</p>
+
+<h2 class="sec">会員コンテンツ</h2>
+<div class="card">
+<p>会員サイトの入口を1か所にまとめました。</p>
+<ul class="mplist">
+<li><a href="../index.html#themes">今週の市場の論点</a> <span class="sub">毎週月曜更新・4本</span></li>
+<li><a href="company/index.html">6社の完全資料と注目企業114社</a> <span class="sub">決算から48時間以内に更新</span></li>
+<li><a href="../index.html#calendar">決算カレンダー</a> <span class="sub">毎週月曜更新</span></li>
+<li><a href="archive.html#lectures">講座動画</a> <span class="sub">会員ライブのアーカイブ</span></li>
+<li><a href="guide.html">活用ガイド</a> <span class="sub">毎週の流れ 5ステップ</span></li>
+</ul>
+</div>
 
 <h2 class="sec">プラン</h2>
 <div class="card">
 <p><b style="color:var(--navy)">個人プラン</b></p>
 <p class="big">月額2,980円 <small>（税込）</small></p>
-<p>2027年1月31日までに入会した方は、2月1日の初回請求まで無料です。2027年4月以降に月額5,000円への改定を予定しています。改定後の料金を、お知らせの日から30日以上あとの最初の更新日から適用します。</p>
-<p><a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で、次回更新日とカード情報を確認できます。</p>
+<table class="fl-facts">
+<tr><th>初回請求</th><td>2027年2月1日。1月31日までの入会は無料です。</td></tr>
+<tr><th>改定</th><td>2027年4月以降に月額5,000円へ。お知らせの日から30日以上あとの最初の更新日から適用します。</td></tr>
+<tr><th>管理</th><td><a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で、次回更新日とカード情報を確認できます。</td></tr>
+</table>
 </div>
 
 <h2 class="sec">支払い履歴</h2>
 <div class="card">
-<p>支払い履歴は、決済側の記録が正本です。<a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で確認してください。このページには履歴を保存していません。</p>
+<p>支払い履歴は<a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で確認できます。このページには履歴を保存していません。</p>
 <p>請求について分からないことがあれば、申込みのメールアドレスを添えて frontierlab.jp@gmail.com へご連絡ください。</p>
 </div>
 
 <h2 class="sec">追う企業</h2>
 <div class="card">
-<p>企業ページの「この企業を追う」で登録した会社が並びます。登録はこのブラウザに保存されます。</p>
+<p>「この企業を追う」で登録した会社が並びます（このブラウザに保存）。</p>
 <ul class="mplist" id="fl-follow-list"></ul>
 <p id="fl-follow-empty" class="fl-empty" style="display:none"><b>まだ追う企業がありません。</b><br><a href="company/index.html">企業一覧</a>から、気になる会社を1社選んでください。</p>
 </div>
 
 <h2 class="sec">あとで読む</h2>
 <div class="card">
-<p>論点・見解・デッキの「あとで読む」で保存したものが並びます。保存はこのブラウザに保存されます。</p>
+<p>「あとで読む」で保存したものが並びます（このブラウザに保存）。</p>
 <ul class="mplist" id="fl-later-list"></ul>
 <p id="fl-later-empty" class="fl-empty" style="display:none"><b>あとで読むはまだ空です。</b><br>気になる論点や見解で「あとで読む」を押すと、ここに残ります。</p>
 </div>
 
 <h2 class="sec">決算アラートの設定</h2>
 <div class="card">
-<p>決算が近づいたら知らせてほしい会社にチェックを入れてください。設定はこのブラウザに保存されます。</p>
+<p>決算が近づいたら知らせる会社を選んでください。設定はこのブラウザに保存されます。</p>
 <div id="fl-alert-list"></div>
 <p style="margin-top:12px">決算アラートのメール配信は準備中です。いまは週刊AIニュースと決算カレンダー（<a href="../index.html#calendar">毎週月曜更新</a>）でお知らせします。</p>
 </div>
@@ -94,10 +109,14 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 
 <h2 class="sec">解約・休会</h2>
 <div class="card">
-<p><b style="color:var(--navy)">解約：</b>次回更新日の前日23時59分（日本時間）までに、<a data-fl-portal href="#">契約の管理ページ（Stripe）</a>から手続きできます。申込みのメールアドレスがあれば、どの端末からでもログインできます。frontierlab.jp@gmail.com へのメールでも受け付けます。解約後も支払い済みの期間の終わりまで使えます。無料期間中に解約した場合、1月31日まで使えて、請求は一切ありません。</p>
-<p><b style="color:var(--navy)">返金：</b>支払い済みの料金は返金しません（日割りの返金もありません）。</p>
-<p><b style="color:var(--navy)">休会：</b>休会の仕組みは準備中です。いまは解約→再入会で対応してください。再入会はいつでもできます（料金は再入会した時点のもの）。</p>
-<p>詳しくは<a href="legal.html">法務情報</a>をご覧ください。</p>
+<table class="fl-facts">
+<tr><th>解約</th><td>次回更新日の前日23:59（日本時間）までに、<a data-fl-portal href="#">契約の管理ページ（Stripe）</a>から手続きできます。申込みのメールアドレスがあれば、どの端末からでもログインできます。frontierlab.jp@gmail.com へのメールでも受け付けます。解約後も支払い済みの期間の終わりまで使えます。</td></tr>
+<tr><th>無料期間</th><td>無料期間中の解約は1月31日まで使えて、請求はありません。</td></tr>
+<tr><th>返金</th><td>支払い済みの料金は返金しません（日割りの返金もありません）。</td></tr>
+<tr><th>休会</th><td>休会の仕組みは準備中です。いまは解約→再入会で対応してください。</td></tr>
+<tr><th>再入会</th><td>いつでもできます。料金は再入会した時点のものです。</td></tr>
+</table>
+<p style="margin-top:12px">詳しくは<a href="legal.html">法務情報</a>をご覧ください。</p>
 </div>
 </div>
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
