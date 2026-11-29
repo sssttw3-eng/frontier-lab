@@ -85,11 +85,14 @@
           nav.appendChild(a);
         }
       });
-      // 現在地ハイライト
+      // 現在地ハイライト（トップはサイト直下の index.html だけ。企業一覧の
+      // mock-design/company/index.html は /index.html で終わるため区別する）
+      var topHref = resolveHref(navHref({ href: 'index.html' }));
+      var topDir = topHref.replace(/index\.html$/, '');
       $all('a', nav).forEach(function (a) {
         var h = resolveHref(a.getAttribute('href') || '');
         var match = false;
-        if (key === 'top' && /\/index\.html$/.test(h)) match = true;
+        if (key === 'top' && (h === topHref || h === topDir)) match = true;
         if (key === 'companies' && /company\/index\.html$/.test(h)) match = true;
         if (key === 'ipo' && /ipo\.html$/.test(h)) match = true;
         if (key === 'archive' && /archive\.html$/.test(h)) match = true;
