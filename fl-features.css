@@ -7,13 +7,13 @@
 /* ---- 統一ヘッダーナビ：現在地 ---- */
 header.top nav a.fl-current, .hero header nav a.fl-current{
   color:var(--fl-navy); font-weight:900;
-  border-bottom:2px solid var(--fl-gold); padding-bottom:2px;
+  border-bottom:2px solid var(--fl-blue2); padding-bottom:2px;
 }
 .hero header nav a.fl-current{ color:#fff; }
 header.top nav a.fl-nav-add{ white-space:nowrap; }
 /* atlas系（上場予定）の .site-nav と、論点アーカイブの .topbar での現在地 */
 .site-nav a.fl-current, .topbar nav a.fl-current{
-  font-weight:900; border-bottom:2px solid var(--fl-gold); padding-bottom:2px;
+  font-weight:900; border-bottom:2px solid var(--fl-blue2); padding-bottom:2px;
 }
 .fl-search-btn{
   border:1.5px solid var(--fl-line); background:#fff; border-radius:999px;
