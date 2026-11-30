@@ -137,7 +137,58 @@
         b.addEventListener('click', openSearch);
         nav.appendChild(b);
       }
+      // ログイン状態の小さな案内（参加ページ自体と申込みフローには付けない）
+      if (key !== 'apply' && !navAppendOnly() && !nav.querySelector('.fl-login-status')) {
+        var st = document.createElement('span');
+        st.className = 'fl-login-status';
+        st.setAttribute('aria-live', 'polite');
+        nav.appendChild(st);
+      }
     });
+    paintLoginStatus();
+  }
+
+  /* ============ 1.5 ログイン状態の表示 ============ */
+  // 判定は gate.js が <html data-fl-state="guest|free|member"> に出す。
+  // ここでは判定せず、確定した状態だけを表示に変える（未確定の間は非表示）。
+  var loginStatusObserver = null;
+  function paintLoginStatus() {
+    var state = document.documentElement.getAttribute('data-fl-state');
+    $all('.fl-login-status').forEach(function (el) {
+      if (state !== 'guest' && state !== 'free' && state !== 'member') {
+        el.classList.remove('is-visible', 'is-member', 'is-guest');
+        el.removeAttribute('data-state');
+        el.textContent = '';
+        return;
+      }
+      var guest = state === 'guest';
+      if (el.tagName !== (guest ? 'A' : 'SPAN')) {
+        var neo = document.createElement(guest ? 'a' : 'span');
+        neo.className = el.className;
+        neo.setAttribute('aria-live', 'polite');
+        el.parentNode.replaceChild(neo, el);
+        el = neo;
+      }
+      el.classList.add('is-visible');
+      el.classList.toggle('is-member', !guest);
+      el.classList.toggle('is-guest', guest);
+      el.setAttribute('data-state', state);
+      el.textContent = guest ? '未ログイン' : 'ログイン中';
+      el.setAttribute('aria-label', guest ? 'ログイン状態：未ログイン' : 'ログイン状態：ログイン中');
+      if (guest) {
+        el.href = navHref({ href: 'mock-design/join.html' });
+        el.title = '参加ページへ';
+      } else {
+        el.removeAttribute('href');
+        el.removeAttribute('title');
+      }
+    });
+  }
+  function watchLoginStatus() {
+    paintLoginStatus();
+    if (loginStatusObserver || !window.MutationObserver) return;
+    loginStatusObserver = new MutationObserver(function () { paintLoginStatus(); });
+    loginStatusObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-fl-state'] });
   }
 
   // スマホでは移動を下部タブバーに一本化し、上部ヘッダーはブランド表示だけにする
@@ -615,6 +666,7 @@
 
   function init() {
     unifyNav();
+    watchLoginStatus();
     brandOnlyMobile();
     tabbar();
     freshness();

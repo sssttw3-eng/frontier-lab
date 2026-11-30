@@ -24,6 +24,28 @@ header.top nav a.fl-nav-add{ white-space:nowrap; }
   padding:6px 14px; cursor:pointer; white-space:nowrap;
 }
 .hero header .fl-search-btn{ background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.6); }
+/* ---- ログイン状態の小さな案内（gate.js の data-fl-state が確定したときだけ表示） ---- */
+.fl-login-status{
+  display:none; align-items:center; gap:6px; flex:none; align-self:center;
+  font-size:11.5px; font-weight:800; line-height:1.4; letter-spacing:.02em;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--fl-line);
+  background:#fff; color:var(--fl-sub); white-space:nowrap; text-decoration:none;
+}
+.fl-login-status.is-visible{ display:inline-flex; }
+.fl-login-status::before{
+  content:''; width:7px; height:7px; border-radius:50%; background:#a8b8c6; flex:none;
+}
+.fl-login-status.is-member{ background:var(--fl-sky); border-color:#c7e2f5; color:var(--fl-blue); }
+.fl-login-status.is-member::before{ background:var(--fl-blue2); }
+a.fl-login-status.is-guest:hover{ border-color:var(--fl-blue); color:var(--fl-blue); }
+.hero header .fl-login-status, .topbar .fl-login-status{
+  background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.55); color:#fff;
+}
+.hero header .fl-login-status.is-member, .topbar .fl-login-status.is-member{
+  background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.65); color:#fff;
+}
+.hero header .fl-login-status::before, .topbar .fl-login-status::before{ background:#cfe3f2; }
+.hero header .fl-login-status.is-member::before, .topbar .fl-login-status.is-member::before{ background:#e9b558; }
 /* ---- 検索オーバーレイ ---- */
 .fl-search-overlay{
   position:fixed; inset:0; z-index:400; background:rgba(4,16,31,.72);
@@ -61,6 +83,16 @@ header.top nav a.fl-nav-add{ white-space:nowrap; }
      移動は下部タブバーに一本化。対象ページは fl-features.js が body.fl-brandonly を付ける） */
   body.fl-brandonly header nav,
   body.fl-brandonly .topbar nav{ display:none; }
+  /* スマホでもログイン状態だけはヘッダー右端に出す（下部タブバーには触らない）。
+     状態が未確定でバッジが見えていない間は、従来どおりナビごと隠れる。 */
+  body.fl-brandonly header nav:has(> .fl-login-status.is-visible),
+  body.fl-brandonly .topbar nav:has(> .fl-login-status.is-visible){
+    display:flex !important; align-items:center; gap:0; margin-left:auto;
+  }
+  body.fl-brandonly header nav:has(> .fl-login-status.is-visible) > :not(.fl-login-status),
+  body.fl-brandonly .topbar nav:has(> .fl-login-status.is-visible) > :not(.fl-login-status){
+    display:none !important;
+  }
 }
 /* ---- バッジ類 ---- */
 .fl-badge-new{
@@ -251,7 +283,7 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
   .slide, .deck-slide, [class*="slide"]{ max-width:100%; }
 }
 @media print{
-  .fl-tabbar, .fl-search-btn, .fl-spot-ctl, .fl-printbtn, .modebar, .fl-page-search{ display:none !important; }
+  .fl-tabbar, .fl-search-btn, .fl-login-status, .fl-spot-ctl, .fl-printbtn, .modebar, .fl-page-search{ display:none !important; }
   body{ padding-bottom:0 !important; }
   .fl-spot-on .themes{ display:block; overflow:visible; }
   .fl-spot-on .theme{ margin-bottom:16px; }
