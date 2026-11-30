@@ -71,8 +71,10 @@
   // ナビ統一の対象外ページ：注目企業マップ（map.html）はページ固有のビュー切替
   // ボタンがナビ位置にあるため、ヘッダーナビには一切触らない（下部タブバーは通常どおり出す）。
   function navFullSkip() { return /\/map\.html$/.test(path); }
-  // 置き換えず従来の「不足分の追加」だけを行うページ：公開側の紹介LP・参加申込み
-  // （ユーザーが現行のナビを良いと確認済みのため、並びは変えない）。
+  // 置き換えず、各ページ固有の静的ナビだけを使うページ：公開側の紹介LP・参加申込み。
+  // 以前は会員向けナビの不足分を追加していたが、上部タブが多すぎるとの指摘
+  // （2026-11-30）を受けて追加をやめた。スマホでヘッダーをブランドだけにする
+  // 対象からも外す（申込みCTAをヘッダーに残すため）。
   function navAppendOnly() { return /lp\.html$|join\.html$/.test(path); }
   // 置き換え方式での現在地ラベル
   function navCurrentLabel(key) {
@@ -109,19 +111,8 @@
           if (a.textContent.trim() === cur) { a.classList.add('fl-current'); a.setAttribute('aria-current', 'page'); }
         });
       } else {
-      var existing = $all('a', nav).map(function (a) { return resolveHref(a.getAttribute('href') || ''); });
-      NAV.forEach(function (item) {
-        var href = navHref(item);
-        // ページ内アンカー（#themes）が既にある場合は「index.html#themes」を追加しない
-        var anchor = item.href.indexOf('#') !== -1 ? item.href.slice(item.href.indexOf('#')) : null;
-      var covered = existing.indexOf(resolveHref(href)) !== -1 ||
-          (anchor !== null && existing.indexOf(anchor) !== -1);
-        if (!covered) {
-          var a = document.createElement('a');
-          a.href = href; a.textContent = item.label; a.className = 'nl fl-nav-add';
-          nav.appendChild(a);
-        }
-      });
+      // 公開側（紹介LP・参加申込み）は静的ナビのみ。会員向けナビは追加しない
+      // （2026-11-30：上部タブが多すぎるとの指摘）。
       // 現在地ハイライト（トップはサイト直下の index.html だけ。企業一覧の
       // mock-design/company/index.html は /index.html で終わるため区別する）
       var topHref = resolveHref(navHref({ href: 'index.html' }));
@@ -138,8 +129,8 @@
         if (match) { a.classList.add('fl-current'); a.setAttribute('aria-current', 'page'); }
       });
       }
-      // 検索ボタン（申込みページは集中のため付けない）
-      if (!nav.querySelector('.fl-search-btn') && key !== 'apply') {
+      // 検索ボタン（申込みページと公開側ページには付けない）
+      if (!nav.querySelector('.fl-search-btn') && key !== 'apply' && !navAppendOnly()) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'fl-search-btn'; b.textContent = '検索';
         b.setAttribute('aria-label', 'サイト内検索を開く');
