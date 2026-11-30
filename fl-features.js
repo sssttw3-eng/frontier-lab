@@ -466,7 +466,7 @@
       cal.setAttribute('aria-label', '決算発表 ' + body + (status ? '（' + status + '）' : '') + (dm ? ' ' + rest : ''));
       cal.innerHTML =
         '<span class="fl-cal-tile"><span class="fl-cal-mon">' + (mon ? escapeHtml(mon) + '月' : '決算') + '</span>' +
-        '<span class="fl-cal-day' + (dayTx.length > 1 ? ' is-jun' : '') + '">' + escapeHtml(dayTx) + '</span></span>' +
+        '<span class="fl-cal-day' + (dayTx && !/^\d+$/.test(dayTx) ? ' is-jun' : '') + '">' + escapeHtml(dayTx) + '</span></span>' +
         '<span class="fl-cal-tx"><span class="fl-cal-label">決算発表</span>' +
         '<span class="fl-cal-rest">' + escapeHtml(rest) + (status ? '・' + status : '') + '</span></span>';
       chip.replaceWith(cal);

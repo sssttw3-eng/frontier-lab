@@ -367,18 +367,20 @@ button.fl-act-btn.on:hover{ background:var(--fl-blue); }
 .fl-head-main{ flex:1 1 180px; min-width:0; }
 .fl-head-main .fl-meta-row{ margin:8px 0 0; }
 /* 右上は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右） */
-.fl-head-side{ flex:0 1 auto; min-width:0; margin-left:auto; padding-top:6px; display:flex; flex-direction:row; align-items:stretch; gap:10px; }
+.fl-head-side{ flex:0 1 auto; min-width:0; margin-left:auto; padding-top:6px; display:flex; flex-direction:row; align-items:stretch; gap:16px; }
 .fl-head-side .fl-actions{ margin:0; flex:0 0 auto; }
 .fl-head-side .fl-deck-btn{ flex:0 0 auto; }
-/* 決算発表：小さなカレンダー型（月バンド＋日）＋残り日数 */
-.fl-cal{ display:flex; align-items:center; gap:9px; }
-.fl-cal-tile{ display:flex; flex-direction:column; align-items:center; width:47px; flex:none; border:1.5px solid var(--fl-blue); border-radius:10px; overflow:hidden; background:#fff; line-height:1.2; }
-.fl-cal-mon{ width:100%; text-align:center; background:var(--fl-blue); color:#fff; font-size:10.5px; font-weight:800; padding:2px 0 1px; letter-spacing:.06em; }
-.fl-cal-day{ font-size:19px; font-weight:900; color:var(--fl-navy); padding:2px 0 3px; font-family:'Inter',sans-serif; }
-.fl-cal-day.is-jun{ font-size:13px; padding:5px 0 6px; }
-.fl-cal-tx{ display:flex; flex-direction:column; gap:1px; line-height:1.35; }
-.fl-cal-label{ font-size:11px; font-weight:800; color:var(--fl-sub); letter-spacing:.08em; }
-.fl-cal-rest{ font-size:13.5px; font-weight:900; color:var(--fl-blue); white-space:nowrap; }
+/* 決算発表：小さなカレンダー型（月バンド＋日）＋残り日数。
+   紙のカレンダーのような上品な見た目に：枠は細い線色＋淡い影、月バンドは紺、
+   数字は太さを落として余白を広めに取る */
+.fl-cal{ display:flex; align-items:center; gap:12px; }
+.fl-cal-tile{ display:flex; flex-direction:column; align-items:center; width:54px; flex:none; border:1px solid var(--fl-line); border-radius:12px; overflow:hidden; background:#fff; line-height:1.2; box-shadow:0 1px 4px rgba(13,34,54,.10); }
+.fl-cal-mon{ width:100%; text-align:center; background:var(--fl-navy); color:#fff; font-size:11px; font-weight:700; padding:4px 0 3px; letter-spacing:.16em; }
+.fl-cal-day{ font-size:22px; font-weight:700; color:var(--fl-navy); padding:5px 0 6px; line-height:1.1; font-family:'Inter',sans-serif; }
+.fl-cal-day.is-jun{ font-size:14px; padding:8px 0 9px; }
+.fl-cal-tx{ display:flex; flex-direction:column; gap:3px; line-height:1.45; }
+.fl-cal-label{ font-size:11.5px; font-weight:700; color:var(--fl-sub); letter-spacing:.1em; }
+.fl-cal-rest{ font-size:14px; font-weight:800; color:var(--fl-blue); white-space:nowrap; }
 @media(min-width:561px){
   /* 右カラムに収めるため、ボタンは僅かにコンパクトにする */
   .fl-head-side .fl-act-btn{ font-size:13px; padding:11px 10px; gap:7px; }
