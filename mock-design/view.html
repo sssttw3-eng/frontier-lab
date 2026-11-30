@@ -156,7 +156,7 @@ if (!d) {
   var tail = '<p style="margin-top:32px"><a href="../index.html#calendar">← 決算カレンダーへ戻る</a></p>';
   if (d.summary || d.numbers || d.strengths || d.weakness || d.next || d.sources) {
     var h = head;
-    if (d.summary) h += '<div class="sechead"><span class="kick2">OVERVIEW</span><h2 class="sec">事業の概要</h2></div><p class="body" style="margin-top:16px">' + esc(d.summary) + '</p>';
+    if (d.summary) h += '<div class="sechead"><span class="kick2">OVERVIEW</span><h2 class="sec">事業概要の見解</h2></div><p class="body" style="margin-top:16px">' + esc(d.summary) + '</p>';
     if (d.numbers && d.numbers.length) {
       h += '<div class="sechead"><span class="kick2">KEY NUMBERS</span><h2 class="sec">主要数字</h2></div><p class="decl">単位はドルです。対象期間は各数字のラベルに、時点と出典は各数字の出典リンクに明記しています。</p><div class="numgrid">';
       d.numbers.forEach(function(n){
