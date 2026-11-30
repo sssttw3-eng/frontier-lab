@@ -625,7 +625,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 })();
 </script>
 <style>
-/* 決算カレンダー：非会員は各月の最初の2週だけ表示し、3週目以降はぼかし＋ロックカード（企業グリッドのゲートと同じ見せ方） */
+/* 決算カレンダー：非会員は全日程をぼかし＋ロックカードで全面ロック（月を切り替えても日程は見えない。企業グリッドのゲートと同じ見せ方） */
 .fl-cal-gwrap{position:relative}
 .fl-cal-locked{filter:blur(5px);-webkit-filter:blur(5px);pointer-events:none;-webkit-user-select:none;user-select:none}
 .fl-cal-veil{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:64px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 140px)}
@@ -634,7 +634,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 </style>
 <script>
 (function(){
-  var VISIBLE=14; // 最初の2週（7セル×2行）だけ見せる
+  var VISIBLE=0; // 非会員には日程を一切見せない（全セルをロックする全面ロック）
   var grid=document.getElementById('calGrid');
   if(!grid)return;
   var gwrap=document.createElement('div');gwrap.className='fl-cal-gwrap';
