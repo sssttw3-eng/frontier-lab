@@ -304,6 +304,30 @@
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  /* ============ YouTube更新お知らせ：videos.json の最新動画に日付とリンクを合わせる ============ */
+  function ytNotice() {
+    var box = $('.fl-ytnotice');
+    if (!box) return;
+    var dateEl = box.querySelector('[data-fl-yt-date]');
+    var linkEl = box.querySelector('[data-fl-yt-link]');
+    if (!dateEl || !linkEl) return;
+    fetch(abs('videos.json')).then(function (r) {
+      if (!r.ok) throw new Error('videos');
+      return r.json();
+    }).then(function (d) {
+      var items = (d && d.items) || [];
+      var best = null;
+      items.forEach(function (it) {
+        if (!it || !it.date || !it.id) return;
+        if (!best || it.date > best.date) best = it;
+      });
+      if (!best) return;
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(best.date);
+      if (m) dateEl.textContent = m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日';
+      linkEl.href = best.source || ('https://www.youtube.com/watch?v=' + best.id);
+    }).catch(function () { /* 取れないときはHTMLの初期表示のまま */ });
+  }
+
   /* ============ 4. 鮮度表示・新着・既読 ============ */
   function freshness() {
     var now = new Date();
@@ -691,6 +715,7 @@
 
   function init() {
     unifyNav();
+    ytNotice();
     watchLoginStatus();
     brandOnlyMobile();
     tabbar();
