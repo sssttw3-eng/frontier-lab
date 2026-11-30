@@ -463,8 +463,6 @@ function setup(){
     c.querySelectorAll('p').forEach(function(p){var L=(p.textContent||'').length;if(L>bl){bl=L;best=p}});
     if(best&&bl>110){
       c.dataset.flx='1';c.classList.add('flx');best.classList.add('flxp');
-      var h=document.createElement('span');h.className='flxhint';h.textContent='タップで開く \u25B8';
-      if(best.parentNode)best.parentNode.insertBefore(h,best.nextSibling);else c.appendChild(h);
       c.addEventListener('click',function(ev){
         if(document.body.classList.contains('shoot'))return;
         if(ev.target.closest('a'))return;
