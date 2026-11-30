@@ -694,4 +694,66 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
 })();
 </script>
+<style>
+/* 次の決算：非会員は日程・会社名をぼかし＋ロックカードでロック（決算カレンダーと同じ見せ方。見出しは残す） */
+.fl-next-wrap{position:relative}
+.fl-next-locked{filter:blur(5px);-webkit-filter:blur(5px);pointer-events:none;-webkit-user-select:none;user-select:none}
+.fl-next-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:44px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 120px)}
+@media (max-width:640px){.fl-next-veil{padding-top:30px}}
+@media print{.fl-next-veil{display:none}.fl-next-locked{filter:none;-webkit-filter:none}}
+</style>
+<script>
+(function(){
+  var sec=document.getElementById('next');
+  if(!sec)return;
+  var rows=sec.querySelector('.calrows');
+  if(!rows)return;
+  // ロック対象（一覧とカレンダーへのリンク）をラッパーにまとめ、ベールを重ねられるようにする。見出し（.blkhead の h2）は包まない。
+  var wrap=document.createElement('div');wrap.className='fl-next-wrap';
+  var inner=document.createElement('div');
+  rows.parentNode.insertBefore(wrap,rows);
+  wrap.appendChild(inner);
+  inner.appendChild(rows);
+  var kids=sec.children;
+  for(var i=0;i<kids.length;i++){
+    if(kids[i].tagName==='P'){inner.appendChild(kids[i]);break;}
+  }
+  // 見出し横の説明文にも日付が含まれるため、あわせてぼかす（見出し自体は残す）
+  var headP=sec.querySelector('.blkhead p');
+  // 会員ゲート：判定は gate.js が data-fl-state に出す（state-only）。未判定の間は非会員扱い。
+  var C=window.FL_JOIN||{};
+  var state=null,veil=null;
+  function isOpen(s){return s==='member'||s==='free';}
+  function buildCard(){
+    var v=document.createElement('div');v.className='fl-next-veil';
+    var c=document.createElement('div');c.className='fl-card';
+    var h=document.createElement('h2');h.textContent='この先は会員の方だけが読めます';c.appendChild(h);
+    var a=document.createElement('a');a.className='fl-btn';a.href=C.JOIN_URL||'#';a.textContent='フロンティアラボに参加する';
+    var s=document.createElement('span');s.className='fl-sub';
+    s.textContent=(C.FREE_NOTE&&(!C.FREE_DEADLINE||Date.now()<Date.parse(C.FREE_DEADLINE)))?C.FREE_NOTE:'';
+    c.appendChild(a);c.appendChild(s);v.appendChild(c);
+    return v;
+  }
+  function applyLock(){
+    var open=isOpen(state);
+    var targets=[inner];
+    if(headP)targets.push(headP);
+    targets.forEach(function(el){
+      el.classList.toggle('fl-next-locked',!open);
+      if(!open)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');
+      Array.prototype.forEach.call(el.querySelectorAll('a'),function(a){
+        if(!open)a.setAttribute('tabindex','-1');else a.removeAttribute('tabindex');
+      });
+    });
+    if(open){
+      if(veil){veil.remove();veil=null;}
+    }else{
+      if(!veil){veil=buildCard();wrap.appendChild(veil);}
+    }
+  }
+  function applyState(s){state=s;applyLock();}
+  applyState(document.documentElement.getAttribute('data-fl-state'));
+  new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
+})();
+</script>
 </body></html>
