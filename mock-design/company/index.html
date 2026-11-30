@@ -248,6 +248,64 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 })();
 </script>
 <script src="../../fl-features.js" defer></script>
+<style>
+/* 残りの会社：ぼかし＋エリア内スクロール（ボタンで全社表示に展開） */
+.fl-more{margin-top:44px}
+.fl-more-scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff;scrollbar-width:thin}
+.fl-more-inner{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;padding:6px 20px 20px}
+.fl-more-inner .sec:first-child{border-top:none;margin-top:14px;padding-top:6px}
+.fl-more-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.fl-more-note{margin:0;color:var(--sub);font-size:14px;line-height:1.7}
+.fl-more-btn{appearance:none;-webkit-appearance:none;border:none;cursor:pointer;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:15px;line-height:1.4;border-radius:999px;padding:11px 26px}
+.fl-more-btn:hover{background:var(--blue)}
+.fl-more.open .fl-more-scroll{max-height:none;overflow:visible;border:none;border-radius:0}
+.fl-more.open .fl-more-inner{filter:none;-webkit-filter:none;pointer-events:auto;-webkit-user-select:auto;user-select:auto;padding:0}
+.fl-more.open .fl-more-bar{display:none}
+@media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-inner{padding:6px 12px 16px}.fl-more-btn{width:100%}}
+</style>
+<script>
+(function(){
+  var LIMIT=40;
+  var heads=Array.prototype.slice.call(document.querySelectorAll('h2.sec'));
+  if(!heads.length)return;
+  var total=0,shown=0,splitAt=-1;
+  var counts=heads.map(function(h){
+    var g=h.nextElementSibling;
+    var n=(g&&g.classList&&g.classList.contains('mapgrid'))?g.querySelectorAll('.mapcell').length:0;
+    total+=n;return n;
+  });
+  for(var i=0;i<counts.length;i++){shown+=counts[i];if(shown>=LIMIT){splitAt=i+1;break;}}
+  if(splitAt<0||splitAt>=heads.length)return;
+  var rest=total-shown;
+  var wrap=document.createElement('div');wrap.className='fl-more';wrap.id='fl-more';
+  var scroll=document.createElement('div');scroll.className='fl-more-scroll';
+  var inner=document.createElement('div');inner.className='fl-more-inner';inner.setAttribute('aria-hidden','true');
+  scroll.appendChild(inner);wrap.appendChild(scroll);
+  var bar=document.createElement('div');bar.className='fl-more-bar';
+  var note=document.createElement('p');note.className='fl-more-note';
+  note.textContent='残り'+rest+'社は、ぼかして表示しています。エリア内はスクロールして眺められます。';
+  var btn=document.createElement('button');btn.type='button';btn.className='fl-more-btn';btn.id='fl-more-btn';
+  btn.textContent='すべての会社を見る（残り'+rest+'社）';
+  bar.appendChild(note);bar.appendChild(btn);wrap.appendChild(bar);
+  heads[splitAt].parentNode.insertBefore(wrap,heads[splitAt]);
+  for(var j=splitAt;j<heads.length;j++){
+    var h=heads[j];var g=h.nextElementSibling;
+    inner.appendChild(h);
+    if(g&&g.classList&&g.classList.contains('mapgrid'))inner.appendChild(g);
+  }
+  var links=inner.querySelectorAll('a');
+  Array.prototype.forEach.call(links,function(a){a.setAttribute('tabindex','-1');});
+  function open(){
+    if(wrap.classList.contains('open'))return;
+    wrap.classList.add('open');
+    inner.removeAttribute('aria-hidden');
+    Array.prototype.forEach.call(links,function(a){a.removeAttribute('tabindex');});
+  }
+  btn.addEventListener('click',open);
+  var q=document.getElementById('fl-company-q');
+  if(q){q.addEventListener('input',function(){if(q.value.replace(/\s+/g,' ').trim())open();});}
+})();
+</script>
 <script>
 (function(){
   var DEEP6=['palantir','nvidia','ionq','sofi','amd'];
