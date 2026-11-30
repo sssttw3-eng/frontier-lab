@@ -139,7 +139,7 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 /* ---- お知らせ枠：ベルアイコン付きカード ---- */
 .fl-announce{
   display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-  border:1px solid var(--fl-line); border-left:3px solid var(--fl-gold);
+  border:1px solid var(--fl-line);
   background:#fff; border-radius:12px; box-shadow:0 4px 14px rgba(13,34,54,.05);
   padding:12px 18px; font-size:14px; line-height:1.7; margin:20px 0;
 }
