@@ -149,6 +149,15 @@
     });
   }
 
+  // スマホでは移動を下部タブバーに一本化し、上部ヘッダーはブランド表示だけにする
+  // （CSS側の @media(max-width:820px) と対になる目印を body に付ける）。
+  // 対象外：map.html（ビュー切替ボタンがナビ位置にあり、隠すと機能が壊れる）、
+  // 紹介LP・参加申込み（ヘッダー内に申込みCTAボタンを含む公開側ページ）。
+  function brandOnlyMobile() {
+    if (navFullSkip() || navAppendOnly()) return;
+    document.body.classList.add('fl-brandonly');
+  }
+
   /* ============ 2. モバイル下部タブバー ============ */
   function tabbar() {
     if ($('.fl-tabbar')) return;
@@ -610,6 +619,7 @@
 
   function init() {
     unifyNav();
+    brandOnlyMobile();
     tabbar();
     freshness();
     companyPage();

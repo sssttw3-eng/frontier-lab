@@ -54,6 +54,10 @@ header.top nav a.fl-nav-add{ white-space:nowrap; }
   .fl-tabbar{ display:flex; }
   body{ padding-bottom:64px; }
   .modebar{ bottom:78px !important; }
+  /* スマホ：上部ヘッダーはブランドだけにする（リンク並びと検索ボタンは出さない。
+     移動は下部タブバーに一本化。対象ページは fl-features.js が body.fl-brandonly を付ける） */
+  body.fl-brandonly header nav,
+  body.fl-brandonly .topbar nav{ display:none; }
 }
 /* ---- バッジ類 ---- */
 .fl-badge-new{
