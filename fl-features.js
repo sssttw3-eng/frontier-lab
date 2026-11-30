@@ -491,18 +491,35 @@
       laterBtn.innerHTML = iconSvg('bookmark') + '<span class="fl-btn-label">あとで読む</span>';
       box.appendChild(laterBtn);
     }
-    if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(box, anchor);
-      if (anchor.tagName === 'P' && !anchor.children.length) anchor.remove();
+    // アクション行はヘッダー右上（ロゴ＋会社名と同じ行の右側エリア）へ置く。
+    // ヘッダーが無いページでは従来どおり元の位置に置く。
+    var inHead = false;
+    if (cohead) {
+      var side = document.createElement('div');
+      side.className = 'fl-head-side';
+      side.appendChild(box);
+      cohead.classList.add('fl-head-on');
+      cohead.appendChild(side);
+      inHead = true;
     }
-    // 見解／デッキの説明文はアクション行の下に残す
+    if (!inHead && anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(box, anchor);
+    }
+    if (anchor && anchor.tagName === 'P' && !anchor.children.length && anchor.parentNode) anchor.remove();
+    // 見解／デッキの説明文は、ヘッダーの下（メタ行の下）に残す
     var tabdef = $('.fl-tabdef');
-    if (tabdef) box.after(tabdef);
-    // 資料の公開区分（全文公開／会員限定）の注記を、デッキまわりの下に置く
+    if (tabdef) {
+      var tref = stale || meta || cohead;
+      if (tref && tref.parentNode) tref.after(tabdef); else box.after(tabdef);
+    }
+    // 資料の公開区分（全文公開／会員限定）の注記を、説明文の下に置く
     var tier = document.createElement('p');
     tier.className = 'fl-tier-note';
     tier.textContent = '資料は全文公開と会員限定の2区分です。全文公開の会社は全画面を誰でも読め、会員限定の会社は冒頭の数画面までを公開し、残りは会員だけが読めます。';
-    if (tabdef) tabdef.after(tier); else box.after(tier);
+    if (tabdef) tabdef.after(tier);
+    else if (meta && meta.parentNode) meta.after(tier);
+    else if (cohead && cohead.parentNode) cohead.after(tier);
+    else box.after(tier);
     if (tabs) tabs.remove();
   }
 
