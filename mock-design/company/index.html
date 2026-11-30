@@ -266,18 +266,27 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 </style>
 <script>
 (function(){
-  var LIMIT=40;
+  var LIMIT=30;
   var heads=Array.prototype.slice.call(document.querySelectorAll('h2.sec'));
   if(!heads.length)return;
-  var total=0,shown=0,splitAt=-1;
+  var total=0,splitAt=-1,partial=null;
   var counts=heads.map(function(h){
     var g=h.nextElementSibling;
     var n=(g&&g.classList&&g.classList.contains('mapgrid'))?g.querySelectorAll('.mapcell').length:0;
     total+=n;return n;
   });
-  for(var i=0;i<counts.length;i++){shown+=counts[i];if(shown>=LIMIT){splitAt=i+1;break;}}
-  if(splitAt<0||splitAt>=heads.length)return;
-  var rest=total-shown;
+  if(total<=LIMIT)return;
+  var cum=0;
+  for(var i=0;i<counts.length;i++){
+    if(cum+counts[i]>=LIMIT){
+      splitAt=i+1;
+      if(cum+counts[i]>LIMIT)partial={head:heads[i],keep:LIMIT-cum};
+      break;
+    }
+    cum+=counts[i];
+  }
+  if(splitAt<0||splitAt>heads.length)return;
+  var rest=total-LIMIT;
   var wrap=document.createElement('div');wrap.className='fl-more';wrap.id='fl-more';
   var scroll=document.createElement('div');scroll.className='fl-more-scroll';
   var inner=document.createElement('div');inner.className='fl-more-inner';inner.setAttribute('aria-hidden','true');
@@ -288,7 +297,21 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   var btn=document.createElement('button');btn.type='button';btn.className='fl-more-btn';btn.id='fl-more-btn';
   btn.textContent='すべての会社を見る（残り'+rest+'社）';
   bar.appendChild(note);bar.appendChild(btn);wrap.appendChild(bar);
-  heads[splitAt].parentNode.insertBefore(wrap,heads[splitAt]);
+  if(splitAt<heads.length){
+    heads[splitAt].parentNode.insertBefore(wrap,heads[splitAt]);
+  }else{
+    var lastH=heads[heads.length-1];var lastG=lastH.nextElementSibling;
+    (lastG||lastH).parentNode.insertBefore(wrap,(lastG||lastH).nextSibling);
+  }
+  if(partial){
+    var pg=partial.head.nextElementSibling;
+    if(pg&&pg.classList&&pg.classList.contains('mapgrid')){
+      var pcells=Array.prototype.slice.call(pg.querySelectorAll('.mapcell'));
+      var g2=document.createElement('div');g2.className='mapgrid';
+      pcells.slice(partial.keep).forEach(function(c){g2.appendChild(c);});
+      inner.appendChild(g2);
+    }
+  }
   for(var j=splitAt;j<heads.length;j++){
     var h=heads[j];var g=h.nextElementSibling;
     inner.appendChild(h);

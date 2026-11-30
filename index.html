@@ -549,19 +549,12 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 </style>
 <script>
 (function(){
-  var LIMIT=40;
+  var LIMIT=30;
   var grid=document.getElementById('mapgrid');
   if(!grid)return;
   var cells=Array.prototype.slice.call(grid.querySelectorAll('.mapcell'));
   if(cells.length<=LIMIT)return;
-  var shown=0,i=0;
-  while(i<cells.length){
-    var t=cells[i].getAttribute('data-tag');var j=i;
-    while(j<cells.length&&cells[j].getAttribute('data-tag')===t)j++;
-    shown+=(j-i);i=j;
-    if(shown>=LIMIT)break;
-  }
-  var splitAt=i;
+  var splitAt=LIMIT;
   if(splitAt>=cells.length)return;
   var rest=cells.length-splitAt;
   var wrap=document.createElement('div');wrap.className='fl-more';wrap.id='fl-more';
