@@ -40,6 +40,16 @@ ul.mplist li{padding:12px 2px;border-bottom:1px solid var(--line);font-size:14.5
 ul.mplist li:last-child{border-bottom:none}
 ul.mplist a{font-weight:900;text-decoration:none}
 ul.mplist .sub{font-size:12.5px;color:var(--sub)}
+.invlist{margin-top:6px}
+.invlist .irow{display:flex;gap:12px;padding:13px 0 14px;border-top:1px solid var(--line)}
+.invlist .irow:last-child{padding-bottom:2px}
+.invlist .ic{width:36px;height:36px;border-radius:11px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.invlist .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.invlist .imain{flex:1;min-width:0}
+.invlist .name{font-weight:800;font-size:14.5px}
+.invlist .name a{color:var(--navy);text-decoration:none}
+.invlist .name a:hover{text-decoration:underline}
+.invlist .note{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:3px}
 label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.85;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 label.chk input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:var(--blue)}
 label.chk .sub{font-size:12.5px;color:var(--sub);margin-left:4px}
@@ -56,13 +66,13 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 <h2 class="sec">会員コンテンツ</h2>
 <div class="card">
 <p>今週の論点、企業の資料、決算カレンダーなど、会員向けコンテンツはここから開けます。</p>
-<ul class="mplist">
-<li><a href="../index.html#themes">今週の市場の論点</a> <span class="sub">毎週月曜更新・4本</span></li>
-<li><a href="company/index.html">6社の完全資料と注目企業114社</a> <span class="sub">決算から48時間以内に更新</span></li>
-<li><a href="../index.html#calendar">決算カレンダー</a> <span class="sub">毎週月曜更新</span></li>
-<li><a href="archive.html#lectures">講座動画</a> <span class="sub">会員ライブのアーカイブ</span></li>
-<li><a href="guide.html">活用ガイド</a> <span class="sub">毎週の流れ 5ステップ</span></li>
-</ul>
+<div class="invlist">
+<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><div class="imain"><div class="name"><a href="../index.html#themes">今週の市場の論点</a></div><div class="note">毎週月曜更新・4本</div></div></div>
+<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div class="imain"><div class="name"><a href="company/index.html">6社の完全資料と注目企業114社</a></div><div class="note">決算から48時間以内に更新</div></div></div>
+<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="imain"><div class="name"><a href="../index.html#calendar">決算カレンダー</a></div><div class="note">毎週月曜更新</div></div></div>
+<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></div><div class="imain"><div class="name"><a href="archive.html#lectures">講座動画</a></div><div class="note">会員ライブのアーカイブ</div></div></div>
+<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21v-3h4v-4h4v-4h4V6h4"/></svg></div><div class="imain"><div class="name"><a href="guide.html">活用ガイド</a></div><div class="note">毎週の流れ 5ステップ</div></div></div>
+</div>
 </div>
 
 <h2 class="sec">プラン</h2>
