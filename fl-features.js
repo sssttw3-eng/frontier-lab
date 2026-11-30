@@ -254,16 +254,22 @@
   }
 
   /* ============ 5. 追う企業 / あとで読む ============ */
+  // アイコン付きボタンではラベル部分（.fl-btn-label）だけを書き換え、アイコンを消さない
+  function setBtnLabel(btn, text) {
+    var l = btn.querySelector('.fl-btn-label');
+    if (l) l.textContent = text; else btn.textContent = text;
+  }
+  function laterOnText(btn) { return btn.querySelector('.fl-btn-label') ? 'あとで読む' : 'あとで読む ✓'; }
   function toggles() {
     $all('[data-fl-follow]').forEach(function (btn) {
       var slug = btn.getAttribute('data-fl-follow');
       var list = read('fl-follow', []);
-      if (list.indexOf(slug) !== -1) { btn.classList.add('on'); btn.textContent = '追っている企業'; }
+      if (list.indexOf(slug) !== -1) { btn.classList.add('on'); setBtnLabel(btn, '追っている企業'); }
       btn.addEventListener('click', function () {
         var l = read('fl-follow', []);
         var i = l.indexOf(slug);
-        if (i === -1) { l.push(slug); btn.classList.add('on'); btn.textContent = '追っている企業'; }
-        else { l.splice(i, 1); btn.classList.remove('on'); btn.textContent = 'この企業を追う'; }
+        if (i === -1) { l.push(slug); btn.classList.add('on'); setBtnLabel(btn, '追っている企業'); }
+        else { l.splice(i, 1); btn.classList.remove('on'); setBtnLabel(btn, 'この企業を追う'); }
         store('fl-follow', l);
       });
     });
@@ -271,17 +277,17 @@
       var id = btn.getAttribute('data-fl-later');
       var list = read('fl-later', []);
       var has = list.some(function (x) { return x.id === id; });
-      if (has) { btn.classList.add('on'); btn.textContent = 'あとで読む ✓'; }
+      if (has) { btn.classList.add('on'); setBtnLabel(btn, laterOnText(btn)); }
       btn.addEventListener('click', function () {
         var l = read('fl-later', []);
         var i = -1;
         l.forEach(function (x, n) { if (x.id === id) i = n; });
         if (i === -1) {
           l.push({ id: id, title: btn.getAttribute('data-fl-title') || document.title, url: btn.getAttribute('data-fl-url') || location.href });
-          btn.classList.add('on'); btn.textContent = 'あとで読む ✓';
+          btn.classList.add('on'); setBtnLabel(btn, laterOnText(btn));
         } else {
           l.splice(i, 1);
-          btn.classList.remove('on'); btn.textContent = 'あとで読む';
+          btn.classList.remove('on'); setBtnLabel(btn, 'あとで読む');
         }
         store('fl-later', l);
       });
@@ -289,6 +295,87 @@
     $all('[data-fl-print]').forEach(function (btn) {
       btn.addEventListener('click', function () { window.print(); });
     });
+  }
+
+  /* ============ 5.5 企業ページ：上部の検索窓＋アクション行の統一 ============ */
+  var ICON = {
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9a1 1 0 0 1 1 1v14.5l-5.5-4-5.5 4V5a1 1 0 0 1 1-1z"/></svg>',
+    deck: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5v2.5M8.5 21h7"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/></svg>'
+  };
+  function iconSvg(name) { return '<span class="fl-ic" aria-hidden="true">' + ICON[name] + '</span>'; }
+  function isCompanyPage() {
+    return /\/company\/[^\/]+\.html$/.test(path) && !/\/company\/index\.html$/.test(path);
+  }
+  function companyPage() {
+    if (!isCompanyPage()) return;
+    var wrap = $('.wrap');
+    // 上部の検索窓（送信すると横断検索の結果ページへ。既存の検索オーバーレイ／検索ページと同線）
+    if (wrap && !$('.fl-page-search', wrap)) {
+      var form = document.createElement('form');
+      form.className = 'fl-page-search';
+      form.setAttribute('role', 'search');
+      form.innerHTML = iconSvg('search') +
+        '<input type="search" name="q" placeholder="企業・論点・資料を検索" aria-label="サイト内検索">';
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = form.querySelector('input').value.trim();
+        location.href = navHref({ href: 'mock-design/search.html' }) + (q ? '?q=' + encodeURIComponent(q) : '');
+      });
+      wrap.insertBefore(form, wrap.firstChild);
+    }
+    // アクション行：追う（＋アイコン）／ [見解資料デッキ｜あとで読む（しおりアイコン）] の同格2ボタン
+    var tabs = $('.fl-tabs');
+    var followBtn = $('[data-fl-follow]');
+    var laterBtn = $('[data-fl-later]');
+    if (!followBtn && !laterBtn) return;
+    var deck = null;
+    if (tabs) {
+      var da = $all('a', tabs).filter(function (a) { return !a.classList.contains('on'); })[0];
+      if (da) {
+        var sm = da.querySelector('small');
+        deck = { href: da.getAttribute('href'), sub: sm ? sm.textContent : '' };
+      }
+    }
+    var box = document.createElement('div');
+    box.className = 'fl-actions';
+    // ボタンを box へ移す前に、元の段落（差し込み位置）を確保する
+    var anchor = (followBtn && followBtn.parentNode) || (laterBtn && laterBtn.parentNode);
+    if (followBtn) {
+      followBtn.innerHTML = iconSvg('plus') + '<span class="fl-btn-label">この企業を追う</span>';
+      box.appendChild(followBtn);
+    }
+    var pair = document.createElement('div');
+    pair.className = 'fl-act-pair';
+    if (deck) {
+      var a = document.createElement('a');
+      a.className = 'fl-act-btn fl-deck-btn';
+      a.href = deck.href;
+      a.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span>' +
+        (deck.sub ? '<small>' + escapeHtml(deck.sub) + '</small>' : '') + '</span>';
+      pair.appendChild(a);
+    } else {
+      var sp = document.createElement('span');
+      sp.className = 'fl-act-btn fl-deck-btn is-soon';
+      sp.setAttribute('aria-disabled', 'true');
+      sp.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span><small>準備中</small></span>';
+      pair.appendChild(sp);
+    }
+    if (laterBtn) {
+      laterBtn.classList.add('fl-act-btn');
+      laterBtn.innerHTML = iconSvg('bookmark') + '<span class="fl-btn-label">あとで読む</span>';
+      pair.appendChild(laterBtn);
+    }
+    box.appendChild(pair);
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(box, anchor);
+      if (anchor.tagName === 'P' && !anchor.children.length) anchor.remove();
+    }
+    // 見解／デッキの説明文はアクション行の下に残す
+    var tabdef = $('.fl-tabdef');
+    if (tabdef) box.after(tabdef);
+    if (tabs) tabs.remove();
   }
 
   /* ============ 6. スポットライト：手動スワイプ式カルーセル（自動回転なし） ============ */
@@ -453,6 +540,7 @@
     unifyNav();
     tabbar();
     freshness();
+    companyPage();
     toggles();
     spotlight();
     welcome();
