@@ -11,6 +11,10 @@ header.top nav a.fl-current, .hero header nav a.fl-current{
 }
 .hero header nav a.fl-current{ color:#fff; }
 header.top nav a.fl-nav-add{ white-space:nowrap; }
+/* atlas系（上場予定）の .site-nav と、論点アーカイブの .topbar での現在地 */
+.site-nav a.fl-current, .topbar nav a.fl-current{
+  font-weight:900; border-bottom:2px solid var(--fl-gold); padding-bottom:2px;
+}
 .fl-search-btn{
   border:1.5px solid var(--fl-line); background:#fff; border-radius:999px;
   font-family:inherit; font-weight:800; font-size:12.5px; color:var(--fl-navy);
@@ -281,30 +285,40 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
   font-size:15px; color:var(--fl-navy); padding:12px 0;
 }
 .fl-page-search input:focus{ outline:none; }
-.fl-actions{ margin:16px 0 6px; max-width:640px; }
-.fl-actions .fl-follow-btn{
-  display:inline-flex; align-items:center; gap:8px;
-  padding:11px 22px; font-size:14px; margin:0 0 10px;
+/* ---- 企業ページ：日付メタ行（決算発表／ページ更新をアイコン＋ラベルで区別） ---- */
+.fl-meta-row{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; }
+.fl-meta-row .dchip, .fl-meta-row .fl-badge-fresh{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:800; line-height:1.5;
+  border-radius:999px; padding:4px 13px; margin:0; white-space:nowrap;
+  background:var(--fl-sky); color:var(--fl-blue); border:1px solid var(--fl-line);
 }
+/* 「見込み」チップの黄色を、サイトの青系トーンに統一する */
+.fl-meta-row .dchip.est{ background:var(--fl-sky); color:var(--fl-blue); border-color:var(--fl-line); }
+.fl-meta-row .fl-ic svg{ width:14px; height:14px; }
+/* ---- 企業ページ：アクション行（3ボタンを同格・同サイズで1行に） ---- */
+.fl-actions{ display:flex; gap:10px; margin:16px 0 6px; }
 .fl-actions .fl-follow-btn.on::after{ content:none; }
-.fl-act-pair{ display:flex; gap:10px; }
 .fl-act-btn{
   flex:1 1 0; display:flex; align-items:center; justify-content:center; gap:10px;
   padding:13px 14px; margin:0; border:1.5px solid var(--fl-blue); border-radius:14px;
   background:#fff; color:var(--fl-blue); font-family:inherit;
-  font-size:14.5px; font-weight:900; text-decoration:none; cursor:pointer;
+  font-size:14.5px; font-weight:900; text-decoration:none; cursor:pointer; line-height:1.35;
 }
 .fl-act-tx{ display:flex; flex-direction:column; align-items:flex-start; gap:1px; line-height:1.35; }
 .fl-act-btn small{ font-size:11.5px; font-weight:700; color:var(--fl-sub); }
 a.fl-deck-btn:hover{ background:var(--fl-sky); }
 button.fl-act-btn:hover{ background:var(--fl-sky); }
 button.fl-act-btn.on:hover{ background:var(--fl-blue); }
+.fl-actions .fl-follow-btn.on, .fl-actions .fl-later-btn.on{ background:var(--fl-blue); color:#fff; }
 .fl-later-btn.on .fl-ic svg{ fill:currentColor; }
 .fl-deck-btn.is-soon{
   background:var(--fl-paper); border-color:var(--fl-line); color:var(--fl-sub); cursor:default;
 }
-.fl-deck-btn.is-soon small{ color:#7a5b12; font-weight:800; }
-@media(max-width:480px){
-  .fl-act-btn{ font-size:13.5px; padding:12px 8px; gap:7px; }
-  .fl-act-btn .fl-ic svg{ width:17px; height:17px; }
+.fl-deck-btn.is-soon small{ color:var(--fl-sub); font-weight:800; }
+@media(max-width:560px){
+  .fl-actions{ gap:8px; }
+  .fl-actions .fl-act-btn{ flex-direction:column; gap:5px; font-size:12.5px; padding:11px 6px; }
+  .fl-actions .fl-act-tx{ align-items:center; text-align:center; }
+  .fl-actions .fl-ic svg{ width:17px; height:17px; }
 }

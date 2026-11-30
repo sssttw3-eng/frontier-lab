@@ -36,6 +36,7 @@
     if (/\/$|index\.html$/.test(path) && path.indexOf('mock-design') === -1) return 'top';
     if (/company\/index\.html$/.test(path)) return 'companies';
     if (/ipo\.html$/.test(path)) return 'ipo';
+    if (/theme-[^\/]+\.html$|themes-archive\.html$/.test(path)) return 'themes';
     if (/archive\.html$/.test(path)) return 'archive';
     if (/guide\.html$/.test(path)) return 'guide';
     if (/mypage\.html$/.test(path)) return 'mypage';
@@ -43,6 +44,8 @@
     if (/lp\.html$/.test(path)) return 'lp';
     if (/join\.html$/.test(path)) return 'join';
     if (/apply\.html$|confirm\.html$|thanks\.html$/.test(path)) return 'apply';
+    if (/\/company\/[^\/]+\.html$/.test(path)) return 'company';
+    if (/\/map\.html$/.test(path)) return 'map';
     return '';
   }
   function navHref(item) {
@@ -65,11 +68,47 @@
     if (href.charAt(0) === '#') return href;
     try { return new URL(href, 'http://x' + pageDir()).pathname; } catch (e) { return href; }
   }
+  // ナビ統一の対象外ページ：注目企業マップ（map.html）はページ固有のビュー切替
+  // ボタンがナビ位置にあるため、ヘッダーナビには一切触らない（下部タブバーは通常どおり出す）。
+  function navFullSkip() { return /\/map\.html$/.test(path); }
+  // 置き換えず従来の「不足分の追加」だけを行うページ：公開側の紹介LP・参加申込み
+  // （ユーザーが現行のナビを良いと確認済みのため、並びは変えない）。
+  function navAppendOnly() { return /lp\.html$|join\.html$/.test(path); }
+  // 置き換え方式での現在地ラベル
+  function navCurrentLabel(key) {
+    if (key === 'mypage') return 'My Page';
+    if (key === 'company' || key === 'companies' || key === 'map') return '注目企業';
+    if (key === 'themes') return '今週の論点';
+    return '';
+  }
   function unifyNav() {
-    var navs = $all('header.top nav, .hero header nav, header nav, .site-nav');
+    if (navFullSkip()) return;
+    var replace = !navAppendOnly();
+    var navs = $all(replace
+      ? 'header.top nav, .hero header nav, header nav, .site-nav, .topbar nav'
+      : 'header.top nav, .hero header nav, header nav, .site-nav');
     if (!navs.length) return;
     var key = pageKey();
     navs.forEach(function (nav) {
+      if (replace) {
+        // 会員トップの5項目（リンク4＋検索）に静的ナビを置き換える。
+        // 既に同じ並びのページ（トップ・My Page・ガイド等）はDOMを触らない。
+        var labels = $all('a', nav).map(function (a) { return a.textContent.trim(); });
+        var std = NAV.map(function (i) { return i.label; });
+        var same = labels.length === std.length && labels.every(function (l, i) { return l === std[i]; });
+        if (!same) {
+          nav.innerHTML = '';
+          NAV.forEach(function (item) {
+            var a = document.createElement('a');
+            a.href = navHref(item); a.textContent = item.label; a.className = 'fl-nav-std';
+            nav.appendChild(a);
+          });
+        }
+        var cur = navCurrentLabel(key);
+        if (cur) $all('a', nav).forEach(function (a) {
+          if (a.textContent.trim() === cur) { a.classList.add('fl-current'); a.setAttribute('aria-current', 'page'); }
+        });
+      } else {
       var existing = $all('a', nav).map(function (a) { return resolveHref(a.getAttribute('href') || ''); });
       NAV.forEach(function (item) {
         var href = navHref(item);
@@ -98,6 +137,7 @@
         if (key === 'mypage' && /mypage\.html$/.test(h)) match = true;
         if (match) { a.classList.add('fl-current'); a.setAttribute('aria-current', 'page'); }
       });
+      }
       // 検索ボタン（申込みページは集中のため付けない）
       if (!nav.querySelector('.fl-search-btn') && key !== 'apply') {
         var b = document.createElement('button');
@@ -126,8 +166,9 @@
       var a = document.createElement('a');
       a.href = navHref(it);
       a.innerHTML = '<span class="ti">' + it.icon + '</span>' + it.label;
-      if (key === it.k || (key === 'themes' && it.k === 'themes')) a.classList.add('fl-current');
       if (it.search) a.addEventListener('click', function (e) { e.preventDefault(); openSearch(); });
+      var eff = (key === 'company' || key === 'companies') ? 'map' : key;
+      if (eff === it.k) a.classList.add('fl-current');
       nav.appendChild(a);
     });
     document.body.appendChild(nav);
@@ -302,11 +343,15 @@
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9a1 1 0 0 1 1 1v14.5l-5.5-4-5.5 4V5a1 1 0 0 1 1-1z"/></svg>',
     deck: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5v2.5M8.5 21h7"/></svg>',
-    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/></svg>'
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>'
   };
   function iconSvg(name) { return '<span class="fl-ic" aria-hidden="true">' + ICON[name] + '</span>'; }
   function isCompanyPage() {
-    return /\/company\/[^\/]+\.html$/.test(path) && !/\/company\/index\.html$/.test(path);
+    if (/\/company\/[^\/]+\.html$/.test(path) && !/\/company\/index\.html$/.test(path)) return true;
+    // 見解ページ（view.html）も同じヘッダー構造を持つため対象に含める
+    return /\/view\.html$/.test(path);
   }
   function companyPage() {
     if (!isCompanyPage()) return;
@@ -325,7 +370,36 @@
       });
       wrap.insertBefore(form, wrap.firstChild);
     }
-    // アクション行：追う（＋アイコン）／ [見解資料デッキ｜あとで読む（しおりアイコン）] の同格2ボタン
+    // 日付のメタ行：決算発表チップ（カレンダー）とページ更新バッジ（リフレッシュ）を
+    // アイコン＋ラベル付き・同サイズのチップにして、見出しの下に1行で並べる。
+    // 日付そのものは変えず、ラベルの言い換えとアイコンの追加だけを行う。
+    var cohead = $('.cohead');
+    var h1 = cohead ? $('h1', cohead) : $('h1');
+    var chip = cohead ? $('.dchip', cohead) : null;
+    var fresh = h1 ? $('.fl-badge-fresh', h1) : null;
+    var stale = h1 ? $('.fl-stale-note', h1) : null;
+    if (cohead && (chip || fresh)) {
+      var meta = document.createElement('div');
+      meta.className = 'fl-meta-row';
+      if (chip) {
+        chip.textContent = chip.textContent.replace(/^発表：/, '決算発表：');
+        chip.insertAdjacentHTML('afterbegin', iconSvg('calendar'));
+        meta.appendChild(chip);
+      }
+      if (fresh && h1) {
+        var upd = h1.getAttribute('data-fl-updated');
+        fresh.textContent = 'ページ更新 ' + (upd ? upd.replace(/-/g, '/') : fresh.textContent.replace(/^更新\s*/, ''));
+        fresh.insertAdjacentHTML('afterbegin', iconSvg('refresh'));
+        meta.appendChild(fresh);
+      }
+      cohead.after(meta);
+      if (stale) meta.after(stale);
+    }
+    // 訂正履歴（.fl-correction）は .wrap の外に置かれていて左に寄って見えるため、
+    // 他のブロックと同じ .wrap の末尾へ移して幅・寄せを揃える
+    var corr = $('.fl-correction');
+    if (corr && wrap && !wrap.contains(corr)) wrap.appendChild(corr);
+    // アクション行：追う／見解資料デッキ／あとで読む を同格・同サイズで1行に並べる
     var tabs = $('.fl-tabs');
     var followBtn = $('[data-fl-follow]');
     var laterBtn = $('[data-fl-later]');
@@ -343,31 +417,29 @@
     // ボタンを box へ移す前に、元の段落（差し込み位置）を確保する
     var anchor = (followBtn && followBtn.parentNode) || (laterBtn && laterBtn.parentNode);
     if (followBtn) {
+      followBtn.classList.add('fl-act-btn');
       followBtn.innerHTML = iconSvg('plus') + '<span class="fl-btn-label">この企業を追う</span>';
       box.appendChild(followBtn);
     }
-    var pair = document.createElement('div');
-    pair.className = 'fl-act-pair';
     if (deck) {
       var a = document.createElement('a');
       a.className = 'fl-act-btn fl-deck-btn';
       a.href = deck.href;
       a.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span>' +
         (deck.sub ? '<small>' + escapeHtml(deck.sub) + '</small>' : '') + '</span>';
-      pair.appendChild(a);
+      box.appendChild(a);
     } else {
       var sp = document.createElement('span');
       sp.className = 'fl-act-btn fl-deck-btn is-soon';
       sp.setAttribute('aria-disabled', 'true');
       sp.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span><small>準備中</small></span>';
-      pair.appendChild(sp);
+      box.appendChild(sp);
     }
     if (laterBtn) {
       laterBtn.classList.add('fl-act-btn');
       laterBtn.innerHTML = iconSvg('bookmark') + '<span class="fl-btn-label">あとで読む</span>';
-      pair.appendChild(laterBtn);
+      box.appendChild(laterBtn);
     }
-    box.appendChild(pair);
     if (anchor && anchor.parentNode) {
       anchor.parentNode.insertBefore(box, anchor);
       if (anchor.tagName === 'P' && !anchor.children.length) anchor.remove();
