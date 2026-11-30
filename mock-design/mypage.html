@@ -31,6 +31,7 @@ h1{font-family:'Shippori Mincho',serif;font-size:30px;font-weight:700;color:var(
 h2.sec{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:700;color:var(--navy);margin:44px 0 0}
 .card{border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:14px;background:var(--paper)}
 .card .fl-facts th{background:#fff}
+@media(min-width:840px){.fl-facts.plan th{width:86px}.fl-facts.plan td.nw{white-space:nowrap}}
 .card p{font-size:14px;line-height:1.95;color:#33506b}
 .card p+p{margin-top:8px}
 .card .big{font-family:'Inter',sans-serif;font-size:26px;font-weight:800;color:var(--navy)}
@@ -80,9 +81,9 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 <div class="card">
 <p><b style="color:var(--navy)">個人プラン</b></p>
 <p class="big">月額2,980円 <small>（税込）</small></p>
-<table class="fl-facts">
+<table class="fl-facts plan">
 <tr><th>初回請求</th><td>2027年2月1日。1月31日までの入会は無料です。</td></tr>
-<tr><th>改定</th><td>2027年4月以降に月額5,000円へ。お知らせの日から30日以上あとの最初の更新日から適用します。</td></tr>
+<tr><th>改定</th><td class="nw">2027年4月以降に月額5,000円へ。お知らせの日から30日以上あとの最初の更新日から適用します。</td></tr>
 <tr><th>管理</th><td><a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で、次回更新日とカード情報を確認できます。</td></tr>
 </table>
 </div>
