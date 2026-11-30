@@ -8,6 +8,19 @@
   var C = window.FL_JOIN || {}, root = document.documentElement;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
+  // 運営用：URLの ?flswitch=member / ?flswitch=guest で表示状態を切り替え、パラメータは履歴に残さない（画面には何も出さない）
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search), sw = q.get('flswitch');
+      if (sw !== 'member' && sw !== 'guest') return;
+      if (sw === 'member') ls('fl_member', 'flswitch');
+      else try { localStorage.removeItem('fl_member'); } catch (e) {}
+      q.delete('flswitch');
+      var rest = q.toString();
+      window.history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+    } catch (e) {}
+  })();
+
   function decide(cb) {
     var s = root.getAttribute('data-fl-state');
     if (s) return cb(s);
