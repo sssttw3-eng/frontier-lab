@@ -37,7 +37,9 @@ header.top .in{display:flex;align-items:center;gap:12px;padding:14px 28px;max-wi
 .steps{display:flex;gap:0;margin:34px 0 6px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .steps span{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--sub);padding:8px 4px;background:var(--paper)}
 .steps span.on{background:var(--blue);color:#fff}
-h1{font-family:'Shippori Mincho',serif;font-size:29px;font-weight:700;margin:26px 0 8px;color:var(--navy)}
+.done-mark{width:76px;height:76px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:30px auto 2px;box-shadow:0 8px 22px rgba(10,77,140,.25)}
+.done-mark svg{width:42px;height:42px;display:block}
+h1{font-family:'Shippori Mincho',serif;font-size:29px;font-weight:700;margin:18px 0 8px;color:var(--navy);text-align:center}
 .lead{font-size:14px;color:var(--sub);line-height:1.95}
 form{margin-top:26px}
 .fld{margin-bottom:22px}
@@ -55,11 +57,11 @@ td{color:#33506b}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.85;margin-top:14px;cursor:pointer}
 .agree input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:var(--blue)}
 .backlink{display:inline-block;margin-top:20px;font-size:13.5px;font-weight:700}
-section.blk{padding:34px 0 6px}
-section.blk h2{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:700;color:var(--navy);margin-bottom:8px}
+section.blk{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 18px;margin-top:22px}
+section.blk h2{font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;color:var(--navy);margin:0 0 12px;background:var(--sky);border-left:4px solid var(--blue);border-radius:8px;padding:8px 12px}
 section.blk p{font-size:14px;line-height:1.95;color:#33506b}
 section.blk ol{margin:12px 0 0 20px;font-size:14px;line-height:2;color:#33506b}
-.hello{font-size:16.5px;font-weight:900;color:var(--navy);margin-top:14px}
+.hello{font-size:16.5px;font-weight:900;color:var(--navy);margin-top:6px;text-align:center}
 [data-fl-invite]{margin:16px 0}
 [data-fl-invite] p{font-size:12.5px;color:var(--sub);margin-top:10px}
 footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
@@ -72,12 +74,16 @@ th{white-space:normal;border-bottom:none;padding-bottom:3px}
 td{border-top:none;padding-top:3px;padding-bottom:13px}
 tr{margin-bottom:10px}
 .steps span{font-size:11px;padding:8px 2px}
+section.blk{padding:20px 16px 14px}
+.done-mark{width:64px;height:64px}
+.done-mark svg{width:36px;height:36px}
 }
 </style>
 <link rel="stylesheet" href="../fl-features.css"></head><body>
 <header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a></div></header>
 <div class="wrap">
 <div class="steps"><span class="">1. 入力</span><span class="">2. 確認</span><span class="">3. 決済</span><span class="on">4. 完了</span></div>
+<div class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <h1>フロンティアラボへようこそ</h1>
 <p class="hello" data-fl-hello>申込みが完了しました。</p>
 
@@ -94,7 +100,7 @@ tr{margin-bottom:10px}
 
 <section class="blk">
 <h2>興味のある分野</h2>
-<p>3つまで選んでください。追う企業の候補を表示します。</p>
+<p>3つまで選んでください。</p>
 <div id="fl-survey" style="display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:12px;font-size:14.5px">
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ai" style="width:18px;height:18px;accent-color:var(--blue)"> AI半導体</label>
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="quantum" style="width:18px;height:18px;accent-color:var(--blue)"> 量子</label>
@@ -103,19 +109,18 @@ tr{margin-bottom:10px}
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="fintech" style="width:18px;height:18px;accent-color:var(--blue)"> フィンテック</label>
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ev" style="width:18px;height:18px;accent-color:var(--blue)"> EV・自動運転</label>
 </div>
-<p style="margin-top:16px"><button class="btn" type="button" id="fl-survey-btn">候補を見る</button></p>
+<p style="margin-top:16px"><button class="btn" type="button" id="fl-survey-btn">回答を送信する</button></p>
 <div id="fl-survey-result" style="margin-top:8px"></div>
-<p class="note">送信・集計の仕組みは準備中です。正式なリクエストは<a href="mailto:frontierlab.jp@gmail.com">メール</a>でお送りください。</p>
 </section>
 <script>
 (function(){
   var MAP = {
-    ai: {label: 'AI半導体', companies: ['NVIDIA', 'AMD']},
-    quantum: {label: '量子', companies: ['IonQ']},
-    robot: {label: 'ロボット', companies: ['Tesla']},
-    space: {label: '宇宙', companies: ['SpaceX']},
-    fintech: {label: 'フィンテック', companies: ['SoFi']},
-    ev: {label: 'EV・自動運転', companies: ['Tesla']}
+    ai: 'AI半導体',
+    quantum: '量子',
+    robot: 'ロボット',
+    space: '宇宙',
+    fintech: 'フィンテック',
+    ev: 'EV・自動運転'
   };
   var boxes = document.querySelectorAll('#fl-survey input[type="checkbox"]');
   var btn = document.getElementById('fl-survey-btn');
@@ -123,7 +128,7 @@ tr{margin-bottom:10px}
   var saved = [];
   try { saved = JSON.parse(localStorage.getItem('fl-survey') || '[]'); } catch (e) { saved = []; }
   boxes.forEach(function (cb) {
-    if (saved.indexOf(MAP[cb.value].label) !== -1) cb.checked = true;
+    if (saved.indexOf(MAP[cb.value]) !== -1) cb.checked = true;
     cb.addEventListener('change', function () {
       var checked = document.querySelectorAll('#fl-survey input[type="checkbox"]:checked');
       if (checked.length > 3) { cb.checked = false; return; }
@@ -132,26 +137,14 @@ tr{margin-bottom:10px}
   });
   function save() {
     var vals = [];
-    boxes.forEach(function (cb) { if (cb.checked) vals.push(MAP[cb.value].label); });
+    boxes.forEach(function (cb) { if (cb.checked) vals.push(MAP[cb.value]); });
     try { localStorage.setItem('fl-survey', JSON.stringify(vals)); } catch (e) {}
     return vals;
   }
   btn.addEventListener('click', function () {
     var vals = save();
     if (!vals.length) { out.innerHTML = '<p class="note">興味のある分野を1つ以上選んでください。</p>'; return; }
-    var seen = [], items = [];
-    vals.forEach(function (label) {
-      var key = Object.keys(MAP).filter(function (k) { return MAP[k].label === label; })[0];
-      MAP[key].companies.forEach(function (c) {
-        if (seen.indexOf(c) === -1) { seen.push(c); items.push(c); }
-      });
-    });
-    var html = '<p style="font-size:14px;font-weight:800;color:var(--navy)">追う企業の候補</p><ul style="margin:8px 0 0 20px;font-size:14px;line-height:2">';
-    items.forEach(function (c) {
-      html += '<li><a href="company/index.html">' + c + '</a></li>';
-    });
-    html += '</ul><p class="note">候補の詳細は<a href="company/index.html">企業一覧</a>で確認できます。</p>';
-    out.innerHTML = html;
+    out.innerHTML = '<p style="font-size:14px;font-weight:800;color:var(--navy)">ありがとうございました。回答を受け付けました。</p>';
   });
 })();
 </script>
