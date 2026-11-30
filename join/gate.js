@@ -30,11 +30,12 @@
   function cta(title, body) {
     var c = document.createElement('div'); c.className = 'fl-card';
     var h = document.createElement('h2'); h.textContent = title;
-    var p = document.createElement('p'); p.textContent = body;
+    c.appendChild(h);
+    if (body) { var p = document.createElement('p'); p.textContent = body; c.appendChild(p); }
     var a = document.createElement('a'); a.className = 'fl-btn'; a.href = C.JOIN_URL || '#'; a.textContent = 'フロンティアラボに参加する';
     var s = document.createElement('span'); s.className = 'fl-sub';
     s.textContent = (C.FREE_NOTE && (!C.FREE_DEADLINE || Date.now() < Date.parse(C.FREE_DEADLINE))) ? C.FREE_NOTE : '';
-    c.append(h, p, a, s); return c;
+    c.append(a, s); return c;
   }
 
   function lockPage() {
@@ -44,7 +45,7 @@
     document.body.style.setProperty('height', (fv + 520) + 'px', 'important');
     document.body.style.setProperty('max-height', (fv + 520) + 'px', 'important');
     v.style.top = fv + 'px'; v.style.bottom = '0';
-    v.appendChild(cta('この先は会員の方だけが読めます', '最初の画面までは誰でも見られます。続きの数字・取引先・CEOの発言と、柏原の講座動画は会員向けです。'));
+    v.appendChild(cta('この先は会員の方だけが読めます'));
     document.body.appendChild(v);
   }
 
