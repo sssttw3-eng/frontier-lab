@@ -421,19 +421,55 @@
       });
       wrap.insertBefore(form, wrap.firstChild);
     }
-    // ヘッダーの配置（2026-11-30 ユーザー指定）：
-    // ・右上（.fl-head-side）には「深掘りに追加」ボタンだけを置き、その下に決算発表チップを出す
-    // ・「見解資料デッキ」は企業名の下の列（メタ行）へ移し、ページ更新チップも同じ列に残す
-    // ・「あとで読む」ボタンはヘッダーから削除する（保存データ・他ページの機能はそのまま）
-    // 日付そのものは変えず、ラベルの言い換えとアイコンの追加だけを行う。
+    // ヘッダーの配置（2026-11-30 ユーザー指定・第3版）：
+    // ・右上（.fl-head-side）は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右）
+    // ・決算発表は小さなカレンダー型で出し、日付と残り日数（あと◯日）を添える。確定／見込みの区別は残す
+    // ・企業名の下の列（メタ行）にはページ更新チップだけを残す
+    // ・「あとで読む」ボタンはヘッダーから削除済み（戻さない。保存データ・他ページの機能はそのまま）
+    // ・ヘッダー下の注記2つ（見解／デッキの説明文・資料の公開区分）は置かない
     var cohead = $('.cohead');
     var h1 = cohead ? $('h1', cohead) : $('h1');
     var chip = cohead ? $('.dchip', cohead) : null;
     var fresh = h1 ? $('.fl-badge-fresh', h1) : null;
     var stale = h1 ? $('.fl-stale-note', h1) : null;
+    // 決算発表チップをカレンダー風の表示に作り替える（日付データ自体は変えない）。
+    // 残り日数は「次の同月日」までの日数として、表示日のブラウザ日付から計算する。
+    function daysUntil(mo, dy) {
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var t = new Date(today.getFullYear(), mo - 1, dy);
+      if (t.getTime() < today.getTime()) t = new Date(today.getFullYear() + 1, mo - 1, dy);
+      return Math.round((t.getTime() - today.getTime()) / 86400000);
+    }
+    var cal = null;
     if (chip) {
-      chip.textContent = chip.textContent.replace(/^発表：/, '決算発表：');
-      chip.insertAdjacentHTML('afterbegin', iconSvg('calendar'));
+      var ctx = chip.textContent.replace(/\s+/g, '');
+      var status = /（確定）/.test(ctx) ? '確定' : (/（見込み）/.test(ctx) ? '見込み' : '');
+      var body = ctx.replace(/^発表：/, '').replace(/（(確定|見込み)）$/, '');
+      var mon = '', dayTx = '', rest = '';
+      var dm = body.match(/^(\d+)月(\d+)日$/);
+      if (dm) {
+        mon = dm[1]; dayTx = dm[2];
+        var days = daysUntil(+dm[1], +dm[2]);
+        rest = days === 0 ? '本日' : 'あと' + days + '日';
+      } else {
+        // 日付が「◯月上旬」「◯月下旬〜◯月上旬」のような幅のある表記のときは、
+        // 残り日数を出さず、元の期間表記をそのまま添える
+        var mm = body.match(/^(\d+)月/);
+        if (mm) mon = mm[1];
+        var jm = body.match(/(上旬|中旬|下旬)/);
+        dayTx = jm ? jm[1] : '';
+        rest = body;
+      }
+      cal = document.createElement('span');
+      cal.className = 'fl-cal';
+      cal.setAttribute('aria-label', '決算発表 ' + body + (status ? '（' + status + '）' : '') + (dm ? ' ' + rest : ''));
+      cal.innerHTML =
+        '<span class="fl-cal-tile"><span class="fl-cal-mon">' + (mon ? escapeHtml(mon) + '月' : '決算') + '</span>' +
+        '<span class="fl-cal-day' + (dayTx.length > 1 ? ' is-jun' : '') + '">' + escapeHtml(dayTx) + '</span></span>' +
+        '<span class="fl-cal-tx"><span class="fl-cal-label">決算発表</span>' +
+        '<span class="fl-cal-rest">' + escapeHtml(rest) + (status ? '・' + status : '') + '</span></span>';
+      chip.replaceWith(cal);
     }
     if (fresh && h1) {
       var upd = h1.getAttribute('data-fl-updated');
@@ -478,17 +514,16 @@
       sp.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span><small>準備中</small></span>';
       deckEl = sp;
     }
-    // 企業名の下の列（メタ行）：見解資料デッキ＋ページ更新チップ
+    // 企業名の下の列（メタ行）：ページ更新チップだけを残す
     var meta = null;
-    if (cohead && (deckEl || fresh)) {
+    if (cohead && fresh) {
       meta = document.createElement('div');
       meta.className = 'fl-meta-row';
-      if (deckEl) meta.appendChild(deckEl);
-      if (fresh) meta.appendChild(fresh);
+      meta.appendChild(fresh);
       cohead.after(meta);
       if (stale) meta.after(stale);
     }
-    // 右上のアクションは「深掘りに追加」だけ。決算発表チップはその下に出す。
+    // 右上は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右）。
     // ヘッダーが無いページでは従来どおり元の位置に置く。
     var box = null;
     if (followBtn) {
@@ -501,34 +536,21 @@
       if (cohead) {
         var side = document.createElement('div');
         side.className = 'fl-head-side';
+        if (cal) side.appendChild(cal);
         side.appendChild(box);
-        if (chip) side.appendChild(chip);
+        if (deckEl) side.appendChild(deckEl);
         cohead.classList.add('fl-head-on');
         cohead.appendChild(side);
         inHead = true;
       }
       if (!inHead && anchor && anchor.parentNode) {
         anchor.parentNode.insertBefore(box, anchor);
-        if (deckEl && !meta) box.after(deckEl);
+        if (deckEl) box.after(deckEl);
       }
-    } else if (deckEl && !meta && anchor && anchor.parentNode) {
+    } else if (deckEl && anchor && anchor.parentNode) {
       anchor.parentNode.insertBefore(deckEl, anchor);
     }
     if (anchor && anchor.tagName === 'P' && !anchor.children.length && anchor.parentNode) anchor.remove();
-    // 見解／デッキの説明文は、ヘッダーの下（メタ行の下）に残す
-    var tabdef = $('.fl-tabdef');
-    if (tabdef) {
-      var tref = stale || meta || cohead;
-      if (tref && tref.parentNode) tref.after(tabdef); else if (box) box.after(tabdef);
-    }
-    // 資料の公開区分（全文公開／会員限定）の注記を、説明文の下に置く
-    var tier = document.createElement('p');
-    tier.className = 'fl-tier-note';
-    tier.textContent = '資料は全文公開と会員限定の2区分です。全文公開の会社は全画面を誰でも読め、会員限定の会社は冒頭の数画面までを公開し、残りは会員だけが読めます。';
-    if (tabdef) tabdef.after(tier);
-    else if (meta && meta.parentNode) meta.after(tier);
-    else if (cohead && cohead.parentNode) cohead.after(tier);
-    else if (box) box.after(tier);
     if (tabs) tabs.remove();
   }
 

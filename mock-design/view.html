@@ -150,7 +150,7 @@ if (!d) {
   var deckSlides = {palantir:33,nvidia:34,amd:34,ionq:34,sofi:34,tesla:34,apple:24};
   var deckTab = deckFile ? '<a href="' + deckFile + '">資料デッキ<small>スライド全文・全' + deckSlides[slug] + '枚</small></a>' : '<span style="flex:1;text-align:center;padding:11px 8px;font-size:13.5px;font-weight:900;color:var(--fl-sub);background:var(--fl-paper)">資料デッキ<small style="display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:1px">準備中</small></span>';
   head += '<div class="fl-tabs"><a class="on" href="company/' + slug + '.html" aria-current="page">見解<small>3分で読める要約</small></a>' + deckTab + '</div>'
-    + '<p class="fl-tabdef">見解は3分で読める要約です。資料デッキはスライド全文です。</p>'
+    + ''
     + '<p><button type="button" class="fl-follow-btn" data-fl-follow="' + slug + '">深掘りに追加</button>'
     + '<button type="button" class="fl-later-btn" data-fl-later="company-' + slug + '" data-fl-title="' + esc(d.name) + 'の見解" data-fl-url="company/' + slug + '.html">あとで読む</button></p>';
   var tail = '<p style="margin-top:32px"><a href="../index.html#calendar">← 決算カレンダーへ戻る</a></p>';
