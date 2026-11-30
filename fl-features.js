@@ -285,7 +285,7 @@
           var res = doSearch(input.value);
           if (!input.value.trim()) { hits.innerHTML = ''; return; }
           if (!res.length) {
-            hits.innerHTML = '<div style="padding:12px 4px;font-size:14px;color:#5a7185">見つかりませんでした。検索結果ページで近い候補とリクエスト投票をご覧ください。 <a href="' + navHref({ href: 'mock-design/search.html' }) + '?q=' + encodeURIComponent(input.value) + '" style="color:#0a4d8c;font-weight:800">検索結果ページへ →</a></div>';
+            hits.innerHTML = '<div style="padding:12px 4px;font-size:14px;color:#5a7185">見つかりませんでした。検索結果ページで近い候補をご覧ください。 <a href="' + navHref({ href: 'mock-design/search.html' }) + '?q=' + encodeURIComponent(input.value) + '" style="color:#0a4d8c;font-weight:800">検索結果ページへ →</a></div>';
             return;
           }
           hits.innerHTML = res.map(function (r) {
@@ -689,28 +689,6 @@
     syncIpo();
   }
 
-  /* ============ 11. リクエスト投票（企業一覧・My Page） ============ */
-  function vote() {
-    $all('[data-fl-vote]').forEach(function (box) {
-      var voted = read('fl-vote', null);
-      var btns = $all('button', box);
-      function paint() {
-        btns.forEach(function (b) {
-          b.classList.toggle('on', voted === b.getAttribute('data-fl-vote-opt'));
-        });
-        var msg = box.querySelector('.fl-vote-msg');
-        if (msg) msg.textContent = voted ? '投票しました：' + voted + '（このブラウザに保存しました）' : '';
-      }
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          voted = b.getAttribute('data-fl-vote-opt');
-          store('fl-vote', voted); paint();
-        });
-      });
-      paint();
-    });
-  }
-
   function init() {
     unifyNav();
     watchLoginStatus();
@@ -724,7 +702,6 @@
     guideProgress();
     thanksChecklist();
     ipo();
-    vote();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
