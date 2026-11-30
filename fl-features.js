@@ -421,40 +421,31 @@
       });
       wrap.insertBefore(form, wrap.firstChild);
     }
-    // 日付のメタ行：決算発表チップ（カレンダー）とページ更新バッジ（リフレッシュ）を
-    // アイコン＋ラベル付き・同サイズのチップにして、見出しの下に1行で並べる。
+    // ヘッダーの配置（2026-11-30 ユーザー指定）：
+    // ・右上（.fl-head-side）には「深掘りに追加」ボタンだけを置き、その下に決算発表チップを出す
+    // ・「見解資料デッキ」は企業名の下の列（メタ行）へ移し、ページ更新チップも同じ列に残す
+    // ・「あとで読む」ボタンはヘッダーから削除する（保存データ・他ページの機能はそのまま）
     // 日付そのものは変えず、ラベルの言い換えとアイコンの追加だけを行う。
     var cohead = $('.cohead');
     var h1 = cohead ? $('h1', cohead) : $('h1');
     var chip = cohead ? $('.dchip', cohead) : null;
     var fresh = h1 ? $('.fl-badge-fresh', h1) : null;
     var stale = h1 ? $('.fl-stale-note', h1) : null;
-    if (cohead && (chip || fresh)) {
-      var meta = document.createElement('div');
-      meta.className = 'fl-meta-row';
-      if (chip) {
-        chip.textContent = chip.textContent.replace(/^発表：/, '決算発表：');
-        chip.insertAdjacentHTML('afterbegin', iconSvg('calendar'));
-        meta.appendChild(chip);
-      }
-      if (fresh && h1) {
-        var upd = h1.getAttribute('data-fl-updated');
-        fresh.textContent = 'ページ更新 ' + (upd ? upd.replace(/-/g, '/') : fresh.textContent.replace(/^更新\s*/, ''));
-        fresh.insertAdjacentHTML('afterbegin', iconSvg('refresh'));
-        meta.appendChild(fresh);
-      }
-      cohead.after(meta);
-      if (stale) meta.after(stale);
+    if (chip) {
+      chip.textContent = chip.textContent.replace(/^発表：/, '決算発表：');
+      chip.insertAdjacentHTML('afterbegin', iconSvg('calendar'));
+    }
+    if (fresh && h1) {
+      var upd = h1.getAttribute('data-fl-updated');
+      fresh.textContent = 'ページ更新 ' + (upd ? upd.replace(/-/g, '/') : fresh.textContent.replace(/^更新\s*/, ''));
+      fresh.insertAdjacentHTML('afterbegin', iconSvg('refresh'));
     }
     // 訂正履歴（.fl-correction）は .wrap の外に置かれていて左に寄って見えるため、
     // 他のブロックと同じ .wrap の末尾へ移して幅・寄せを揃える
     var corr = $('.fl-correction');
     if (corr && wrap && !wrap.contains(corr)) wrap.appendChild(corr);
-    // アクション行：深掘り／見解資料デッキ／あとで読む を同格・同サイズで1行に並べる
+    // タブから見解資料デッキのリンク情報を取る（タブに無い会社は「準備中」表示になる）
     var tabs = $('.fl-tabs');
-    var followBtn = $('[data-fl-follow]');
-    var laterBtn = $('[data-fl-later]');
-    if (!followBtn && !laterBtn) return;
     var deck = null;
     if (tabs) {
       var da = $all('a', tabs).filter(function (a) { return !a.classList.contains('on'); })[0];
@@ -463,54 +454,72 @@
         deck = { href: da.getAttribute('href'), sub: sm ? sm.textContent : '' };
       }
     }
-    var box = document.createElement('div');
-    box.className = 'fl-actions';
-    // ボタンを box へ移す前に、元の段落（差し込み位置）を確保する
+    var followBtn = $('[data-fl-follow]');
+    var laterBtn = $('[data-fl-later]');
+    if (!followBtn && !laterBtn) return;
+    // ボタンを移す前に、元の段落（差し込み位置）を確保する
     var anchor = (followBtn && followBtn.parentNode) || (laterBtn && laterBtn.parentNode);
-    if (followBtn) {
-      followBtn.classList.add('fl-act-btn');
-      followBtn.innerHTML = iconSvg('plus') + '<span class="fl-btn-label">深掘りに追加</span>';
-      box.appendChild(followBtn);
-    }
+    // 「あとで読む」は、深掘りボタンと同じ段落にあるヘッダーのボタンだけを削除する。
+    // 保存済みデータ（fl-later）や他ページのボタンには触らない。
+    if (laterBtn && followBtn && laterBtn.parentNode === followBtn.parentNode) laterBtn.remove();
+    // 見解資料デッキの要素（企業名の下の列へ置く）
+    var deckEl = null;
     if (deck) {
       var a = document.createElement('a');
       a.className = 'fl-act-btn fl-deck-btn';
       a.href = deck.href;
       a.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span>' +
         (deck.sub ? '<small>' + escapeHtml(deck.sub) + '</small>' : '') + '</span>';
-      box.appendChild(a);
-    } else {
+      deckEl = a;
+    } else if (tabs) {
       var sp = document.createElement('span');
       sp.className = 'fl-act-btn fl-deck-btn is-soon';
       sp.setAttribute('aria-disabled', 'true');
       sp.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span><small>準備中</small></span>';
-      box.appendChild(sp);
+      deckEl = sp;
     }
-    if (laterBtn) {
-      laterBtn.classList.add('fl-act-btn');
-      laterBtn.innerHTML = iconSvg('bookmark') + '<span class="fl-btn-label">あとで読む</span>';
-      box.appendChild(laterBtn);
+    // 企業名の下の列（メタ行）：見解資料デッキ＋ページ更新チップ
+    var meta = null;
+    if (cohead && (deckEl || fresh)) {
+      meta = document.createElement('div');
+      meta.className = 'fl-meta-row';
+      if (deckEl) meta.appendChild(deckEl);
+      if (fresh) meta.appendChild(fresh);
+      cohead.after(meta);
+      if (stale) meta.after(stale);
     }
-    // アクション行はヘッダー右上（ロゴ＋会社名と同じ行の右側エリア）へ置く。
+    // 右上のアクションは「深掘りに追加」だけ。決算発表チップはその下に出す。
     // ヘッダーが無いページでは従来どおり元の位置に置く。
-    var inHead = false;
-    if (cohead) {
-      var side = document.createElement('div');
-      side.className = 'fl-head-side';
-      side.appendChild(box);
-      cohead.classList.add('fl-head-on');
-      cohead.appendChild(side);
-      inHead = true;
-    }
-    if (!inHead && anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(box, anchor);
+    var box = null;
+    if (followBtn) {
+      box = document.createElement('div');
+      box.className = 'fl-actions';
+      followBtn.classList.add('fl-act-btn');
+      followBtn.innerHTML = iconSvg('plus') + '<span class="fl-btn-label">深掘りに追加</span>';
+      box.appendChild(followBtn);
+      var inHead = false;
+      if (cohead) {
+        var side = document.createElement('div');
+        side.className = 'fl-head-side';
+        side.appendChild(box);
+        if (chip) side.appendChild(chip);
+        cohead.classList.add('fl-head-on');
+        cohead.appendChild(side);
+        inHead = true;
+      }
+      if (!inHead && anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(box, anchor);
+        if (deckEl && !meta) box.after(deckEl);
+      }
+    } else if (deckEl && !meta && anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(deckEl, anchor);
     }
     if (anchor && anchor.tagName === 'P' && !anchor.children.length && anchor.parentNode) anchor.remove();
     // 見解／デッキの説明文は、ヘッダーの下（メタ行の下）に残す
     var tabdef = $('.fl-tabdef');
     if (tabdef) {
       var tref = stale || meta || cohead;
-      if (tref && tref.parentNode) tref.after(tabdef); else box.after(tabdef);
+      if (tref && tref.parentNode) tref.after(tabdef); else if (box) box.after(tabdef);
     }
     // 資料の公開区分（全文公開／会員限定）の注記を、説明文の下に置く
     var tier = document.createElement('p');
@@ -519,7 +528,7 @@
     if (tabdef) tabdef.after(tier);
     else if (meta && meta.parentNode) meta.after(tier);
     else if (cohead && cohead.parentNode) cohead.after(tier);
-    else box.after(tier);
+    else if (box) box.after(tier);
     if (tabs) tabs.remove();
   }
 
