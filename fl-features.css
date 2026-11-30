@@ -17,8 +17,11 @@ header.top nav a.fl-nav-add{ white-space:nowrap; }
 }
 .fl-search-btn{
   border:1.5px solid var(--fl-line); background:#fff; border-radius:999px;
-  font-family:inherit; font-weight:800; font-size:12.5px; color:var(--fl-navy);
-  padding:8px 14px; cursor:pointer; white-space:nowrap;
+  /* 文字の大きさ・太さは固定値にせず、並ぶナビ項目から継承して全ページで揃える
+     （固定の12.5px/800だと、トップの900や子ページの13px/700と食い違った）。
+     行の高さだけはピル型ボタンの見た目を保つため 1.4 に抑える。 */
+  font:inherit; line-height:1.4; color:var(--fl-navy);
+  padding:6px 14px; cursor:pointer; white-space:nowrap;
 }
 .hero header .fl-search-btn{ background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.6); }
 /* ---- 検索オーバーレイ ---- */
