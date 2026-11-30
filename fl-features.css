@@ -84,7 +84,7 @@ header.top nav a.fl-nav-add{ white-space:nowrap; }
 a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-is-read::after{ content:' ✓既読'; font-size:11px; color:var(--fl-sub); font-weight:800; }
 /* ---- スポットライト（会員トップ）：手動スワイプ式カルーセル、自動回転なし ---- */
-.fl-spot-viewport{ overflow:hidden; }
+.fl-spot-viewport{ overflow:hidden; margin-top:20px; }
 .fl-spot-on .themes{
   display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch; scrollbar-width:none; background:none; border:none;
@@ -111,16 +111,20 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-spot-dots button.on{ background:var(--fl-blue); }
 /* ---- 初回バナー（会員トップ）：白カード＋箱型カード3枚 ---- */
 .fl-welcome{
+  position:relative;
   border:1px solid var(--fl-line); background:#fff; border-radius:16px;
   box-shadow:0 10px 30px rgba(13,34,54,.08);
   padding:22px 24px; margin:28px 0 0;
 }
-.fl-welcome-head{ display:flex; align-items:center; gap:16px; }
+.fl-welcome-head{ display:flex; align-items:center; gap:16px; padding-right:46px; }
 .fl-welcome h3{ font-family:'Shippori Mincho',serif; font-size:19px; color:var(--fl-navy); }
 .fl-welcome .fl-dismiss{
-  margin-left:auto; background:none; border:none; color:var(--fl-sub); font:inherit;
-  font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+  position:absolute; top:12px; right:12px; width:38px; height:38px; padding:0;
+  border-radius:50%; background:none; border:none; color:var(--fl-sub);
+  font:inherit; font-size:20px; font-weight:700; line-height:1; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
 }
+.fl-welcome .fl-dismiss:hover{ background:var(--fl-paper); color:var(--fl-navy); }
 .fl-welcome-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
 .fl-wcard{
   display:flex; gap:12px; align-items:flex-start; text-decoration:none;
