@@ -41,7 +41,6 @@
     if (/guide\.html$/.test(path)) return 'guide';
     if (/mypage\.html$/.test(path)) return 'mypage';
     if (/search\.html$/.test(path)) return 'search';
-    if (/lp\.html$/.test(path)) return 'lp';
     if (/join\.html$/.test(path)) return 'join';
     if (/apply\.html$|confirm\.html$|thanks\.html$/.test(path)) return 'apply';
     if (/\/company\/[^\/]+\.html$/.test(path)) return 'company';
@@ -71,11 +70,12 @@
   // ナビ統一の対象外ページ：注目企業マップ（map.html）はページ固有のビュー切替
   // ボタンがナビ位置にあるため、ヘッダーナビには一切触らない（下部タブバーは通常どおり出す）。
   function navFullSkip() { return /\/map\.html$/.test(path); }
-  // 置き換えず、各ページ固有の静的ナビだけを使うページ：公開側の紹介LP・参加申込み。
+  // 置き換えず、各ページ固有の静的ナビだけを使うページ：公開側の参加申込み
+  // （非会員向けトップ。紹介LPは2026-11-30に廃止し、参加申込みへ一本化）。
   // 以前は会員向けナビの不足分を追加していたが、上部タブが多すぎるとの指摘
   // （2026-11-30）を受けて追加をやめた。スマホでヘッダーをブランドだけにする
   // 対象からも外す（申込みCTAをヘッダーに残すため）。
-  function navAppendOnly() { return /lp\.html$|join\.html$/.test(path); }
+  function navAppendOnly() { return /join\.html$/.test(path); }
   // 置き換え方式での現在地ラベル
   function navCurrentLabel(key) {
     if (key === 'mypage') return 'My Page';
@@ -111,7 +111,7 @@
           if (a.textContent.trim() === cur) { a.classList.add('fl-current'); a.setAttribute('aria-current', 'page'); }
         });
       } else {
-      // 公開側（紹介LP・参加申込み）は静的ナビのみ。会員向けナビは追加しない
+      // 公開側（参加申込み＝非会員向けトップ）は静的ナビのみ。会員向けナビは追加しない
       // （2026-11-30：上部タブが多すぎるとの指摘）。
       // 現在地ハイライト（トップはサイト直下の index.html だけ。企業一覧の
       // mock-design/company/index.html は /index.html で終わるため区別する）
@@ -143,7 +143,7 @@
   // スマホでは移動を下部タブバーに一本化し、上部ヘッダーはブランド表示だけにする
   // （CSS側の @media(max-width:820px) と対になる目印を body に付ける）。
   // 対象外：map.html（ビュー切替ボタンがナビ位置にあり、隠すと機能が壊れる）、
-  // 紹介LP・参加申込み（ヘッダー内に申込みCTAボタンを含む公開側ページ）。
+  // 参加申込み（ヘッダー内に申込みCTAボタンを含む公開側ページ）。
   function brandOnlyMobile() {
     if (navFullSkip() || navAppendOnly()) return;
     document.body.classList.add('fl-brandonly');
@@ -201,7 +201,7 @@
       if ((d.name + ' デッキ 資料').toLowerCase().indexOf(q) !== -1) hits.push({ kind: '資料デッキ', title: d.name + 'の資料デッキ', desc: d.slides ? '全' + d.slides + 'スライド' : '', url: d.url });
     });
     var pages = [
-      { kind: 'ページ', title: '紹介LP ─ 申込みの入口', desc: '料金・無料サンプル・よくある質問', url: 'mock-design/lp.html', keys: '申込み 入会 料金 無料 サンプル lp' },
+      { kind: 'ページ', title: '参加申込み ─ 非会員向けトップ', desc: '料金・無料サンプル・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 無料 サンプル join 参加' },
       { kind: 'ページ', title: '会員募集 ─ 料金と申込み', desc: '料金・得られるもの・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 募集' },
       { kind: 'ページ', title: '活用ガイド', desc: '入会後の5ステップ', url: 'mock-design/guide.html', keys: 'ガイド 使い方 初回' },
       { kind: 'ページ', title: '上場予定', desc: 'Anthropic / OpenAI の上場状況', url: 'ipo.html', keys: '上場 ipo anthropic openai アンソロピック' },
