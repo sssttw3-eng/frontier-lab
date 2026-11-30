@@ -371,17 +371,13 @@
       wrap.insertBefore(form, wrap.firstChild);
     }
     // 日付のメタ行：決算発表チップ（カレンダー）とページ更新バッジ（リフレッシュ）を
-    // アイコン＋ラベル付き・同サイズのチップにして、企業名の下に並べる。
+    // アイコン＋ラベル付き・同サイズのチップにして、見出しの下に1行で並べる。
     // 日付そのものは変えず、ラベルの言い換えとアイコンの追加だけを行う。
-    // ヘッダーは左右2カラム（左＝ロゴ・企業名・日付チップ／右＝アクション）にするため、
-    // メタ行は見出しの親要素（左カラム）の中へ入れる。
     var cohead = $('.cohead');
     var h1 = cohead ? $('h1', cohead) : $('h1');
     var chip = cohead ? $('.dchip', cohead) : null;
     var fresh = h1 ? $('.fl-badge-fresh', h1) : null;
     var stale = h1 ? $('.fl-stale-note', h1) : null;
-    var mainBox = (cohead && h1 && h1.parentNode && h1.parentNode !== cohead) ? h1.parentNode : null;
-    if (mainBox) mainBox.classList.add('fl-head-main');
     if (cohead && (chip || fresh)) {
       var meta = document.createElement('div');
       meta.className = 'fl-meta-row';
@@ -396,7 +392,7 @@
         fresh.insertAdjacentHTML('afterbegin', iconSvg('refresh'));
         meta.appendChild(fresh);
       }
-      if (mainBox) mainBox.appendChild(meta); else cohead.after(meta);
+      cohead.after(meta);
       if (stale) meta.after(stale);
     }
     // 訂正履歴（.fl-correction）は .wrap の外に置かれていて左に寄って見えるため、
@@ -444,29 +440,18 @@
       laterBtn.innerHTML = iconSvg('bookmark') + '<span class="fl-btn-label">あとで読む</span>';
       box.appendChild(laterBtn);
     }
-    // 資料の公開区分（全文公開／会員限定）の注記は、アクションに付随させる
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(box, anchor);
+      if (anchor.tagName === 'P' && !anchor.children.length) anchor.remove();
+    }
+    // 見解／デッキの説明文はアクション行の下に残す
+    var tabdef = $('.fl-tabdef');
+    if (tabdef) box.after(tabdef);
+    // 資料の公開区分（全文公開／会員限定）の注記を、デッキまわりの下に置く
     var tier = document.createElement('p');
     tier.className = 'fl-tier-note';
     tier.textContent = '資料は全文公開と会員限定の2区分です。全文公開の会社は全画面を誰でも読め、会員限定の会社は冒頭の数画面までを公開し、残りは会員だけが読めます。';
-    var tabdef = $('.fl-tabdef');
-    if (cohead) {
-      // ヘッダー右カラム（.fl-head-side）にアクション一式＋注記をまとめて置く
-      var side = document.createElement('div');
-      side.className = 'fl-head-side';
-      side.appendChild(box);
-      side.appendChild(tier);
-      cohead.appendChild(side);
-      cohead.classList.add('fl-head-on');
-      if (anchor && anchor.tagName === 'P' && !anchor.children.length) anchor.remove();
-      // 見解／デッキの説明文はヘッダーの下（全幅）に残す
-      if (tabdef) cohead.after(tabdef);
-    } else if (anchor && anchor.parentNode) {
-      // ヘッダーが無いページ向けの従来配置（フォールバック）
-      anchor.parentNode.insertBefore(box, anchor);
-      if (anchor.tagName === 'P' && !anchor.children.length) anchor.remove();
-      if (tabdef) box.after(tabdef);
-      if (tabdef) tabdef.after(tier); else box.after(tier);
-    }
+    if (tabdef) tabdef.after(tier); else box.after(tier);
     if (tabs) tabs.remove();
   }
 
@@ -532,7 +517,7 @@
       '<button type="button" class="fl-dismiss" aria-label="閉じる（次回から表示しません）">×</button></div>' +
       '<div class="fl-welcome-grid">' +
       '<a class="fl-wcard" href="#themes"><span class="fl-wcheck">1</span><span class="fl-wtx"><b>今週の論点を読む</b><small>今週の市場の論点 4本</small></span></a>' +
-      '<a class="fl-wcard" href="' + navHref({ href: 'mock-design/company/index.html' }) + '"><span class="fl-wcheck">2</span><span class="fl-wtx"><b>気になる企業を1社見る</b><small>深く追う6社・114社から</small></span></a>' +
+      '<a class="fl-wcard" href="' + navHref({ href: 'mock-design/company/index.html' }) + '"><span class="fl-wcheck">2</span><span class="fl-wtx"><b>気になる企業を1社見る</b><small>FRONTIER LAB 6社特集・114社から</small></span></a>' +
       '<a class="fl-wcard" href="' + navHref({ href: 'mock-design/guide.html' }) + '"><span class="fl-wcheck">3</span><span class="fl-wtx"><b>活用ガイドを開く</b><small>毎週の流れ 5ステップ</small></span></a>' +
       '</div>';
     wrap.insertBefore(b, wrap.firstChild);
