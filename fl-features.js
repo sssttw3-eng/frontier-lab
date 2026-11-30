@@ -424,7 +424,7 @@
     // ヘッダーの配置（2026-11-30 ユーザー指定・第3版）：
     // ・右上（.fl-head-side）は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右）
     // ・決算発表は小さなカレンダー型で出し、日付と残り日数（あと◯日）を添える。確定／見込みの区別は残す
-    // ・企業名の下の列（メタ行）にはページ更新チップだけを残す
+    // ・ページ更新はピル型バッジをやめ、本文の末尾（フッター手前）に小さな文字で置く
     // ・「あとで読む」ボタンはヘッダーから削除済み（戻さない。保存データ・他ページの機能はそのまま）
     // ・ヘッダー下の注記2つ（見解／デッキの説明文・資料の公開区分）は置かない
     var cohead = $('.cohead');
@@ -474,7 +474,6 @@
     if (fresh && h1) {
       var upd = h1.getAttribute('data-fl-updated');
       fresh.textContent = 'ページ更新 ' + (upd ? upd.replace(/-/g, '/') : fresh.textContent.replace(/^更新\s*/, ''));
-      fresh.insertAdjacentHTML('afterbegin', iconSvg('refresh'));
     }
     // 訂正履歴（.fl-correction）は .wrap の外に置かれていて左に寄って見えるため、
     // 他のブロックと同じ .wrap の末尾へ移して幅・寄せを揃える
@@ -514,15 +513,15 @@
       sp.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span><small>準備中</small></span>';
       deckEl = sp;
     }
-    // 企業名の下の列（メタ行）：ページ更新チップだけを残す
-    var meta = null;
-    if (cohead && fresh) {
-      meta = document.createElement('div');
-      meta.className = 'fl-meta-row';
-      meta.appendChild(fresh);
-      cohead.after(meta);
-      if (stale) meta.after(stale);
+    // ページ更新：ピル型バッジをやめ、本文の末尾（.wrap の最後＝フッター手前）へ
+    // 小さなグレーの文字として置く（2026-11-30 ユーザー指定）
+    if (fresh) {
+      fresh.classList.remove('fl-badge-fresh');
+      fresh.classList.add('fl-upd-note');
+      if (wrap) wrap.appendChild(fresh);
+      else if (cohead) cohead.after(fresh);
     }
+    if (stale && cohead) cohead.after(stale);
     // 右上は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右）。
     // ヘッダーが無いページでは従来どおり元の位置に置く。
     var box = null;

@@ -327,15 +327,11 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
   font-size:15px; color:var(--fl-navy); padding:12px 0;
 }
 .fl-page-search input:focus{ outline:none; }
-/* ---- 企業ページ：企業名の下の列（ページ更新チップ） ---- */
-.fl-meta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 4px; }
-.fl-meta-row .fl-badge-fresh{
-  display:inline-flex; align-items:center; gap:6px;
-  font-size:12.5px; font-weight:800; line-height:1.5;
-  border-radius:999px; padding:4px 13px; margin:0; white-space:nowrap;
-  background:var(--fl-sky); color:var(--fl-blue); border:1px solid var(--fl-line);
+/* ---- 企業ページ：ページ更新（本文末尾に置く小さな控えめな文字） ---- */
+.fl-upd-note{
+  display:block; font-size:11px; font-weight:400; line-height:1.6;
+  color:var(--fl-sub); margin:30px 0 2px; white-space:nowrap;
 }
-.fl-meta-row .fl-ic svg{ width:14px; height:14px; }
 /* ---- 企業ページ：アクション行 ---- */
 .fl-actions{ display:flex; gap:10px; margin:16px 0 6px; }
 .fl-actions .fl-follow-btn.on::after{ content:none; }
@@ -365,7 +361,7 @@ button.fl-act-btn.on:hover{ background:var(--fl-blue); }
 /* ---- 企業ページ：ヘッダー左右2カラム（左＝ロゴ・企業名／右＝決算発表・深掘り・デッキの横一列） ---- */
 .cohead.fl-head-on{ align-items:flex-start; flex-wrap:wrap; }
 .fl-head-main{ flex:1 1 180px; min-width:0; }
-.fl-head-main .fl-meta-row{ margin:8px 0 0; }
+
 /* 右上は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右） */
 .fl-head-side{ flex:0 1 auto; min-width:0; margin-left:auto; padding-top:6px; display:flex; flex-direction:row; align-items:stretch; gap:16px; }
 .fl-head-side .fl-actions{ margin:0; flex:0 0 auto; }
