@@ -42,7 +42,7 @@ header.top nav a.fl-nav-add{ white-space:nowrap; }
 }
 .fl-tabbar a{
   flex:1; text-align:center; text-decoration:none; color:var(--fl-sub);
-  font-size:11px; font-weight:800; line-height:1.5; padding:6px 0 4px;
+  font-size:11px; font-weight:800; line-height:1.5; padding:6px 0 4px; white-space:nowrap;
 }
 .fl-tabbar a.fl-current{ color:var(--fl-blue); }
 .fl-tabbar a .ti{ display:block; font-size:17px; line-height:1.2; }
@@ -101,23 +101,32 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
   background:var(--fl-line); cursor:pointer;
 }
 .fl-spot-dots button.on{ background:var(--fl-blue); }
-.fl-spot-note{ font-size:12.5px; color:var(--fl-sub); margin-left:2px; }
-/* 特別コンテンツ枠（静かな時期の注記） */
-.fl-special{
-  margin-top:18px; border:1px dashed var(--fl-gold); border-radius:14px;
-  background:#fdfaf3; padding:18px 22px; font-size:14px; line-height:1.9;
-}
-.fl-special b{ color:var(--fl-navy); }
-.fl-special .lab{ font-size:11px; letter-spacing:.24em; color:#7a5b12; font-weight:900; }
-/* ---- 初回バナー（会員トップ） ---- */
+/* ---- 初回バナー（会員トップ）：白カード＋箱型カード3枚 ---- */
 .fl-welcome{
-  border:1.5px solid var(--fl-blue); background:#f4f9fd; border-radius:16px;
-  padding:22px 26px; margin:28px 0 0;
+  border:1px solid var(--fl-line); background:#fff; border-radius:16px;
+  box-shadow:0 10px 30px rgba(13,34,54,.08);
+  padding:22px 24px; margin:28px 0 0;
 }
+.fl-welcome-head{ display:flex; align-items:center; gap:16px; }
 .fl-welcome h3{ font-family:'Shippori Mincho',serif; font-size:19px; color:var(--fl-navy); }
-.fl-welcome ol{ margin:12px 0 0 20px; font-size:14.5px; line-height:2.1; }
-.fl-welcome a{ color:var(--fl-blue); font-weight:900; }
-.fl-welcome .fl-dismiss{ margin-top:14px; background:none; border:none; color:var(--fl-sub); font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
+.fl-welcome .fl-dismiss{
+  margin-left:auto; background:none; border:none; color:var(--fl-sub); font:inherit;
+  font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+}
+.fl-welcome-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+.fl-wcard{
+  display:flex; gap:12px; align-items:flex-start; text-decoration:none;
+  background:var(--fl-paper); border:1px solid var(--fl-line); border-radius:12px; padding:14px 16px;
+}
+.fl-wcard:hover{ border-color:var(--fl-blue); }
+.fl-wcheck{
+  flex:none; width:27px; height:27px; border:2px solid var(--fl-blue); border-radius:8px;
+  background:#fff; color:var(--fl-blue); font-family:'Inter',sans-serif; font-weight:800; font-size:14px;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.fl-wtx b{ display:block; color:var(--fl-navy); font-size:14.5px; font-weight:900; line-height:1.5; }
+.fl-wtx small{ display:block; color:var(--fl-sub); font-size:12.5px; margin-top:2px; line-height:1.6; }
+@media(max-width:700px){ .fl-welcome-grid{ grid-template-columns:1fr; } }
 /* ---- 運営者・免責ボックス / 解約・返金ボックス / 役割バナー ---- */
 .fl-opbox, .fl-cancelbox, .fl-rolebanner, .fl-notebox{
   border:1px solid var(--fl-line); border-radius:14px; background:var(--fl-paper);
@@ -127,12 +136,20 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-cancelbox{ border-color:var(--fl-gold); background:#fdfaf3; }
 .fl-rolebanner{ background:#f4f9fd; border-color:var(--fl-blue); }
 .fl-notebox a, .fl-opbox a, .fl-cancelbox a, .fl-rolebanner a{ color:var(--fl-blue); font-weight:800; }
-/* ---- お知らせ枠 ---- */
+/* ---- お知らせ枠：ベルアイコン付きカード ---- */
 .fl-announce{
-  border-left:3px solid var(--fl-gold); background:#fdfaf3; border-radius:0 12px 12px 0;
-  padding:14px 18px; font-size:14px; line-height:1.9; margin:20px 0;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  border:1px solid var(--fl-line); border-left:3px solid var(--fl-gold);
+  background:#fff; border-radius:12px; box-shadow:0 4px 14px rgba(13,34,54,.05);
+  padding:12px 18px; font-size:14px; line-height:1.7; margin:20px 0;
 }
-.fl-announce b{ color:var(--fl-navy); }
+.fl-announce-ic{
+  flex:none; width:34px; height:34px; border-radius:50%; background:var(--fl-sky);
+  color:var(--fl-blue); display:flex; align-items:center; justify-content:center;
+}
+.fl-announce-tag{ font-weight:900; color:var(--fl-navy); letter-spacing:.06em; }
+.fl-announce-date{ font-family:'Inter',sans-serif; font-size:12.5px; font-weight:700; color:var(--fl-sub); }
+.fl-announce-tx{ color:#33506b; }
 /* ---- チェックリスト（完了画面・ガイド進捗） ---- */
 .fl-checklist{ list-style:none; margin-top:14px; }
 .fl-checklist li{

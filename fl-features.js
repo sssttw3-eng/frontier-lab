@@ -27,12 +27,9 @@
 
   /* ============ 1. ヘッダーナビ統一 + 現在地 ============ */
   var NAV = [
-    { label: 'トップ', href: 'index.html', key: 'top' },
     { label: '今週の論点', href: 'index.html#themes', key: 'themes' },
-    { label: '企業一覧', href: 'mock-design/company/index.html', key: 'companies' },
-    { label: '上場予定', href: 'ipo.html', key: 'ipo' },
-    { label: '資料保管庫', href: 'mock-design/archive.html', key: 'archive' },
-    { label: '活用ガイド', href: 'mock-design/guide.html', key: 'guide' },
+    { label: '決算カレンダー', href: 'index.html#calendar', key: 'calendar' },
+    { label: '注目企業', href: 'index.html#map', key: 'map' },
     { label: 'My Page', href: 'mock-design/mypage.html', key: 'mypage' }
   ];
   function pageKey() {
@@ -77,8 +74,9 @@
       NAV.forEach(function (item) {
         var href = navHref(item);
         // ページ内アンカー（#themes）が既にある場合は「index.html#themes」を追加しない
-        var covered = existing.indexOf(resolveHref(href)) !== -1 ||
-          (item.href === 'index.html#themes' && existing.indexOf('#themes') !== -1);
+        var anchor = item.href.indexOf('#') !== -1 ? item.href.slice(item.href.indexOf('#')) : null;
+      var covered = existing.indexOf(resolveHref(href)) !== -1 ||
+          (anchor !== null && existing.indexOf(anchor) !== -1);
         if (!covered) {
           var a = document.createElement('a');
           a.href = href; a.textContent = item.label; a.className = 'nl fl-nav-add';
@@ -116,11 +114,11 @@
     if ($('.fl-tabbar')) return;
     var key = pageKey();
     var items = [
-      { label: 'トップ', icon: '◇', href: 'index.html', k: 'top' },
       { label: '論点', icon: '◈', href: 'index.html#themes', k: 'themes' },
-      { label: '企業', icon: '▦', href: 'mock-design/company/index.html', k: 'companies' },
-      { label: '保管庫', icon: '▤', href: 'mock-design/archive.html', k: 'archive' },
-      { label: 'My Page', icon: '○', href: 'mock-design/mypage.html', k: 'mypage' }
+      { label: '決算カレンダー', icon: '▦', href: 'index.html#calendar', k: 'calendar' },
+      { label: '注目企業', icon: '◎', href: 'index.html#map', k: 'map' },
+      { label: 'My Page', icon: '○', href: 'mock-design/mypage.html', k: 'mypage' },
+      { label: '検索', icon: '<svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-3px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.3 15.3L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>', href: 'mock-design/search.html', k: 'search', search: true }
     ];
     var nav = document.createElement('nav');
     nav.className = 'fl-tabbar'; nav.setAttribute('aria-label', '下部ナビゲーション');
@@ -129,6 +127,7 @@
       a.href = navHref(it);
       a.innerHTML = '<span class="ti">' + it.icon + '</span>' + it.label;
       if (key === it.k || (key === 'themes' && it.k === 'themes')) a.classList.add('fl-current');
+      if (it.search) a.addEventListener('click', function (e) { e.preventDefault(); openSearch(); });
       nav.appendChild(a);
     });
     document.body.appendChild(nav);
@@ -309,8 +308,7 @@
     ctl.className = 'fl-spot-ctl';
     ctl.innerHTML = '<button type="button" class="fl-spot-prev" aria-label="前のカード">‹</button>' +
       '<div class="fl-spot-dots" role="tablist" aria-label="スポットライトのカード"></div>' +
-      '<button type="button" class="fl-spot-next" aria-label="次のカード">›</button>' +
-      '<span class="fl-spot-note">自動では切り替わりません。矢印・ドット・スワイプでめくれます。</span>';
+      '<button type="button" class="fl-spot-next" aria-label="次のカード">›</button>';
     vp.after(ctl);
     var dots = ctl.querySelector('.fl-spot-dots');
     cards.forEach(function (c, i) {
@@ -341,17 +339,6 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
     });
     paint();
-    // 特別コンテンツ枠（静かな時期の注記）
-    if (!$('#fl-special')) {
-      var sp = document.createElement('div');
-      sp.className = 'fl-special'; sp.id = 'fl-special';
-      sp.innerHTML = '<div class="lab">SPECIAL ─ 特別コンテンツ</div>' +
-        '<b>上場予定・深く追う6社は、タイミングで現れる特別コンテンツです。</b><br>' +
-        'いまは静かな時期のため、スポットライトには出していません。節目（上場の申請・価格決定・上場日）や、6社の決算・大きな材料のタイミングで、ここにカードとして現れます。<br>' +
-        '<a href="' + navHref({ href: 'ipo.html' }) + '" style="color:#0a4d8c;font-weight:800">上場予定を見る →</a>　' +
-        '<a href="' + navHref({ href: 'mock-design/company/index.html' }) + '" style="color:#0a4d8c;font-weight:800">深く追う6社の置き場（企業一覧） →</a>';
-      ctl.after(sp);
-    }
   }
 
   /* ============ 7. 初回バナー（会員トップ） ============ */
@@ -362,11 +349,13 @@
     if (!wrap) return;
     var b = document.createElement('div');
     b.className = 'fl-welcome';
-    b.innerHTML = '<h3>まずは、ここから。</h3>' +
-      '<ol><li><a href="#themes">今週の論点を読む</a> ─ 今週の市場の論点 4本</li>' +
-      '<li><a href="' + navHref({ href: 'mock-design/company/index.html' }) + '">気になる企業を1社見る</a> ─ 深く追う6社・114社から</li>' +
-      '<li><a href="' + navHref({ href: 'mock-design/guide.html' }) + '">活用ガイドを開く</a> ─ 毎週の流れ 5ステップ</li></ol>' +
-      '<button type="button" class="fl-dismiss">閉じる（次回から表示しません）</button>';
+    b.innerHTML = '<div class="fl-welcome-head"><h3>まずは、ここから。</h3>' +
+      '<button type="button" class="fl-dismiss">閉じる（次回から表示しません）</button></div>' +
+      '<div class="fl-welcome-grid">' +
+      '<a class="fl-wcard" href="#themes"><span class="fl-wcheck">1</span><span class="fl-wtx"><b>今週の論点を読む</b><small>今週の市場の論点 4本</small></span></a>' +
+      '<a class="fl-wcard" href="' + navHref({ href: 'mock-design/company/index.html' }) + '"><span class="fl-wcheck">2</span><span class="fl-wtx"><b>気になる企業を1社見る</b><small>深く追う6社・114社から</small></span></a>' +
+      '<a class="fl-wcard" href="' + navHref({ href: 'mock-design/guide.html' }) + '"><span class="fl-wcheck">3</span><span class="fl-wtx"><b>活用ガイドを開く</b><small>毎週の流れ 5ステップ</small></span></a>' +
+      '</div>';
     wrap.insertBefore(b, wrap.firstChild);
     b.querySelector('.fl-dismiss').addEventListener('click', function () {
       store('fl-welcomed', true); b.remove();
