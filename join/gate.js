@@ -75,6 +75,8 @@
   function apply(state) {
     root.setAttribute('data-fl-state', state);
     if (state === 'member') return;
+    // 判定専用ページ（企業一覧など）：結果を data-fl-state に出すだけで、ロック表示はページ側が行う
+    if (document.querySelector('meta[name="fl-gate-mode"][content="state"]')) return;
     lockLinks();
     new MutationObserver(lockLinks).observe(document.body, { childList: true, subtree: true });
     if (state === 'free') freeNote(); else lockPage();
