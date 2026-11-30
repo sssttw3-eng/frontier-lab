@@ -1,9 +1,15 @@
 /* gate.css：会員以外に「最初の画面だけ」見せるロック表示。色は fl_tokens.py（青 #0a4d8c）に合わせる */
 html.fl-guest{overflow-y:auto!important}
 html.fl-guest body{position:relative!important;overflow:hidden!important}
-.fl-veil{position:absolute;left:0;right:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;padding:96px 20px 0;
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92) 140px)}
-.fl-card{max-width:520px;width:100%;background:#fff;border-radius:14px;padding:28px 26px;text-align:center;box-shadow:0 10px 40px rgba(13,34,54,.14);color:#0d2236}
+.fl-veil{position:absolute;left:0;right:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;padding:96px 20px 0}
+/* ぼかしの入り際：ベールの上端から240px上までをマスクのグラデーションで徐々に効かせ、境界が急に出ないようにする。
+   白のグラデーションは従来どおり（ベール上端で透明→140px下で .92）。カード自体はこの層の上に載せる */
+.fl-veil::before{content:"";position:absolute;left:0;right:0;top:-240px;bottom:0;pointer-events:none;
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  background:linear-gradient(rgba(255,255,255,0) 240px,rgba(255,255,255,.92) 380px,rgba(255,255,255,.92));
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,1) 240px);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,1) 240px)}
+.fl-card{position:relative;z-index:1;max-width:520px;width:100%;background:#fff;border-radius:14px;padding:28px 26px;text-align:center;box-shadow:0 10px 40px rgba(13,34,54,.14);color:#0d2236}
 .fl-card h2{font-size:22px;line-height:1.5;margin:0 0 10px;color:#0d2236}
 .fl-card p{font-size:14px;line-height:1.9;margin:0 0 18px;color:#3d5266}
 .fl-btn{display:inline-block;background:#0a4d8c;color:#fff;border-radius:999px;padding:13px 32px;font-weight:700;font-size:15px;text-decoration:none}
