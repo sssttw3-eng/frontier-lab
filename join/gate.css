@@ -1,19 +1,20 @@
 /* gate.css：会員以外に「最初の画面だけ」見せるロック表示。色は fl_tokens.py（青 #0a4d8c）に合わせる */
 html.fl-guest{overflow-y:auto!important}
 html.fl-guest body{position:relative!important;overflow:hidden!important}
-.fl-veil{position:absolute;left:0;right:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;padding:96px 20px 0}
-/* ぼかしの入り際：2層に分けて自然に消えるようにする。カード自体はこの2層の上に載せる。
-   ::before は「ぼかし」専用層：ベール上端の300px上から効き始め、100pxで最大（blur 10px）になり、
-   それより下は均一にぼける。ぼかしが早く効ききるので、文字の形が半分残ったまま白く濁る帯ができない。
-   ::after は「白へのフェード」専用層：ぼかしが効いた後に白が少しずつ加速して重なり、
-   ベール上端で完全な白（ページ背景と同じ）になる。半透明の白（.92）が下まで続く従来形と違い、
-   ぼけた内容が透けて見える白濁が出ない。 */
-.fl-veil::before{content:"";position:absolute;left:0;right:0;top:-300px;bottom:0;pointer-events:none;
+.fl-veil{position:absolute;left:0;right:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;padding:256px 20px 0}
+/* ぼかしの入り際：ベール本体を、ぼかしが始まる位置（gate.js が決める「最初の画面」の160px上）から
+   被せる。帯も含めてベールの箱の中に収めることで、ぼかした範囲のクリック／タップは
+   すべてベールが受け止め、下のボタンやリンクには届かない（以前は ::before/::after だけが
+   ベールの上に300pxはみ出していて、その帯の中身が押せてしまった）。
+   ::before は「ぼかし」専用層：最初の160pxで最大（blur 10px）まで自然に効かせ、それより下は均一にぼける。
+   ::after は「薄い白」専用層：同じ160pxで .5 まで重ねて、そのまま一定に保つ。白で塗り潰さないので、
+   下まで「ぼかしてある」ことが見た目にはっきり分かる。カード自体はこの2層の上に載せる。 */
+.fl-veil::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,1) 100px);
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,1) 100px)}
-.fl-veil::after{content:"";position:absolute;left:0;right:0;top:-300px;bottom:0;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.25) 100px,rgba(255,255,255,.58) 175px,rgba(255,255,255,.86) 240px,rgba(255,255,255,1) 300px,rgba(255,255,255,1))}
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,1) 160px);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,1) 160px)}
+.fl-veil::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.5) 160px,rgba(255,255,255,.5))}
 .fl-card{position:relative;z-index:1;max-width:520px;width:100%;background:#fff;border-radius:14px;padding:28px 26px;text-align:center;box-shadow:0 10px 40px rgba(13,34,54,.14);color:#0d2236}
 .fl-card h2{font-size:22px;line-height:1.5;margin:0 0 10px;color:#0d2236}
 .fl-card p{font-size:14px;line-height:1.9;margin:0 0 18px;color:#3d5266}

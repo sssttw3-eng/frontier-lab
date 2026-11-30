@@ -55,9 +55,10 @@
     root.classList.add('fl-guest');
     var v = document.createElement('div'); v.className = 'fl-veil';
     var fv = Math.round(window.innerHeight * 0.92);            // ここまでが「最初の画面」
+    var RAMP = 160;                                            // ぼかしの入り際の長さ。ベールはこの分だけ上から被せ、帯の中の操作要素もベールで受ける
     document.body.style.setProperty('height', (fv + 520) + 'px', 'important');
     document.body.style.setProperty('max-height', (fv + 520) + 'px', 'important');
-    v.style.top = fv + 'px'; v.style.bottom = '0';
+    v.style.top = Math.max(0, fv - RAMP) + 'px'; v.style.bottom = '0';
     v.appendChild(cta('この先は会員の方だけが読めます'));
     document.body.appendChild(v);
   }
