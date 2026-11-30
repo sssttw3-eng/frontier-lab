@@ -202,6 +202,16 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-announce-tag{ font-weight:900; color:var(--fl-navy); letter-spacing:.06em; }
 .fl-announce-date{ font-family:'Inter',sans-serif; font-size:12.5px; font-weight:700; color:var(--fl-sub); }
 .fl-announce-tx{ color:#33506b; }
+/* ---- YouTube更新お知らせ：チャンネルのアップロード済み再生リストを埋め込み、最新動画が自動で出る ---- */
+.fl-ytnews{
+  border:1px solid var(--fl-line); background:#fff; border-radius:12px;
+  box-shadow:0 4px 14px rgba(13,34,54,.05); padding:14px 18px 18px; margin:20px 0;
+}
+.fl-ytnews-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:14px; line-height:1.7; }
+.fl-ytnews-link{ margin-left:auto; color:var(--fl-blue); font-weight:800; text-decoration:none; white-space:nowrap; }
+.fl-ytnews-frame{ margin-top:12px; max-width:640px; }
+.fl-ytnews-frame iframe{ display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:10px; background:#000; }
+@media(max-width:700px){ .fl-ytnews-link{ margin-left:0; } }
 /* ---- チェックリスト（完了画面・ガイド進捗） ---- */
 .fl-checklist{ list-style:none; margin-top:14px; }
 .fl-checklist li{
