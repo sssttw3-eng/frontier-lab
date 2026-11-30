@@ -624,4 +624,74 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
 })();
 </script>
+<style>
+/* 決算カレンダー：非会員は各月の最初の2週だけ表示し、3週目以降はぼかし＋ロックカード（企業グリッドのゲートと同じ見せ方） */
+.fl-cal-gwrap{position:relative}
+.fl-cal-locked{filter:blur(5px);-webkit-filter:blur(5px);pointer-events:none;-webkit-user-select:none;user-select:none}
+.fl-cal-veil{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:64px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 140px)}
+@media (max-width:640px){.fl-cal-veil{padding-top:40px}}
+@media print{.fl-cal-veil{display:none}.fl-cal-locked{filter:none;-webkit-filter:none}}
+</style>
+<script>
+(function(){
+  var VISIBLE=14; // 最初の2週（7セル×2行）だけ見せる
+  var grid=document.getElementById('calGrid');
+  if(!grid)return;
+  var gwrap=document.createElement('div');gwrap.className='fl-cal-gwrap';
+  grid.parentNode.insertBefore(gwrap,grid);gwrap.appendChild(grid);
+  // 会員ゲート：判定は gate.js が data-fl-state に出す（state-only）。未判定の間は非会員扱い。
+  var C=window.FL_JOIN||{};
+  var state=null,veil=null;
+  function isOpen(s){return s==='member'||s==='free';}
+  function buildCard(){
+    var v=document.createElement('div');v.className='fl-cal-veil';
+    var c=document.createElement('div');c.className='fl-card';
+    var h=document.createElement('h2');h.textContent='この先は会員の方だけが読めます';c.appendChild(h);
+    var a=document.createElement('a');a.className='fl-btn';a.href=C.JOIN_URL||'#';a.textContent='フロンティアラボに参加する';
+    var s=document.createElement('span');s.className='fl-sub';
+    s.textContent=(C.FREE_NOTE&&(!C.FREE_DEADLINE||Date.now()<Date.parse(C.FREE_DEADLINE)))?C.FREE_NOTE:'';
+    c.appendChild(a);c.appendChild(s);v.appendChild(c);
+    return v;
+  }
+  function placeVeil(){
+    if(!veil)return;
+    var cs=grid.querySelectorAll('.calg-cell');
+    if(cs.length>VISIBLE){
+      var top=cs[VISIBLE].getBoundingClientRect().top-gwrap.getBoundingClientRect().top;
+      veil.style.top=Math.max(0,Math.round(top))+'px';
+      veil.style.display='flex';
+    }else{
+      veil.style.display='none';
+    }
+  }
+  function applyLock(){
+    var open=isOpen(state);
+    var cs=grid.querySelectorAll('.calg-cell');
+    Array.prototype.forEach.call(cs,function(cell,i){
+      var locked=!open&&i>=VISIBLE;
+      cell.classList.toggle('fl-cal-locked',locked);
+      if(locked)cell.setAttribute('aria-hidden','true');else cell.removeAttribute('aria-hidden');
+      Array.prototype.forEach.call(cell.querySelectorAll('a'),function(a){
+        if(locked)a.setAttribute('tabindex','-1');else a.removeAttribute('tabindex');
+      });
+    });
+    if(open){
+      if(veil){veil.remove();veil=null;}
+    }else{
+      if(!veil){veil=buildCard();gwrap.appendChild(veil);}
+      placeVeil();
+    }
+  }
+  function applyState(s){state=s;applyLock();}
+  // 月切替でセルが描き直されるたびに、ロックをかけ直す
+  if(typeof window.renderCal==='function'){
+    var orig=window.renderCal;
+    window.renderCal=function(){orig();applyLock();};
+  }
+  new MutationObserver(function(){applyLock();}).observe(grid,{childList:true});
+  window.addEventListener('resize',function(){placeVeil();});
+  applyState(document.documentElement.getAttribute('data-fl-state'));
+  new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
+})();
+</script>
 </body></html>
