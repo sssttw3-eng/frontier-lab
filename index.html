@@ -240,6 +240,7 @@ section.blk{padding-top:36px}
 .bhright{margin-left:auto}
 .accdef{font-size:14px;color:var(--sub);line-height:1.7;margin-top:16px}
 </style>
+<script src="/frontier-lab/join/config.js"></script><link rel="stylesheet" href="/frontier-lab/join/gate.css"><script src="/frontier-lab/join/gate.js" defer></script>
 <link rel="stylesheet" href="fl-features.css">
 </head>
 <body>
@@ -526,4 +527,100 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 })();
 </script>
 <script src="fl-features.js" defer></script>
+<style>
+/* 注目企業グリッド：境界以降はぼかし＋エリア内スクロール（会員はボタンで全社表示） */
+.fl-more{margin-top:16px;position:relative}
+.fl-more-scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff;scrollbar-width:thin}
+.fl-more-inner{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none}
+.fl-more-inner .mapgrid{margin-top:0;border:none}
+.fl-more-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.fl-more-note{margin:0;color:var(--sub);font-size:14px;line-height:1.7}
+.fl-more-btn{appearance:none;-webkit-appearance:none;border:none;cursor:pointer;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:15px;line-height:1.4;border-radius:999px;padding:11px 26px}
+.fl-more-btn:hover{background:var(--blue)}
+.fl-more.open .fl-more-scroll{max-height:none;overflow:visible;border:none;border-radius:0}
+.fl-more.open .fl-more-inner{filter:none;-webkit-filter:none;pointer-events:auto;-webkit-user-select:auto;user-select:auto}
+.fl-more.open .fl-more-inner .mapgrid{border:1px solid var(--line)}
+.fl-more.open .fl-more-bar{display:none}
+@media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-btn{width:100%}}
+/* 非会員：ぼかし領域にロックカード（gate.css の .fl-card）を重ね、展開バーは隠す */
+.fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px)}
+.fl-more.guest .fl-more-bar{display:none}
+.fl-more.guest .fl-more-scroll{overflow:hidden}
+@media (max-width:640px){.fl-more-veil{padding-top:48px}}
+</style>
+<script>
+(function(){
+  var LIMIT=40;
+  var grid=document.getElementById('mapgrid');
+  if(!grid)return;
+  var cells=Array.prototype.slice.call(grid.querySelectorAll('.mapcell'));
+  if(cells.length<=LIMIT)return;
+  var shown=0,i=0;
+  while(i<cells.length){
+    var t=cells[i].getAttribute('data-tag');var j=i;
+    while(j<cells.length&&cells[j].getAttribute('data-tag')===t)j++;
+    shown+=(j-i);i=j;
+    if(shown>=LIMIT)break;
+  }
+  var splitAt=i;
+  if(splitAt>=cells.length)return;
+  var rest=cells.length-splitAt;
+  var wrap=document.createElement('div');wrap.className='fl-more';wrap.id='fl-more';
+  var scroll=document.createElement('div');scroll.className='fl-more-scroll';
+  var inner=document.createElement('div');inner.className='fl-more-inner';inner.setAttribute('aria-hidden','true');
+  var g2=document.createElement('div');g2.className='mapgrid';
+  cells.slice(splitAt).forEach(function(c){g2.appendChild(c);});
+  inner.appendChild(g2);scroll.appendChild(inner);wrap.appendChild(scroll);
+  var bar=document.createElement('div');bar.className='fl-more-bar';
+  var note=document.createElement('p');note.className='fl-more-note';
+  note.textContent='残り'+rest+'社は、ぼかして表示しています。エリア内はスクロールして眺められます。';
+  var btn=document.createElement('button');btn.type='button';btn.className='fl-more-btn';btn.id='fl-more-btn';
+  btn.textContent='すべての会社を見る（残り'+rest+'社）';
+  bar.appendChild(note);bar.appendChild(btn);wrap.appendChild(bar);
+  grid.parentNode.insertBefore(wrap,grid.nextSibling);
+  var links=inner.querySelectorAll('a');
+  Array.prototype.forEach.call(links,function(a){a.setAttribute('tabindex','-1');});
+  // 会員ゲート：判定は gate.js が data-fl-state に出す。会員だけが展開でき、非会員には gate.js と同じロックカードをぼかし領域に重ねる。未判定の間は非会員扱い。
+  var C=window.FL_JOIN||{};
+  var state=null,veil=null;
+  function buildCard(){
+    var v=document.createElement('div');v.className='fl-more-veil';
+    var c=document.createElement('div');c.className='fl-card';
+    var h=document.createElement('h2');h.textContent='この先は会員の方だけが読めます';c.appendChild(h);
+    var a=document.createElement('a');a.className='fl-btn';a.href=C.JOIN_URL||'#';a.textContent='フロンティアラボに参加する';
+    var s=document.createElement('span');s.className='fl-sub';
+    s.textContent=(C.FREE_NOTE&&(!C.FREE_DEADLINE||Date.now()<Date.parse(C.FREE_DEADLINE)))?C.FREE_NOTE:'';
+    c.appendChild(a);c.appendChild(s);v.appendChild(c);
+    return v;
+  }
+  function applyState(s){
+    state=s;
+    if(s==='member'){
+      wrap.classList.remove('guest');
+      if(veil){veil.remove();veil=null;}
+    }else{
+      wrap.classList.add('guest');
+      if(wrap.classList.contains('open')){
+        wrap.classList.remove('open');
+        inner.setAttribute('aria-hidden','true');
+        Array.prototype.forEach.call(links,function(a){a.setAttribute('tabindex','-1');});
+      }
+      if(!veil){veil=buildCard();wrap.appendChild(veil);}
+    }
+  }
+  function open(){
+    if(state!=='member')return;
+    if(wrap.classList.contains('open'))return;
+    wrap.classList.add('open');
+    inner.removeAttribute('aria-hidden');
+    Array.prototype.forEach.call(links,function(a){a.removeAttribute('tabindex');});
+  }
+  btn.addEventListener('click',open);
+  var q=document.getElementById('mapq');
+  if(q){q.addEventListener('input',function(){if(state==='member'&&q.value.replace(/\s+/g,' ').trim())open();});}
+  document.querySelectorAll('#mapchips button').forEach(function(b){b.addEventListener('click',function(){if(state==='member'&&b.getAttribute('data-t')!=='all')open();});});
+  applyState(document.documentElement.getAttribute('data-fl-state'));
+  new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
+})();
+</script>
 </body></html>
