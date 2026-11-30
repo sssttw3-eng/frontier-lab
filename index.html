@@ -70,12 +70,8 @@ section.blk{padding:64px 0 0}
 .theme .see{font-size:12px;margin-top:11px;color:var(--sub)}
 .theme .see b{color:var(--navy)}
 .theme .vsrc{font-size:12px;color:var(--sub);margin-top:10px}
-.theme{position:relative}
-.theme h3 a{color:inherit;text-decoration:none}
-.theme h3 a::after{content:"";position:absolute;inset:0}
-.theme h3 a:hover{text-decoration:underline}
-.theme .chips{position:relative;z-index:1}
-.theme .tgo{font-size:12.5px;font-weight:800;color:var(--blue);margin-top:12px}
+.theme .tgo{display:inline-block;font-size:12.5px;font-weight:800;color:var(--blue);margin-top:12px;text-decoration:none}
+.theme .tgo:hover{text-decoration:underline}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .chip{font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--blue);background:#f7fafc}
 a.chip{text-decoration:none}a.chip:hover{background:#e8f3fb;text-decoration:underline}
@@ -294,14 +290,14 @@ section.blk{padding-top:36px}
 <section class="blk" id="themes">
 <div class="blkhead"><div class="bhmain"><span class="kick2">THIS WEEK'S THEMES</span><h2 data-fl-new="2026-11-29">今週の市場の論点<span class="bhsub">2026年11月／最終更新 11月29日</span></h2></div><p class="bhright"><a href="mock-design/themes-archive.html" style="color:var(--blue);font-weight:800;text-decoration:none">過去の論点アーカイブ →</a></p></div>
 <div class="themes"><div class="theme"><img src="assets/ceo-p.jpg" alt="Palantirはポーランドの防衛契約で主権AIの主役になるか" style="object-position:50% 0%">
-<div class="tin"><div class="tn">THEME 01</div><h3><a href="mock-design/theme-2026-11-29-01.html">Palantirはポーランドの防衛契約で主権AIの主役になるか</a></h3><p>ポーランドはPalantirのMaven Smart Systemを採用し、5年で3億ドル（約474億円）の契約を結びました。各国政府がデータを外に出さずにAIを動かす基盤を求める動きの中で、受注を取っているのはPalantirです。NVIDIAの主権AIの売上は2026年度に300億ドルを超えていて、政府の予算の大きさ自体は裏付けがあります。弱さは米国の外で、米国外の売上は全体の16%にとどまります。</p>
-<div class="chips"><a class="chip" href="mock-design/company/palantir.html">Palantir</a><a class="chip" href="mock-design/company/nvidia.html">NVIDIA</a></div><div class="tgo">この論点の記事へ →</div></div></div><div class="theme"><img src="assets/vision-a.jpg" alt="Marvellの12月1日決算で、光接続の需要は数字に出るか" style="object-position:50% 50%">
-<div class="tin"><div class="tn">THEME 02</div><h3><a href="mock-design/theme-2026-11-29-02.html">Marvellの12月1日決算で、光接続の需要は数字に出るか</a></h3><p>Marvellは12月1日に第3四半期決算を発表します。見る数字は売上高31億5,000万ドル（会社見通しのレンジは±2%）への着地と、第4四半期の見通しです。光接続は海外の解説で繰り返し扱われていますが、Celestial AIの売上への貢献は2028年度下期からと会社が見通していて、今回の決算では買収の成果までは確かめられません。</p>
-<div class="chips"><a class="chip" href="mock-design/company/marvell.html">Marvell</a></div><div class="tgo">この論点の記事へ →</div></div></div><div class="theme"><img src="assets/theme-memory.svg" alt="メモリは前年比10倍でも、供給は2028年後半まで増えない" style="object-position:50% 50%">
-<div class="tin"><div class="tn">THEME 03</div><h3><a href="mock-design/theme-2026-11-29-03.html">メモリは前年比10倍でも、供給は2028年後半まで増えない</a></h3><p>メモリの値段は前年比で10倍になり、海外の解説チャンネル9つが同じ時期にメモリを扱いました。新しい工場が動くのは2028年後半で、それまで供給は増えません。Micronは12月23日に決算を発表します。次に見る数字は、価格の伸びがMicronの売上にどこまで写るかです。</p>
-<div class="chips"><a class="chip" href="mock-design/company/micron.html">Micron</a><a class="chip" href="mock-design/company/sk-hynix.html">SK hynix</a></div><div class="tgo">この論点の記事へ →</div></div></div><div class="theme"><img src="assets/ceo-s.jpg" alt="SoFiは金利が上がる局面でも利ざや6.14%を守れるか" style="object-position:50% 0%">
-<div class="tin"><div class="tn">THEME 04</div><h3><a href="mock-design/theme-2026-11-29-04.html">SoFiは金利が上がる局面でも利ざや6.14%を守れるか</a></h3><p>SoFiの2026年第3四半期は純金利収入が9億2,950万ドルで前年同期比59%増となり、利ざやは6.14%に広がりました。預金は513億ドルで四半期で58億ドル増え、調達コストは前年同期比で38ベーシスポイント下がっています。会員は1,710万人で、会員1人あたりの商品数は1.56件です。</p>
-<div class="chips"><a class="chip" href="mock-design/company/sofi.html">SoFi</a></div><div class="tgo">この論点の記事へ →</div></div></div></div>
+<div class="tin"><div class="tn">THEME 01</div><h3>Palantirはポーランドの防衛契約で主権AIの主役になるか</h3><p>ポーランドはPalantirのMaven Smart Systemを採用し、5年で3億ドル（約474億円）の契約を結びました。各国政府がデータを外に出さずにAIを動かす基盤を求める動きの中で、受注を取っているのはPalantirです。NVIDIAの主権AIの売上は2026年度に300億ドルを超えていて、政府の予算の大きさ自体は裏付けがあります。弱さは米国の外で、米国外の売上は全体の16%にとどまります。</p>
+<div class="chips"><a class="chip" href="mock-design/company/palantir.html">Palantir</a><a class="chip" href="mock-design/company/nvidia.html">NVIDIA</a></div><a class="tgo" href="mock-design/theme-2026-11-29-01.html">この論点の記事へ →</a></div></div><div class="theme"><img src="assets/vision-a.jpg" alt="Marvellの12月1日決算で、光接続の需要は数字に出るか" style="object-position:50% 50%">
+<div class="tin"><div class="tn">THEME 02</div><h3>Marvellの12月1日決算で、光接続の需要は数字に出るか</h3><p>Marvellは12月1日に第3四半期決算を発表します。見る数字は売上高31億5,000万ドル（会社見通しのレンジは±2%）への着地と、第4四半期の見通しです。光接続は海外の解説で繰り返し扱われていますが、Celestial AIの売上への貢献は2028年度下期からと会社が見通していて、今回の決算では買収の成果までは確かめられません。</p>
+<div class="chips"><a class="chip" href="mock-design/company/marvell.html">Marvell</a></div><a class="tgo" href="mock-design/theme-2026-11-29-02.html">この論点の記事へ →</a></div></div><div class="theme"><img src="assets/theme-memory.svg" alt="メモリは前年比10倍でも、供給は2028年後半まで増えない" style="object-position:50% 50%">
+<div class="tin"><div class="tn">THEME 03</div><h3>メモリは前年比10倍でも、供給は2028年後半まで増えない</h3><p>メモリの値段は前年比で10倍になり、海外の解説チャンネル9つが同じ時期にメモリを扱いました。新しい工場が動くのは2028年後半で、それまで供給は増えません。Micronは12月23日に決算を発表します。次に見る数字は、価格の伸びがMicronの売上にどこまで写るかです。</p>
+<div class="chips"><a class="chip" href="mock-design/company/micron.html">Micron</a><a class="chip" href="mock-design/company/sk-hynix.html">SK hynix</a></div><a class="tgo" href="mock-design/theme-2026-11-29-03.html">この論点の記事へ →</a></div></div><div class="theme"><img src="assets/ceo-s.jpg" alt="SoFiは金利が上がる局面でも利ざや6.14%を守れるか" style="object-position:50% 0%">
+<div class="tin"><div class="tn">THEME 04</div><h3>SoFiは金利が上がる局面でも利ざや6.14%を守れるか</h3><p>SoFiの2026年第3四半期は純金利収入が9億2,950万ドルで前年同期比59%増となり、利ざやは6.14%に広がりました。預金は513億ドルで四半期で58億ドル増え、調達コストは前年同期比で38ベーシスポイント下がっています。会員は1,710万人で、会員1人あたりの商品数は1.56件です。</p>
+<div class="chips"><a class="chip" href="mock-design/company/sofi.html">SoFi</a></div><a class="tgo" href="mock-design/theme-2026-11-29-04.html">この論点の記事へ →</a></div></div></div>
 </section>
 
 <section class="blk" id="next">
