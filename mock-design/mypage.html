@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Page ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
-<meta name="description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、追う企業・あとで読むの一覧、決算アラートの設定、解約の手続きができます。">
+<meta name="description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、決算アラートの設定、解約の手続きができます。">
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
 <meta property="og:site_name" content="FRONTIER LAB">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Page ─ FRONTIER LAB">
-<meta property="og:description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、追う企業・あとで読むの一覧、決算アラートの設定、解約の手続きができます。">
+<meta property="og:description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、決算アラートの設定、解約の手続きができます。">
 <meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
 <meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -61,7 +61,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 <header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div></header>
 <div class="wrap">
 <h1>My Page</h1>
-<p class="intro">契約中のプランと支払い履歴の確認、追う企業・あとで読むの一覧、決算アラートの設定、解約の手続きができます。</p>
+<p class="intro">契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、決算アラートの設定、解約の手続きができます。</p>
 
 <h2 class="sec">会員コンテンツ</h2>
 <div class="card">
@@ -93,11 +93,11 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 <p>請求について分からないことがあれば、申込みのメールアドレスを添えて frontierlab.jp@gmail.com へご連絡ください。</p>
 </div>
 
-<h2 class="sec">追う企業</h2>
+<h2 class="sec">深掘り企業</h2>
 <div class="card">
-<p>「この企業を追う」で登録した会社が並びます（このブラウザに保存）。</p>
+<p>「深掘りに追加」で登録した会社が並びます（このブラウザに保存）。</p>
 <ul class="mplist" id="fl-follow-list"></ul>
-<p id="fl-follow-empty" class="fl-empty" style="display:none"><b>まだ追う企業がありません。</b><br><a href="company/index.html">企業一覧</a>から、気になる会社を1社選んでください。</p>
+<p id="fl-follow-empty" class="fl-empty" style="display:none"><b>まだ深掘り企業がありません。</b><br><a href="company/index.html">企業一覧</a>から、気になる会社を1社選んでください。</p>
 </div>
 
 <h2 class="sec">あとで読む</h2>
@@ -143,7 +143,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var D=window.FL_SEARCH||{companies:[]};
   var bySlug={}; D.companies.forEach(function(c){bySlug[c.slug]=c;});
-  // 追う企業
+  // 深掘り企業
   var follow=read('fl-follow',[]);
   var fl=document.getElementById('fl-follow-list');
   if(!follow.length){document.getElementById('fl-follow-empty').style.display='block';}
@@ -179,7 +179,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
   // アンケート結果
   var sv=read('fl-survey',null);
   if(sv && sv.length){
-    document.getElementById('fl-survey-result').textContent='興味のある分野：'+sv.join('、')+'。追う企業の候補は企業一覧で確認できます。';
+    document.getElementById('fl-survey-result').textContent='興味のある分野：'+sv.join('、')+'。深掘り企業の候補は企業一覧で確認できます。';
   }
 })();
 </script>

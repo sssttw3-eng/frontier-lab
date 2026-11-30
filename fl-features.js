@@ -207,7 +207,7 @@
       { kind: 'ページ', title: '上場予定', desc: 'Anthropic / OpenAI の上場状況', url: 'ipo.html', keys: '上場 ipo anthropic openai アンソロピック' },
       { kind: 'ページ', title: '注目企業', desc: '6社を切り替えて読む企業理解コンテンツ', url: 'map.html', keys: 'マップ 注目企業 6社' },
       { kind: 'ページ', title: '資料保管庫', desc: '決算速報・講座動画', url: 'mock-design/archive.html', keys: '保管庫 動画 講座' },
-      { kind: 'ページ', title: 'My Page', desc: 'プラン・追う企業・あとで読む・決算アラート', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
+      { kind: 'ページ', title: 'My Page', desc: 'プラン・深掘り企業・あとで読む・決算アラート', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
       { kind: 'ページ', title: '法務情報', desc: '特商法・利用規約・プライバシー・免責', url: 'mock-design/legal.html', keys: '法務 特商法 規約 免責 解約 返金' }
     ];
     pages.forEach(function (p) {
@@ -294,7 +294,7 @@
     });
   }
 
-  /* ============ 5. 追う企業 / あとで読む ============ */
+  /* ============ 5. 深掘り企業 / あとで読む ============ */
   // アイコン付きボタンではラベル部分（.fl-btn-label）だけを書き換え、アイコンを消さない
   function setBtnLabel(btn, text) {
     var l = btn.querySelector('.fl-btn-label');
@@ -305,12 +305,12 @@
     $all('[data-fl-follow]').forEach(function (btn) {
       var slug = btn.getAttribute('data-fl-follow');
       var list = read('fl-follow', []);
-      if (list.indexOf(slug) !== -1) { btn.classList.add('on'); setBtnLabel(btn, '追っている企業'); }
+      if (list.indexOf(slug) !== -1) { btn.classList.add('on'); setBtnLabel(btn, '深掘り中'); }
       btn.addEventListener('click', function () {
         var l = read('fl-follow', []);
         var i = l.indexOf(slug);
-        if (i === -1) { l.push(slug); btn.classList.add('on'); setBtnLabel(btn, '追っている企業'); }
-        else { l.splice(i, 1); btn.classList.remove('on'); setBtnLabel(btn, 'この企業を追う'); }
+        if (i === -1) { l.push(slug); btn.classList.add('on'); setBtnLabel(btn, '深掘り中'); }
+        else { l.splice(i, 1); btn.classList.remove('on'); setBtnLabel(btn, '深掘りに追加'); }
         store('fl-follow', l);
       });
     });
@@ -399,7 +399,7 @@
     // 他のブロックと同じ .wrap の末尾へ移して幅・寄せを揃える
     var corr = $('.fl-correction');
     if (corr && wrap && !wrap.contains(corr)) wrap.appendChild(corr);
-    // アクション行：追う／見解資料デッキ／あとで読む を同格・同サイズで1行に並べる
+    // アクション行：深掘り／見解資料デッキ／あとで読む を同格・同サイズで1行に並べる
     var tabs = $('.fl-tabs');
     var followBtn = $('[data-fl-follow]');
     var laterBtn = $('[data-fl-later]');
@@ -418,7 +418,7 @@
     var anchor = (followBtn && followBtn.parentNode) || (laterBtn && laterBtn.parentNode);
     if (followBtn) {
       followBtn.classList.add('fl-act-btn');
-      followBtn.innerHTML = iconSvg('plus') + '<span class="fl-btn-label">この企業を追う</span>';
+      followBtn.innerHTML = iconSvg('plus') + '<span class="fl-btn-label">深掘りに追加</span>';
       box.appendChild(followBtn);
     }
     if (deck) {
