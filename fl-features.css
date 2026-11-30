@@ -258,6 +258,7 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 /* ---- 訂正履歴 ---- */
 .fl-correction{ border-top:1px solid var(--fl-line); margin-top:34px; padding-top:18px; font-size:13.5px; line-height:1.9; color:var(--fl-sub); }
 .fl-correction h2, .fl-correction h3{ font-size:15px; color:var(--fl-navy); margin-bottom:6px; }
+.fl-correction .fl-correction-none{ font-size:12.5px; }
 /* ---- 検索ボックス（企業一覧） ---- */
 .fl-index-search{ margin:18px 0 6px; }
 .fl-index-search input{
