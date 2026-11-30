@@ -28,7 +28,7 @@ header.top nav{margin-left:auto;display:flex;gap:24px;font-size:13px;color:var(-
 header.top nav a{color:var(--sub);text-decoration:none}
 h1{font-family:'Shippori Mincho',serif;font-size:30px;font-weight:700;color:var(--navy);margin:44px 0 8px}
 .intro{font-size:14.5px;color:var(--sub);line-height:1.95}
-h2.sec{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:700;color:var(--navy);margin:44px 0 0;background:var(--sky);border-left:4px solid var(--blue);border-radius:8px;padding:9px 14px}
+h2.sec{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:700;color:var(--navy);margin:44px 0 0}
 .card{border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:14px;background:var(--paper)}
 .card .fl-facts th{background:#fff}
 .card p{font-size:14px;line-height:1.95;color:#33506b}
@@ -42,6 +42,7 @@ ul.mplist a{font-weight:900;text-decoration:none}
 ul.mplist .sub{font-size:12.5px;color:var(--sub)}
 label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.85;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 label.chk input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:var(--blue)}
+label.chk .sub{font-size:12.5px;color:var(--sub);margin-left:4px}
 footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
 footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
 footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
@@ -150,14 +151,15 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
     li.innerHTML='<a href="'+esc(it.url)+'">'+esc(it.title)+'</a>';
     ll.appendChild(li);
   });
-  // 決算アラート
-  var six=['palantir','nvidia','ionq','sofi','amd','tesla'];
+  // 決算アラート（日付は決算カレンダー掲載の次回決算日・見込み。近い順）
+  var six=[['tesla','2027年1月27日'],['sofi','2027年1月29日'],['palantir','2027年2月1日'],['amd','2027年2月2日'],['ionq','2027年2月24日'],['nvidia','2027年2月24日']];
   var alerts=read('fl-alerts',{});
   var al=document.getElementById('fl-alert-list');
-  six.forEach(function(slug){
+  six.forEach(function(pair){
+    var slug=pair[0];
     var c=bySlug[slug]; if(!c) return;
     var lab=document.createElement('label'); lab.className='chk';
-    lab.innerHTML='<input type="checkbox" data-fl-alert="'+esc(slug)+'"'+(alerts[slug]?' checked':'')+'> '+esc(c.name)+'の決算が近づいたら知らせる';
+    lab.innerHTML='<input type="checkbox" data-fl-alert="'+esc(slug)+'"'+(alerts[slug]?' checked':'')+'> <span><b>'+esc(c.name)+'</b>の決算 <span class="sub">次回は'+pair[1]+'（見込み）</span></span>';
     lab.querySelector('input').addEventListener('change',function(e){
       var a=read('fl-alerts',{}); a[slug]=e.target.checked; store('fl-alerts',a);
     });
