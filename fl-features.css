@@ -81,6 +81,7 @@ header.top nav a.fl-nav-add{ white-space:nowrap; }
   margin-left:8px; vertical-align:middle; white-space:nowrap;
 }
 .fl-stale-note{ font-size:12.5px; color:var(--fl-sub); margin-top:6px; }
+.fl-tier-note{ font-size:12.5px; color:var(--fl-sub); line-height:1.85; margin-top:8px; }
 a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-is-read::after{ content:' ✓既読'; font-size:11px; color:var(--fl-sub); font-weight:800; }
 /* ---- スポットライト（会員トップ）：手動スワイプ式カルーセル、自動回転なし ---- */

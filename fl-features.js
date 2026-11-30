@@ -447,6 +447,11 @@
     // 見解／デッキの説明文はアクション行の下に残す
     var tabdef = $('.fl-tabdef');
     if (tabdef) box.after(tabdef);
+    // 資料の公開区分（全文公開／会員限定）の注記を、デッキまわりの下に置く
+    var tier = document.createElement('p');
+    tier.className = 'fl-tier-note';
+    tier.textContent = '資料は全文公開と会員限定の2区分です。全文公開の会社は全画面を誰でも読め、会員限定の会社は冒頭の数画面までを公開し、残りは会員だけが読めます。';
+    if (tabdef) tabdef.after(tier); else box.after(tier);
     if (tabs) tabs.remove();
   }
 
