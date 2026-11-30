@@ -356,6 +356,18 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   var q=document.getElementById('fl-company-q');
   var count=document.getElementById('fl-company-count');
   var empty=document.getElementById('fl-company-empty');
+  var tagParam='';
+  try{tagParam=new URLSearchParams(location.search).get('tag')||'';}catch(e){}
+  if(tagParam){
+    var clr=document.createElement('p');
+    clr.className='fl-index-count';
+    clr.appendChild(document.createTextNode('分野「'+tagParam+'」で絞り込み中　'));
+    var ca=document.createElement('a');
+    ca.href='index.html';
+    ca.textContent='絞り込みを解除する';
+    clr.appendChild(ca);
+    count.parentNode.insertBefore(clr,count.nextSibling);
+  }
   var grids=Array.prototype.slice.call(document.querySelectorAll('.mapgrid'));
   function norm(x){return (x||'').toLowerCase();}
   function apply(){
@@ -363,7 +375,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     var shown=0;
     cells.forEach(function(c){
       var hay=norm(c.getAttribute('data-name')||'')+' '+norm(c.getAttribute('data-tag')||'')+' '+norm(c.textContent);
-      var ok=!term||hay.indexOf(term)>=0;
+      var ok=(!term||hay.indexOf(term)>=0)&&(!tagParam||(c.getAttribute('data-tag')||'')===tagParam);
       c.style.display=ok?'':'none';
       if(ok)shown++;
     });
@@ -373,10 +385,11 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       var h=g.previousElementSibling;
       if(h&&h.tagName==='H2')h.style.display=any?'':'none';
     });
-    count.textContent=term?(''+shown+'社を表示中（全114社）'):'114社を表示中';
+    count.textContent=(term||tagParam)?(''+shown+'社を表示中（全114社）'):'114社を表示中';
     empty.hidden=shown!==0;
   }
   q.addEventListener('input',apply);
+  if(tagParam)apply();
 })();
 </script>
 </body></html>
