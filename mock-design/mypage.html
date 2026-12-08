@@ -51,6 +51,21 @@ ul.mplist .sub{font-size:12.5px;color:var(--sub)}
 .invlist .name a{color:var(--navy);text-decoration:none}
 .invlist .name a:hover{text-decoration:underline}
 .invlist .note{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:3px}
+ul.mplist li{display:flex;align-items:baseline;gap:10px}
+ul.mplist li .grow{flex:1;min-width:0}
+.mpdel{flex:none;font:inherit;font-size:12px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer;line-height:1.6}
+.mpdel:hover{color:#b3261e;border-color:#e3b7b3}
+.mpadd{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.mpadd-label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.mpadd input[type=text],.mpadd select{width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.mpresults button{display:flex;width:100%;text-align:left;gap:8px;align-items:baseline;font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:6px;cursor:pointer;color:var(--ink)}
+.mpresults button:hover{border-color:var(--blue2)}
+.mpresults button .nm{font-weight:800;color:var(--navy)}
+.mpresults button .sub{font-size:12.5px;color:var(--sub)}
+.mpresults .none{font-size:12.5px;color:var(--sub);margin-top:8px}
+.mptheme{display:flex;gap:8px}
+.mptheme select{flex:1;min-width:0}
+.mpbtn{flex:none;font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--blue);border:none;border-radius:10px;padding:9px 18px;cursor:pointer}
 footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
 footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
 footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
@@ -93,16 +108,28 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 
 <h2 class="sec">深掘り企業</h2>
 <div class="card">
-<p>「深掘りに追加」で登録した会社が並びます（このブラウザに保存）。</p>
+<p>「深掘りに追加」で登録した会社が並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
 <ul class="mplist" id="fl-follow-list"></ul>
 <p id="fl-follow-empty" class="fl-empty" style="display:none"><b>まだ深掘り企業がありません。</b><br><a href="company/index.html">企業一覧</a>から、気になる会社を1社選んでください。</p>
+<div class="mpadd">
+<label class="mpadd-label" for="fl-follow-q">企業名で探して追加</label>
+<input type="text" id="fl-follow-q" placeholder="例：NVIDIA、半導体" autocomplete="off">
+<div class="mpresults" id="fl-follow-results"></div>
+</div>
 </div>
 
 <h2 class="sec">あとで読む</h2>
 <div class="card">
-<p>「あとで読む」で保存したものが並びます（このブラウザに保存）。</p>
+<p>「あとで読む」で保存したものが並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
 <ul class="mplist" id="fl-later-list"></ul>
 <p id="fl-later-empty" class="fl-empty" style="display:none"><b>あとで読むはまだ空です。</b><br>気になる論点や見解で「あとで読む」を押すと、ここに残ります。</p>
+<div class="mpadd">
+<label class="mpadd-label" for="fl-later-q">企業の見解を探して追加</label>
+<input type="text" id="fl-later-q" placeholder="例：Palantir" autocomplete="off">
+<div class="mpresults" id="fl-later-results"></div>
+<label class="mpadd-label" for="fl-later-theme" style="margin-top:14px">今週の論点から追加</label>
+<div class="mptheme"><select id="fl-later-theme"></select><button type="button" class="mpbtn" id="fl-later-theme-add">追加</button></div>
+</div>
 </div>
 
 <h2 class="sec">初回アンケートの結果</h2>
@@ -132,27 +159,139 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
   function read(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
   function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  var D=window.FL_SEARCH||{companies:[]};
-  var bySlug={}; D.companies.forEach(function(c){bySlug[c.slug]=c;});
-  // 深掘り企業
-  var follow=read('fl-follow',[]);
+  var D=window.FL_SEARCH||{companies:[],themes:[]};
+  var bySlug={}; D.companies.forEach(function(c){if(c.slug)bySlug[c.slug]=c;});
+  function delBtn(label){var b=document.createElement('button');b.type='button';b.className='mpdel';b.textContent='削除';b.setAttribute('aria-label',label+'を削除');return b;}
+  function matchCompanies(q,exclude){
+    q=String(q||'').trim().toLowerCase(); if(!q) return [];
+    var out=[];
+    D.companies.forEach(function(c){
+      if(!c.slug||exclude[c.slug]) return;
+      var hay=((c.name||'')+' '+(c.sector||'')+' '+(c.ticker||'')+' '+(c.note||'')).toLowerCase();
+      if(hay.indexOf(q)!==-1) out.push(c);
+    });
+    return out.slice(0,8);
+  }
+  function renderResults(box,list,fmt,onPick){
+    box.innerHTML='';
+    list.forEach(function(c){
+      var b=document.createElement('button'); b.type='button'; b.innerHTML=fmt(c);
+      b.addEventListener('click',function(){onPick(c);});
+      box.appendChild(b);
+    });
+  }
+  // 深掘り企業（保存形式は企業ページの「深掘りに追加」と同じ fl-follow = slug の配列）
   var fl=document.getElementById('fl-follow-list');
-  if(!follow.length){document.getElementById('fl-follow-empty').style.display='block';}
-  follow.forEach(function(slug){
-    var c=bySlug[slug]; if(!c) return;
-    var li=document.createElement('li');
-    li.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(c.name)+'</a> <span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+' ─ '+(c.hasView?'見解あり':'見解ページはまだありません')+'</span>';
-    fl.appendChild(li);
-  });
-  // あとで読む
-  var later=read('fl-later',[]);
+  var flEmpty=document.getElementById('fl-follow-empty');
+  var flQ=document.getElementById('fl-follow-q');
+  var flRes=document.getElementById('fl-follow-results');
+  function renderFollow(){
+    var follow=read('fl-follow',[]);
+    fl.innerHTML='';
+    flEmpty.style.display=follow.length?'none':'block';
+    follow.forEach(function(slug){
+      var c=bySlug[slug];
+      var li=document.createElement('li');
+      var grow=document.createElement('span'); grow.className='grow';
+      if(c){
+        grow.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(c.name)+'</a> <span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+' ─ '+(c.hasView?'見解あり':'見解ページはまだありません')+'</span>';
+      }else{
+        grow.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(slug)+'</a>';
+      }
+      var db=delBtn(c?c.name:slug);
+      db.addEventListener('click',function(){
+        var l=read('fl-follow',[]); var i=l.indexOf(slug);
+        if(i!==-1){l.splice(i,1); store('fl-follow',l);}
+        renderFollow(); renderFollowResults();
+      });
+      li.appendChild(grow); li.appendChild(db); fl.appendChild(li);
+    });
+  }
+  function renderFollowResults(){
+    var follow=read('fl-follow',[]);
+    var exclude={}; follow.forEach(function(s){exclude[s]=1;});
+    var list=matchCompanies(flQ.value,exclude);
+    renderResults(flRes,list,function(c){
+      return '<span class="nm">'+esc(c.name)+'</span><span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+'</span>';
+    },function(c){
+      var l=read('fl-follow',[]);
+      if(l.indexOf(c.slug)===-1){l.push(c.slug); store('fl-follow',l);}
+      flQ.value=''; renderFollow(); renderFollowResults();
+    });
+    if(flQ.value.trim()&&!list.length){flRes.innerHTML='<p class="none">見つかりませんでした（登録済みの企業は候補に出ません）。</p>';}
+  }
+  flQ.addEventListener('input',renderFollowResults);
+  renderFollow();
+  // あとで読む（保存形式は各ページの「あとで読む」と同じ fl-later = {id,title,url} の配列）
   var ll=document.getElementById('fl-later-list');
-  if(!later.length){document.getElementById('fl-later-empty').style.display='block';}
-  later.forEach(function(it){
-    var li=document.createElement('li');
-    li.innerHTML='<a href="'+esc(it.url)+'">'+esc(it.title)+'</a>';
-    ll.appendChild(li);
+  var llEmpty=document.getElementById('fl-later-empty');
+  var llQ=document.getElementById('fl-later-q');
+  var llRes=document.getElementById('fl-later-results');
+  var llTheme=document.getElementById('fl-later-theme');
+  function themeEntry(t){
+    var file=String(t.url||'').split('/').pop();
+    return {id:file.replace(/\.html$/,''),title:String(t.title||'').replace(/^THEME\s*\d+\s*/,''),url:file};
+  }
+  function renderLater(){
+    var later=read('fl-later',[]);
+    ll.innerHTML='';
+    llEmpty.style.display=later.length?'none':'block';
+    later.forEach(function(it,idx){
+      var li=document.createElement('li');
+      var grow=document.createElement('span'); grow.className='grow';
+      grow.innerHTML='<a href="'+esc(it.url)+'">'+esc(it.title)+'</a>';
+      var db=delBtn(it.title);
+      db.addEventListener('click',function(){
+        var l=read('fl-later',[]); l.splice(idx,1); store('fl-later',l);
+        renderLater(); renderLaterResults(); renderThemeOptions();
+      });
+      li.appendChild(grow); li.appendChild(db); ll.appendChild(li);
+    });
+  }
+  function renderLaterResults(){
+    var later=read('fl-later',[]);
+    var exclude={};
+    later.forEach(function(it){var m=/^company-(.+)$/.exec(it.id||''); if(m) exclude[m[1]]=1;});
+    var list=matchCompanies(llQ.value,exclude).filter(function(c){return c.hasView;});
+    renderResults(llRes,list,function(c){
+      return '<span class="nm">'+esc(c.name)+'の見解</span><span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+'</span>';
+    },function(c){
+      var l=read('fl-later',[]);
+      var id='company-'+c.slug;
+      if(!l.some(function(x){return x.id===id;})){
+        l.push({id:id,title:c.name+'の見解',url:'company/'+c.slug+'.html'});
+        store('fl-later',l);
+      }
+      llQ.value=''; renderLater(); renderLaterResults();
+    });
+    if(llQ.value.trim()&&!list.length){llRes.innerHTML='<p class="none">見つかりませんでした（見解のある企業だけ追加できます）。</p>';}
+  }
+  function renderThemeOptions(){
+    var later=read('fl-later',[]);
+    var saved={}; later.forEach(function(it){saved[it.id]=1;});
+    llTheme.innerHTML='';
+    var any=false;
+    (D.themes||[]).forEach(function(t){
+      var e=themeEntry(t);
+      if(!e.id||saved[e.id]) return;
+      any=true;
+      var o=document.createElement('option'); o.value=e.id; o.textContent=e.title;
+      llTheme.appendChild(o);
+    });
+    if(!any){var o=document.createElement('option'); o.value=''; o.textContent='追加できる論点はありません'; llTheme.appendChild(o);}
+    document.getElementById('fl-later-theme-add').disabled=!any;
+  }
+  llQ.addEventListener('input',renderLaterResults);
+  document.getElementById('fl-later-theme-add').addEventListener('click',function(){
+    var id=llTheme.value; if(!id) return;
+    var t=null;
+    (D.themes||[]).forEach(function(x){var e=themeEntry(x); if(e.id===id) t=e;});
+    if(!t) return;
+    var l=read('fl-later',[]);
+    if(!l.some(function(x){return x.id===t.id;})){l.push(t); store('fl-later',l);}
+    renderLater(); renderThemeOptions();
   });
+  renderLater(); renderThemeOptions();
   // アンケート結果
   var sv=read('fl-survey',null);
   if(sv && sv.length){
