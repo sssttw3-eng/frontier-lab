@@ -204,7 +204,7 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-announce-tx{ color:#33506b; }
 /* ---- YouTube更新お知らせ：お知らせ行と同じ作り。日付と動画リンクは fl-features.js が videos.json の最新動画に合わせて更新する ---- */
 .fl-announce .fl-ytnotice-link{ color:var(--fl-blue); font-weight:800; text-decoration:none; white-space:nowrap; margin-left:6px; }
-/* ---- チェックリスト（完了画面・ガイド進捗） ---- */
+/* ---- チェックリスト（完了画面） ---- */
 .fl-checklist{ list-style:none; margin-top:14px; }
 .fl-checklist li{
   display:flex; gap:14px; align-items:flex-start; padding:13px 4px;
@@ -216,24 +216,16 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-checklist li.done a{ color:var(--fl-sub); }
 .fl-checklist .btn{ margin-left:auto; flex:none; }
 /* 丸チェック：サイトの青で描く（元サイトの atlas.js は読了に ✓ を使う） */
-.fl-checklist input[type="checkbox"], .fl-stepcheck input[type="checkbox"], .agree input[type="checkbox"]{
+.fl-checklist input[type="checkbox"], .agree input[type="checkbox"]{
   -webkit-appearance:none; appearance:none; width:22px; height:22px; flex:none;
   border:2px solid var(--fl-blue); border-radius:50%; background:#fff;
   margin-top:3px; cursor:pointer; padding:0;
 }
-.fl-checklist input[type="checkbox"]:checked, .fl-stepcheck input[type="checkbox"]:checked, .agree input[type="checkbox"]:checked{
+.fl-checklist input[type="checkbox"]:checked, .agree input[type="checkbox"]:checked{
   background-color:var(--fl-blue);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-size:14px 14px; background-position:center; background-repeat:no-repeat;
 }
-/* ガイドのステップ末尾のチェック */
-.fl-stepcheck{
-  display:flex; gap:8px; align-items:center; font-size:13px; font-weight:800;
-  color:var(--fl-sub); cursor:pointer; margin-top:12px;
-}
-.fl-stepcheck input[type="checkbox"]{ margin-top:0; }
-.step.done .no{ color:var(--fl-gold); }
-.step.done p{ color:var(--fl-sub); }
 /* ---- 見解／デッキ切替タブ ---- */
 .fl-tabs{ display:flex; gap:0; border:1px solid var(--fl-line); border-radius:999px; overflow:hidden; margin:18px 0 6px; max-width:640px; }
 .fl-tabs a{

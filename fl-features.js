@@ -648,22 +648,6 @@
     });
   }
 
-  /* ============ 8. ガイドの進捗チェック ============ */
-  function guideProgress() {
-    $all('[data-fl-guide-step]').forEach(function (cb) {
-      var id = cb.getAttribute('data-fl-guide-step');
-      var done = read('fl-guide', {});
-      cb.checked = !!done[id];
-      var host = cb.closest('.step') || cb.closest('li, div');
-      if (host) host.classList.toggle('done', !!done[id]);
-      cb.addEventListener('change', function () {
-        var d = read('fl-guide', {});
-        d[id] = cb.checked; store('fl-guide', d);
-        if (host) host.classList.toggle('done', cb.checked);
-      });
-    });
-  }
-
   /* ============ 9. 完了画面チェックリスト ============ */
   function thanksChecklist() {
     $all('[data-fl-thanks-step]').forEach(function (cb) {
@@ -724,7 +708,6 @@
     toggles();
     spotlight();
     welcome();
-    guideProgress();
     thanksChecklist();
     ipo();
   }
