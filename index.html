@@ -609,7 +609,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   grid.parentNode.insertBefore(wrap,grid.nextSibling);
   var links=inner.querySelectorAll('a');
   Array.prototype.forEach.call(links,function(a){a.setAttribute('tabindex','-1');});
-  // 会員ゲート：判定は gate.js が data-fl-state に出す。会員だけが展開でき、非会員には gate.js と同じロックカードをぼかし領域に重ねる。未判定の間は非会員扱い。
+  // 会員ゲート：判定は gate.js が data-fl-state に出す。会員は自動で全社表示（ぼかし・案内バーなしで、ページを下までスクロールして全部見られる）。非会員には gate.js と同じロックカードをぼかし領域に重ねる。未判定の間は非会員扱い。
   var C=window.FL_JOIN||{};
   var state=null,veil=null;
   function buildCard(){
@@ -627,6 +627,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     if(s==='member'){
       wrap.classList.remove('guest');
       if(veil){veil.remove();veil=null;}
+      open();
     }else{
       wrap.classList.add('guest');
       if(wrap.classList.contains('open')){
