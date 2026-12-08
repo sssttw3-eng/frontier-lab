@@ -258,7 +258,7 @@
       { kind: 'ページ', title: '活用ガイド', desc: '入会後の5ステップ', url: 'mock-design/guide.html', keys: 'ガイド 使い方 初回' },
       { kind: 'ページ', title: '注目企業', desc: '6社を切り替えて読む企業理解コンテンツ', url: 'map.html', keys: 'マップ 注目企業 6社' },
       { kind: 'ページ', title: '資料保管庫', desc: '決算速報・講座動画', url: 'mock-design/archive.html', keys: '保管庫 動画 講座' },
-      { kind: 'ページ', title: 'My Page', desc: 'プラン・深掘り企業・あとで読む・決算アラート（準備中）', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
+      { kind: 'ページ', title: 'My Page', desc: 'プラン・深掘り企業・あとで読む', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
       { kind: 'ページ', title: '法務情報', desc: '特商法・利用規約・プライバシー・免責', url: 'mock-design/legal.html', keys: '法務 特商法 規約 免責 解約 返金' }
     ];
     pages.forEach(function (p) {

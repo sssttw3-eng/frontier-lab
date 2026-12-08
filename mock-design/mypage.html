@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Page ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
-<meta name="description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、決算アラートの設定（準備中）、解約の手続きができます。">
+<meta name="description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、解約の手続きができます。">
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
 <meta property="og:site_name" content="FRONTIER LAB">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Page ─ FRONTIER LAB">
-<meta property="og:description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、決算アラートの設定（準備中）、解約の手続きができます。">
+<meta property="og:description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、解約の手続きができます。">
 <meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
 <meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -51,9 +51,6 @@ ul.mplist .sub{font-size:12.5px;color:var(--sub)}
 .invlist .name a{color:var(--navy);text-decoration:none}
 .invlist .name a:hover{text-decoration:underline}
 .invlist .note{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:3px}
-label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.85;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
-label.chk input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:var(--blue)}
-label.chk .sub{font-size:12.5px;color:var(--sub);margin-left:4px}
 footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
 footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
 footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
@@ -62,7 +59,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 <header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div></header>
 <div class="wrap">
 <h1>My Page</h1>
-<p class="intro">契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、決算アラートの設定（準備中）、解約の手続きができます。</p>
+<p class="intro">契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、解約の手続きができます。</p>
 
 <h2 class="sec">会員コンテンツ</h2>
 <div class="card">
@@ -106,13 +103,6 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 <p>「あとで読む」で保存したものが並びます（このブラウザに保存）。</p>
 <ul class="mplist" id="fl-later-list"></ul>
 <p id="fl-later-empty" class="fl-empty" style="display:none"><b>あとで読むはまだ空です。</b><br>気になる論点や見解で「あとで読む」を押すと、ここに残ります。</p>
-</div>
-
-<h2 class="sec">決算アラートの設定（準備中）</h2>
-<div class="card">
-<p>決算が近づいたら知らせる会社を選んでください。設定はこのブラウザに保存されます。</p>
-<div id="fl-alert-list"></div>
-<p style="margin-top:12px">決算アラートのメール配信は準備中です。いまは週刊AIニュースと決算カレンダー（<a href="../index.html#calendar">毎週月曜更新</a>）でお知らせします。</p>
 </div>
 
 <h2 class="sec">初回アンケートの結果</h2>
@@ -162,20 +152,6 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
     var li=document.createElement('li');
     li.innerHTML='<a href="'+esc(it.url)+'">'+esc(it.title)+'</a>';
     ll.appendChild(li);
-  });
-  // 決算アラート（日付は決算カレンダー掲載の次回決算日・見込み。近い順）
-  var six=[['tesla','2027年1月27日'],['sofi','2027年1月29日'],['palantir','2027年2月1日'],['amd','2027年2月2日'],['ionq','2027年2月24日'],['nvidia','2027年2月24日']];
-  var alerts=read('fl-alerts',{});
-  var al=document.getElementById('fl-alert-list');
-  six.forEach(function(pair){
-    var slug=pair[0];
-    var c=bySlug[slug]; if(!c) return;
-    var lab=document.createElement('label'); lab.className='chk';
-    lab.innerHTML='<input type="checkbox" data-fl-alert="'+esc(slug)+'"'+(alerts[slug]?' checked':'')+'> <span><b>'+esc(c.name)+'</b>の決算 <span class="sub">次回は'+pair[1]+'（見込み）</span></span>';
-    lab.querySelector('input').addEventListener('change',function(e){
-      var a=read('fl-alerts',{}); a[slug]=e.target.checked; store('fl-alerts',a);
-    });
-    al.appendChild(lab);
   });
   // アンケート結果
   var sv=read('fl-survey',null);
