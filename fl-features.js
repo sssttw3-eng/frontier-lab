@@ -67,9 +67,10 @@
     if (href.charAt(0) === '#') return href;
     try { return new URL(href, 'http://x' + pageDir()).pathname; } catch (e) { return href; }
   }
-  // ナビ統一の対象外ページ：注目企業マップ（map.html）はページ固有のビュー切替
-  // ボタンがナビ位置にあるため、ヘッダーナビには一切触らない（下部タブバーは通常どおり出す）。
-  function navFullSkip() { return /\/map\.html$/.test(path); }
+  // ナビ統一の対象外ページは現在なし。注目企業マップ（map.html）は、ページ固有の
+  // ビュー切替ボタンがヘッダーの外（2段目のバー）へ移ったため、2026-12-08から
+  // 他のページと同じく標準ヘッダーの対象に含める。
+  function navFullSkip() { return false; }
   // 置き換えず、各ページ固有の静的ナビだけを使うページ：公開側の参加申込み
   // （非会員向けトップ。紹介LPは2026-11-30に廃止し、参加申込みへ一本化）。
   // 以前は会員向けナビの不足分を追加していたが、上部タブが多すぎるとの指摘
@@ -193,8 +194,8 @@
 
   // スマホでは移動を下部タブバーに一本化し、上部ヘッダーはブランド表示だけにする
   // （CSS側の @media(max-width:820px) と対になる目印を body に付ける）。
-  // 対象外：map.html（ビュー切替ボタンがナビ位置にあり、隠すと機能が壊れる）、
-  // 参加申込み（ヘッダー内に申込みCTAボタンを含む公開側ページ）。
+  // 対象外：参加申込み（ヘッダー内に申込みCTAボタンを含む公開側ページ）。
+  // map.html はビュー切替ボタンがヘッダーの外へ移ったため対象に含める（2026-12-08）。
   function brandOnlyMobile() {
     if (navFullSkip() || navAppendOnly()) return;
     document.body.classList.add('fl-brandonly');
