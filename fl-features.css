@@ -62,12 +62,12 @@ a.fl-login-status.is-guest:hover{ border-color:var(--fl-blue); color:var(--fl-bl
 .fl-search-hits a{ display:block; padding:10px 4px; border-bottom:1px solid var(--fl-line); text-decoration:none; color:var(--fl-navy); font-weight:800; font-size:14.5px; }
 .fl-search-hits a small{ display:block; color:var(--fl-sub); font-weight:500; font-size:12.5px; }
 .fl-search-close{ margin-top:14px; background:none; border:none; color:var(--fl-sub); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
-/* ---- モバイル下部タブバー ---- */
+/* ---- モバイル下部タブバー（2026-12-08：6項目化に合わせ左右余白を詰めた） ---- */
 .fl-tabbar{
   display:none; position:fixed; left:0; right:0; bottom:0; z-index:350;
   background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
   border-top:1px solid var(--fl-line);
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  padding:6px 2px calc(6px + env(safe-area-inset-bottom));
 }
 .fl-tabbar a{
   flex:1; text-align:center; text-decoration:none; color:var(--fl-sub);

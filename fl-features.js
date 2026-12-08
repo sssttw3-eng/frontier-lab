@@ -28,8 +28,9 @@
   /* ============ 1. ヘッダーナビ統一 + 現在地 ============ */
   var NAV = [
     { label: '今週の論点', href: 'index.html#themes', key: 'themes' },
-    { label: '決算カレンダー', href: 'index.html#calendar', key: 'calendar' },
     { label: '注目企業', href: 'index.html#map', key: 'map' },
+    { label: '決算カレンダー', href: 'index.html#calendar', key: 'calendar' },
+    { label: '資料保管庫', href: 'mock-design/archive.html', key: 'archive' },
     { label: 'My Page', href: 'mock-design/mypage.html', key: 'mypage' }
   ];
   function pageKey() {
@@ -82,6 +83,7 @@
     if (key === 'mypage') return 'My Page';
     if (key === 'company' || key === 'companies' || key === 'map') return '注目企業';
     if (key === 'themes') return '今週の論点';
+    if (key === 'archive') return '資料保管庫';
     return '';
   }
   function unifyNav() {
@@ -94,7 +96,7 @@
     var key = pageKey();
     navs.forEach(function (nav) {
       if (replace) {
-        // 会員トップの5項目（リンク4＋検索）に静的ナビを置き換える。
+        // 会員トップの6項目（リンク5＋検索）に静的ナビを置き換える。
         // 既に同じ並びのページ（トップ・My Page・ガイド等）はDOMを触らない。
         var labels = $all('a', nav).map(function (a) { return a.textContent.trim(); });
         var std = NAV.map(function (i) { return i.label; });
@@ -207,8 +209,9 @@
     var key = pageKey();
     var items = [
       { label: '論点', icon: '◈', href: 'index.html#themes', k: 'themes' },
-      { label: '決算カレンダー', icon: '▦', href: 'index.html#calendar', k: 'calendar' },
       { label: '注目企業', icon: '◎', href: 'index.html#map', k: 'map' },
+      { label: '決算', icon: '▦', href: 'index.html#calendar', k: 'calendar' },
+      { label: '保管庫', icon: '▶', href: 'mock-design/archive.html', k: 'archive' },
       { label: 'My Page', icon: '○', href: 'mock-design/mypage.html', k: 'mypage' },
       { label: '検索', icon: '<svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-3px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.3 15.3L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>', href: 'mock-design/search.html', k: 'search', search: true }
     ];
