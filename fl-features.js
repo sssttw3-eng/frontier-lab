@@ -255,7 +255,6 @@
       { kind: 'ページ', title: '参加申込み ─ 非会員向けトップ', desc: '料金・無料サンプル・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 無料 サンプル join 参加' },
       { kind: 'ページ', title: '会員募集 ─ 料金と申込み', desc: '料金・得られるもの・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 募集' },
       { kind: 'ページ', title: '活用ガイド', desc: '入会後の5ステップ', url: 'mock-design/guide.html', keys: 'ガイド 使い方 初回' },
-      { kind: 'ページ', title: '上場予定', desc: 'Anthropic / OpenAI の上場状況', url: 'ipo.html', keys: '上場 ipo anthropic openai アンソロピック' },
       { kind: 'ページ', title: '注目企業', desc: '6社を切り替えて読む企業理解コンテンツ', url: 'map.html', keys: 'マップ 注目企業 6社' },
       { kind: 'ページ', title: '資料保管庫', desc: '決算速報・講座動画', url: 'mock-design/archive.html', keys: '保管庫 動画 講座' },
       { kind: 'ページ', title: 'My Page', desc: 'プラン・深掘り企業・あとで読む・決算アラート（準備中）', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
