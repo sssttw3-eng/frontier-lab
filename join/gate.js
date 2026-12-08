@@ -4,6 +4,7 @@
 //   ・記事ページは <meta name="fl-article" content="pltr"> を付ける。ゲストが最初に開いた1本だけ全文で読める
 // 使い方：各ページの <head> に
 //   <script src="/frontier-lab/join/config.js"></script><link rel="stylesheet" href="/frontier-lab/join/gate.css"><script src="/frontier-lab/join/gate.js" defer></script>
+//   ・ロックカードの文言はページ側の <meta name="fl-lock-title|fl-lock-body|fl-lock-btn|fl-lock-note"> で差し替えできる（Palantir資料＝無料登録区分用）
 (function () {
   var C = window.FL_JOIN || {}, root = document.documentElement;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -40,14 +41,17 @@
     return first === id ? 'free' : 'guest';
   }
 
-  function cta(title, body) {
+  function lockMeta(name) { var m = document.querySelector('meta[name="' + name + '"]'); return m ? m.getAttribute('content') : null; }
+
+  function cta(title, body, opt) {
+    opt = opt || {};
     var c = document.createElement('div'); c.className = 'fl-card';
     var h = document.createElement('h2'); h.textContent = title;
     c.appendChild(h);
     if (body) { var p = document.createElement('p'); p.textContent = body; c.appendChild(p); }
-    var a = document.createElement('a'); a.className = 'fl-btn'; a.href = C.JOIN_URL || '#'; a.textContent = 'フロンティアラボに参加する';
+    var a = document.createElement('a'); a.className = 'fl-btn'; a.href = C.JOIN_URL || '#'; a.textContent = opt.btn || 'フロンティアラボに参加する';
     var s = document.createElement('span'); s.className = 'fl-sub';
-    s.textContent = (C.FREE_NOTE && (!C.FREE_DEADLINE || Date.now() < Date.parse(C.FREE_DEADLINE))) ? C.FREE_NOTE : '';
+    s.textContent = (opt.note !== undefined) ? opt.note : ((C.FREE_NOTE && (!C.FREE_DEADLINE || Date.now() < Date.parse(C.FREE_DEADLINE))) ? C.FREE_NOTE : '');
     c.append(a, s); return c;
   }
 
@@ -59,7 +63,10 @@
     document.body.style.setProperty('height', (fv + 520) + 'px', 'important');
     document.body.style.setProperty('max-height', (fv + 520) + 'px', 'important');
     v.style.top = Math.max(0, fv - RAMP) + 'px'; v.style.bottom = '0';
-    v.appendChild(cta('この先は会員の方だけが読めます'));
+    var opt = {}, lbtn = lockMeta('fl-lock-btn'), lnote = lockMeta('fl-lock-note');
+    if (lbtn) opt.btn = lbtn;
+    if (lnote !== null) opt.note = lnote;
+    v.appendChild(cta(lockMeta('fl-lock-title') || 'この先は会員の方だけが読めます', lockMeta('fl-lock-body') || undefined, opt));
     document.body.appendChild(v);
   }
 
