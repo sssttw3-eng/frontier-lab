@@ -585,7 +585,7 @@
     if (tabs) tabs.remove();
   }
 
-  /* ============ 6. スポットライト：手動スワイプ式カルーセル（自動回転なし） ============ */
+  /* ============ 6. スポットライト：スワイプ式カルーセル（自動回転つき） ============ */
   function spotlight() {
     var sec = $('#themes');
     if (!sec) return;
@@ -608,10 +608,12 @@
     cards.forEach(function (c, i) {
       var d = document.createElement('button');
       d.type = 'button'; d.setAttribute('aria-label', 'カード' + (i + 1) + 'へ');
-      d.addEventListener('click', function () { go(i); });
+      d.addEventListener('click', function () { go(i); pauseAuto(); });
       dots.appendChild(d);
     });
     function current() {
+      var max = grid.scrollWidth - grid.clientWidth;
+      if (max > 0 && grid.scrollLeft >= max - 2) return cards.length - 1;
       var w = cards[0].offsetWidth + 16;
       return Math.min(cards.length - 1, Math.round(grid.scrollLeft / w));
     }
@@ -619,20 +621,74 @@
       var i = current();
       $all('button', dots).forEach(function (d, n) { d.classList.toggle('on', n === i); });
     }
+    var selfScroll = false, selfTimer = null;
     function go(i) {
       i = Math.max(0, Math.min(cards.length - 1, i));
+      selfScroll = true;
       grid.scrollTo({ left: i * (cards[0].offsetWidth + 16), behavior: 'smooth' });
       setTimeout(paint, 350);
+      if (selfTimer) clearTimeout(selfTimer);
+      selfTimer = setTimeout(function () { selfScroll = false; }, 900);
     }
-    ctl.querySelector('.fl-spot-prev').addEventListener('click', function () { go(current() - 1); });
-    ctl.querySelector('.fl-spot-next').addEventListener('click', function () { go(current() + 1); });
-    grid.addEventListener('scroll', paint, { passive: true });
+    /* ---- 自動回転：5秒ごとに次のカードへ進み、最後の次は先頭に戻る。
+       ホバー・タッチ・手動操作のあとは止まり、しばらくすると再開する。
+       画面の外にある間、タブが裏の間、カードを開いている間と、
+       prefers-reduced-motion のときは回さない ---- */
+    var AUTO_MS = 5000, RESUME_MS = 8000;
+    var autoTimer = null, resumeTimer = null;
+    var hovering = false, touching = false, inView = true;
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function autoWanted() {
+      return !reduced && inView && !hovering && !touching && !document.hidden &&
+        !sec.querySelector('.theme.open');
+    }
+    function stopAuto() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    }
+    function startAuto() {
+      stopAuto();
+      if (!autoWanted()) return;
+      autoTimer = setInterval(function () {
+        if (!autoWanted()) return;
+        var n = current() + 1;
+        go(n >= cards.length ? 0 : n);
+      }, AUTO_MS);
+    }
+    function pauseAuto() {
+      stopAuto();
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(startAuto, RESUME_MS);
+    }
+    ctl.querySelector('.fl-spot-prev').addEventListener('click', function () { go(current() - 1); pauseAuto(); });
+    ctl.querySelector('.fl-spot-next').addEventListener('click', function () { go(current() + 1); pauseAuto(); });
+    grid.addEventListener('scroll', function () {
+      paint();
+      if (!selfScroll) pauseAuto();
+    }, { passive: true });
     grid.setAttribute('tabindex', '0');
     grid.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); pauseAuto(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); pauseAuto(); }
+    });
+    grid.addEventListener('click', function () { pauseAuto(); });
+    sec.addEventListener('mouseenter', function () { hovering = true; stopAuto(); });
+    sec.addEventListener('mouseleave', function () { hovering = false; startAuto(); });
+    grid.addEventListener('touchstart', function () { touching = true; stopAuto(); }, { passive: true });
+    grid.addEventListener('touchend', function () { touching = false; pauseAuto(); }, { passive: true });
+    grid.addEventListener('touchcancel', function () { touching = false; pauseAuto(); }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (x) {
+          inView = x.isIntersecting;
+          if (inView) startAuto(); else stopAuto();
+        });
+      }, { threshold: 0.2 }).observe(sec);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopAuto(); else startAuto();
     });
     paint();
+    startAuto();
   }
 
   /* ============ 7. 初回バナー（会員トップ） ============ */
