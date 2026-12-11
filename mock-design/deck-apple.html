@@ -18,7 +18,8 @@
 <meta name="twitter:description" content="Apple（AAPL）の企業資料。端末を売る会社から、端末の後で稼ぐ会社へ。売上・競合・CEOの言葉を決算のたびに検証する、FRONTIER LABの資料です。">
 <meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@600;700&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
 .num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
@@ -45,7 +46,7 @@ h2{font-size:clamp(26px,3.8vw,44px);font-weight:900;line-height:1.3;margin-top:1
 .slide.in .draw{transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1) .3s;stroke-dashoffset:0}
 .progress{position:fixed;top:0;left:0;height:3.5px;background:linear-gradient(90deg,var(--blue),var(--cy));width:0;z-index:50}
 /* cover */
-.cover-lock{display:flex;align-items:center;gap:18px;margin-top:16px}
+.cover-lock{display:flex;align-items:center;gap:18px}
 .cover-lock img{height:52px}
 .cover-lock .wm{font-family:'Inter',sans-serif;font-weight:800;font-size:26px;letter-spacing:.4em;color:var(--navy)}
 .cover-lock .wm small{display:block;font-size:10px;letter-spacing:.3em;color:var(--faint);font-weight:600;margin-top:3px}
@@ -295,6 +296,28 @@ body{background:#fff}
 .count .l{font-size:12px;letter-spacing:.2em;margin-top:5px;color:#a9c6e4}
 @media(max-width:860px){.cover-kpis,.lanes,.band2,.partners,.newscards,.xgrid,.tgrid{grid-template-columns:1fr}.cards3,.vgrid{grid-template-columns:1fr}.ceo{grid-template-columns:1fr}.crow,.crow.lk,.crow.xl,.barrow,.rrow{grid-template-columns:1fr}.frow{grid-template-columns:58px 1fr}}
 
+.cgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 34px}
+.mcard{padding:20px 0 14px;border-top:2px solid var(--navy)}
+.mcard .l{font-size:12.5px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.mcard .v{font-size:19px;font-weight:900;line-height:1.5}
+.themrow{display:grid;grid-template-columns:56px 1fr auto;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.themrow .no{font-family:'Inter',sans-serif;font-weight:800;color:var(--cy)}
+.themrow .tt{font-weight:900;font-size:16.5px}
+.themrow .mt{font-size:12.5px;color:var(--blue);font-weight:700;text-align:right}
+.prodgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.prod{background:#f4f8fc;border:1px solid var(--line);border-radius:12px;padding:15px 18px;font-weight:800;font-size:15.5px}
+@media(max-width:700px){.cgrid,.prodgrid{grid-template-columns:1fr}.themrow{grid-template-columns:40px 1fr}.themrow .mt{grid-column:2;text-align:left}}
+.pubchip{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:#fdf6e3;border:1px solid var(--gold);color:#7a5b12;font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 16px}
+.pubchip svg{width:13px;height:13px;flex:none}
+.ck .mn{font-size:11.5px;color:var(--sub);line-height:1.65;margin-top:5px;font-weight:500}
+.ck .pv{font-size:10.5px;color:var(--faint);margin-top:3px}
+.rvrow{padding:16px 0;border-bottom:1px solid var(--line)}
+.rvrow .rn{font-weight:900;font-size:17px}
+.rvrow .rs{font-size:12.5px;color:var(--blue);font-weight:700;margin-top:2px}
+.rvrow p{font-size:13.5px;color:var(--sub);line-height:1.85;margin-top:6px}
+.rvrow p b{color:var(--navy)}
+.qen{font-size:12.5px;color:var(--faint);line-height:1.7;margin-top:6px;font-style:italic}
+
 /* --- mode switch (M7) --- */
 .modebar{position:fixed;left:14px;bottom:14px;z-index:300;display:flex;gap:4px;background:rgba(13,34,54,.92);border-radius:999px;padding:4px;box-shadow:0 10px 30px rgba(13,34,54,.28)}
 .modebar button{border:0;background:transparent;color:#cfe3f2;font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.08em;padding:12px 16px;min-height:44px;border-radius:999px;cursor:pointer}
@@ -316,216 +339,242 @@ body.shoot .hero .credit{display:none}
 @media(min-width:900px){body.shoot .hero .hin{max-width:920px}}
 @media print{.modebar{display:none}.flx .flxp.clamped{display:block;-webkit-line-clamp:unset;overflow:visible}.flx .flxhint{display:none}}
 </style>
+<style id="fl-pack">
+/* === FL PACK 2026-11-28: shooting + design optimization (staging proposal) === */
+:root{--am:#7a5b12;--gold:#d4a24a}
+.chartbox,.card,.lane,.ncard,.layer,.vcard,.xcard,.tcard,.count,.ceo img.ph,.prodimg{border-radius:14px}
+.cta{border-radius:999px}
+.mark.mid{background:#fdf6e3;color:#7a5b12;box-shadow:inset 0 0 0 1px #d4a24a}
+.pubchip{border-color:#d4a24a}
+.furniture{font-size:12px}
+.src{font-size:12px}
+.ev .tx,.ev .ch{font-size:clamp(12.5px,1.25vw,14.5px)}
+.card p{font-size:14px}
+.ncard .tx{font-size:14px}
+.xcard .tx{font-size:14.5px}
+.qen{font-size:13.5px}
+.notes{font-size:14px}
+.ck .mn{font-size:12.5px}
+.prow .lg{height:48px;background:#eef3f7;border-radius:10px;padding:6px 12px}
+.prow .lg img{max-height:40px;max-width:150px}
+.card .lg{height:46px;background:#eef3f7;border-radius:10px;padding:6px 12px}
+.card .lg img{max-height:38px;max-width:180px}
+.barrow .nm img{height:30px;max-width:72px}
+.cover-lock img{height:60px}
+body.shoot .progress{display:none}
+body.shoot .modebar{opacity:0}
+body.shoot .modebar:hover{opacity:1}
+body.shoot .rise{opacity:1 !important;transform:none !important}
+body.shoot .draw{stroke-dashoffset:0 !important}
+body.shoot .furniture{font-size:13px;color:#4d6a86}
+body.shoot h2{font-size:clamp(30px,4.4vw,54px)}
+body.shoot .lead{font-size:clamp(17px,1.75vw,21.5px)}
+body.shoot .frow .t{font-size:clamp(22px,2.6vw,33px)}
+body.shoot .frow .b{font-size:clamp(16px,1.6vw,19.5px)}
+body.shoot .ev .tt{font-size:clamp(17px,1.9vw,22px)}
+body.shoot .ev .tx,body.shoot .ev .ch{font-size:clamp(14.5px,1.45vw,17px)}
+body.shoot .krow .p{font-size:clamp(17px,1.85vw,22px)}
+body.shoot .krow .res{font-size:clamp(15.5px,1.55vw,18.5px)}
+body.shoot .card p{font-size:15.5px}
+body.shoot .ncard .tx{font-size:15px}
+body.shoot .xcard .tx{font-size:16px}
+body.shoot .crow .am{font-size:clamp(23px,2.7vw,37px)}
+body.shoot .legend{font-size:16px}
+body.shoot .chartbox svg text{font-size:15px}
+/* cover banner spacing (2026-11-30) */
+.cov-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:26px}
+.cov-logo img{display:block}
+.cov-lock{font-family:'Inter',sans-serif;font-weight:800;font-size:26px;letter-spacing:.4em;color:var(--navy);line-height:1.3}
+.cov-lock small{display:block;font-family:'Zen Kaku Gothic New',sans-serif;font-size:10.5px;letter-spacing:.26em;color:var(--faint);font-weight:600;margin-top:4px}
+.cov-lead{font-size:clamp(14px,1.4vw,17.5px);color:var(--sub);line-height:1.95;font-weight:500;max-width:44em;margin-top:16px}
+</style>
 <link rel="stylesheet" href="../fl-features.css">
 </head>
 <body><svg width="0" height="0" style="position:absolute"><symbol id="flmark" viewBox="0 0 40 40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#0a4d8c" stroke-width="3"/><path d="M20 11.5 L28.5 20 L20 28.5 L11.5 20 Z" fill="#0a4d8c"/></symbol></svg><div class="progress" id="pbar"></div>
-<section class="slide cover">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>概要 ─ 01 / 24</span></div>
-<div class="main">
-<div class="cover-lock rise"><span style="background:transparent;border-radius:11px;padding:9px 11px;display:inline-flex;align-items:center"><img src="../assets/logos/apple.svg" alt="Apple logo" style="width:38px;height:38px"></span><div class="wm">APPLE<small>INC.</small></div></div>
-<h1 data-fl-updated="2026-11-02" class="rise d1"><span class="en">NASDAQ: AAPL</span>端末を売る会社から、<br>端末の後で稼ぐ会社へ。</h1>
+<section class="slide cover" data-n="1">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">概要 ─ 01/24</span></div>
+<div class="cov-top rise"><span class="cov-logo"><img src="../assets/logos/apple.svg" alt="APPLE" style="width:38px;height:38px"></span><span class="cov-lock">APPLE<small>AAPL ─ FRONTIER LAB 企業資料</small></span></div>
+<h1 data-fl-updated="2026-11-02" class="rise d1">端末を売る会社から、<br>端末の後で稼ぐ会社へ。</h1>
 <p style="margin-top:14px"><button type="button" class="fl-printbtn" data-fl-print>PDFで保存（印刷）</button></p>
 <p style="margin-top:10px"><a href="company/apple.html">要点テキスト版：企業見解を読む →</a></p>
-<p class="lead rise d2" style="font-size:clamp(15px,1.6vw,20px);color:#33506e">iPhoneを入口に端末を売り、App StoreとiCloudとApple Musicの継続課金で、端末を持っている間も稼ぐ会社。2026年度（2026年9月26日までの1年）の売上は4,788億3,400万ドルと過去最高で、iPhoneが53.1%を占めます（比率は決算数字からの計算値）。</p>
-<div class="cover-kpis num rise d3"><div class="ck"><div class="l">売上（2026年度第4四半期）</div><div class="v">1,144億7,700万ドル</div><div class="d">約17兆6,300億円／前年同期比 12%増</div><div class="s">2026年11月2日発表の決算資料（SEC Form 8-K Exhibit 99.1）</div></div><div class="ck"><div class="l">iPhone売上（同四半期）</div><div class="v">575億8,300万ドル</div><div class="d">約8兆8,700億円／前年同期比 17%増</div><div class="s">売上全体の50.3%（計算値）。9月期として過去最高</div></div><div class="ck"><div class="l">サービス売上（同四半期）</div><div class="v">315億7,300万ドル</div><div class="d">約4兆8,600億円／前年同期比 10%増</div><div class="s">過去最高（同資料）</div></div><div class="ck"><div class="l">粗利率（同四半期）</div><div class="v">47.9%</div><div class="d">関税還付の押し上げ約1ポイントを含む</div><div class="s">押し上げを除いた実力は46.9%前後</div></div></div>
-<div class="rise d4" style="margin-top:24px"><span style="display:inline-flex;align-items:center;gap:8px;background:#fdf6e3;border:1px solid #d4a24a;color:#7a5b12;font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 16px">この資料は冒頭のみ公開しています ─ 全文は会員向けです</span></div>
-</div>
+<p class="cov-lead rise d2">iPhoneを入口に端末を売り、App StoreとiCloudとApple Musicの継続課金で、端末を持っている間も稼ぐ会社。2026年度（2026年9月26日までの1年）の売上は4,788億3,400万ドルと過去最高で、iPhoneが53.1%を占めます（比率は決算数字からの計算値）。</p>
+<div class="cover-kpis num rise d3"><div class="ck"><div class="l">売上（2026年度第4四半期）</div><div class="v" style="font-size:clamp(20px,2.4vw,30px)">1,144億7,700万ドル</div><div class="d">約17兆6,300億円／前年同期比 12%増</div><div class="pv">2026年11月2日発表の決算資料（SEC Form 8-K Exhibit 99.1）</div></div><div class="ck"><div class="l">iPhone売上（同四半期）</div><div class="v" style="font-size:clamp(20px,2.4vw,30px)">575億8,300万ドル</div><div class="d">約8兆8,700億円／前年同期比 17%増</div><div class="pv">売上全体の50.3%（計算値）。9月期として過去最高</div></div><div class="ck"><div class="l">サービス売上（同四半期）</div><div class="v" style="font-size:clamp(20px,2.4vw,30px)">315億7,300万ドル</div><div class="d">約4兆8,600億円／前年同期比 10%増</div><div class="pv">過去最高（同資料）</div></div><div class="ck"><div class="l">粗利率（同四半期）</div><div class="v" style="font-size:clamp(20px,2.4vw,30px)">47.9%</div><div class="d">関税還付の押し上げ約1ポイントを含む</div><div class="pv">押し上げを除いた実力は46.9%前後</div></div></div>
+<div class="pubchip rise d4">この資料は冒頭のみ公開しています ─ 全文は会員向けです</div>
+
 <div class="src"><span>数字は各社の決算資料・SEC提出書類による（2026年11月時点）。円換算は1ドル=154円。</span><span>FRONTIER LAB</span></div>
 </section>
+<section class="slide" data-n="2">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">目次 ─ 02/24</span></div>
+<div class="kick rise">CONTENTS</div><h2 class="rise d1">この資料の地図</h2>
+<p class="lead rise d2">6つの章。見出しだけを追えば、Appleの今が分かる。</p><div class="tocrow rise"><span class="no">01</span><span class="lb">概要</span><span class="as">端末の後で稼ぐ会社へ</span></div><div class="tocrow rise"><span class="no">02</span><span class="lb">成長の変遷</span><span class="as">減収の年を経て、過去最高へ</span></div><div class="tocrow rise"><span class="no">03</span><span class="lb">エコシステム</span><span class="as">サービスの内側 ─ 開示がある範囲で読む</span></div><div class="tocrow rise"><span class="no">04</span><span class="lb">CEOと製品</span><span class="as">Ternusの言葉と、年末商戦の製品群</span></div><div class="tocrow rise"><span class="no">05</span><span class="lb">競合比較</span><span class="as">iPhone集中と、部品を買う力の低下</span></div><div class="tocrow rise"><span class="no">06</span><span class="lb">動画・用語</span><span class="as">Appleは脇役として拾ってきた</span></div>
 
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>目次 ─ 02 / 24</span></div>
-<div class="main"><div class="kick rise">CONTENTS</div><h2 class="rise d1">この資料の地図</h2>
-<p class="lead rise d2">8つの章。見出しだけを追えば、Appleの今が分かる。</p><div class="tocrow rise"><span class="no">01</span><span class="lb">概要</span><span class="as">端末の後で稼ぐ会社へ</span></div><div class="tocrow rise"><span class="no">02</span><span class="lb">成長の変遷</span><span class="as">減収の年を経て、過去最高へ</span></div><div class="tocrow rise"><span class="no">03</span><span class="lb">検証</span><span class="as">予告と答え合わせを今回から始める</span></div><div class="tocrow rise"><span class="no">04</span><span class="lb">エコシステムと競合</span><span class="as">端末で競う相手はメモリ高で赤字に沈んだ</span></div><div class="tocrow rise"><span class="no">05</span><span class="lb">CEOと製品</span><span class="as">Ternusの言葉と、年末商戦の製品群</span></div><div class="tocrow rise"><span class="no">06</span><span class="lb">反対側の論点</span><span class="as">iPhone集中と、部品を買う力の低下</span></div><div class="tocrow rise"><span class="no">07</span><span class="lb">定点観測</span><span class="as">株価は52週の高値圏にある</span></div><div class="tocrow rise"><span class="no">08</span><span class="lb">本人の記録と用語</span><span class="as">Appleは脇役として拾ってきた</span></div>
-</div>
 <div class="src"><span></span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>概要 ─ 03 / 24</span></div>
-<div class="main"><div class="kick rise">THESIS</div><h2 class="rise d1">今の論点</h2>
+<section class="slide" data-n="3">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">概要 ─ 03/24</span></div>
+<div class="kick rise">FOCUS</div><h2 class="rise d1">今の論点</h2>
 <div class="frow rise"><div class="n">1</div><div><div class="t">メモリの値段を、Appleが決められなくなっている</div><p class="b">僕がAppleで見ているのは端末の売れ行きだけではありません。メモリの買い手としての力です。Samsung電子はモバイルメモリの平均購入価格が前年平均比<b>263%</b>上がったと開示しました（同社の四半期報告書に基づく2026年11月17日の報道）。次に見る数字は製品の粗利率で、今期は<b>37.2%</b>でした（計算値）。</p></div></div><div class="frow rise"><div class="n">2</div><div><div class="t">サービスの伸びがiPhoneの波をならせるか</div><p class="b">サービス売上は<b>315億7,300万ドル</b>で売上全体の27.6%を占め、粗利率は<b>76.0%</b>です（いずれも計算値）。端末が売れた後に積み上がる売上なので、四半期の波を受けにくい構造です。ただし伸び率は10%で、iPhoneの17%より遅い。次に見る数字はサービス売上の伸び率です。</p></div></div><div class="frow rise"><div class="n">3</div><div><div class="t">粗利率47.9%のうち、実力は何ポイントか</div><p class="b">今期の粗利率には関税還付の押し上げが<b>約1ポイント</b>入っています。差し引いた<b>46.9%前後</b>が実力の水準です。年末商戦の四半期は値引きと部品価格の両方が粗利率を押し下げやすい時期にあたります。次に見る数字は46.9%前後を守れるかです。</p></div></div>
-</div>
+
 <div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1、2026年11月2日）。Samsung電子の購入価格は同社の四半期報告書に基づく報道（ソウル経済新聞、2026年11月17日）</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>概要 ─ 04 / 24</span></div>
-<div class="main"><div class="kick rise">BUSINESS MODEL</div><h2 class="rise d1">端末で売り、端末の後で稼ぐ</h2>
+<section class="slide" data-n="4">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">概要 ─ 04/24</span></div>
+<div class="kick rise">MODEL</div><h2 class="rise d1">端末で売り、端末の後で稼ぐ</h2>
 <div class="lanes"><div class="lane rise"><div class="hd"><span class="nm">製品（端末）</span><span class="sh">72.4%</span></div><p class="who">iPhone、Mac、iPad、Apple Watch、AirPods。買い替えのたびに大きな売上が立つ層です。第4四半期の売上は829億400万ドルでした。</p><div class="pr"><b>粗利率 37.2%（計算値）</b><span>iPhoneが製品売上の69.5%を占めます（計算値）。端末の利益率は部品価格に左右されます。</span></div></div><div class="lane rise d1"><div class="hd"><span class="nm">サービス</span><span class="sh">27.6%</span></div><p class="who">App Storeの手数料、iCloudとApple MusicとApple TVの月額課金、Apple Pay。端末を持っている間は毎月積み上がる層です。第4四半期の売上は315億7,300万ドルでした。</p><div class="pr"><b>粗利率 76.0%（計算値）</b><span>製品の2倍を超える利益率が全社の粗利率47.9%を支えています。</span></div></div></div><div class="band2"><div class="cell rise d2"><b>アクティブデバイスは過去最高</b><span>CFOのParekhが2026年11月2日の決算発表で述べました。主要な製品区分と地域のすべてで更新しています。設置台数が課金の土台になります。</span></div><div class="cell alt rise d3"><b>営業キャッシュフロー 1,450億9,700万ドル</b><span>2026年度の実績です。自社株買い863億9,000万ドルと配当157億2,100万ドルを払う原資になっています。</span></div></div>
-</div>
+
 <div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1）。比率と粗利率は決算数字からの計算値</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>概要 ─ 05 / 24</span></div>
-<div class="main"><div class="kick rise">REVENUE MIX</div><h2 class="rise d1">売上の内訳 ─ 伸びたのはiPhoneとMacだけ</h2>
-<div class="crow rise"><span class="dt">iPhone</span><div class="nm">9月期として過去最高<span>売上全体の50.3%（計算値）</span></div><span class="am"><em>+17%</em>575億8,300万ドル</span></div><div class="crow rise"><span class="dt">サービス</span><div class="nm">過去最高を更新<span>粗利率76.0%（計算値）</span></div><span class="am"><em>+10%</em>315億7,300万ドル</span></div><div class="crow rise"><span class="dt">Mac</span><div class="nm">製品ではiPhoneに次ぐ伸び<span>四半期で24%増えました</span></div><span class="am"><em>+24%</em>107億9,200万ドル</span></div><div class="crow rise"><span class="dt">iPad</span><div class="nm">端末で唯一の2桁減<span>売上全体の5.4%（計算値）</span></div><span class="am"><em>-10%</em>62億2,900万ドル</span></div><div class="crow rise"><span class="dt">ウェアラブル等</span><div class="nm">Apple WatchとAirPodsを含む部門<span>売上全体の7.3%（計算値）</span></div><span class="am"><em>-8%</em>83億ドル</span></div><div class="callout rise d3"><span class="big">増分の71%</span><span class="txt">第4四半期の売上増分120億1,100万ドルのうち、iPhoneの増分は85億5,800万ドルで71%を占めます（計算値）。四半期の成長はiPhoneが作りました。</span></div>
-</div>
-<div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1）。前年同期比は会社発表の値、比率は計算値</span><span>FRONTIER LAB</span></div>
-</section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>成長の変遷 ─ 06 / 24</span></div>
-<div class="main"><div class="kick rise">GROWTH</div><h2 class="rise d1">売上は減収の年を経て、過去最高へ</h2>
+<section class="slide" data-n="5">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">成長の変遷 ─ 05/24</span></div>
+<div class="kick rise">REVENUE</div><h2 class="rise d1">売上は減収の年を経て、過去最高へ</h2>
 <div class="chartbox rise"><div class="legend"><span>年次売上（会計年度、9月末締め）</span><span class="u">単位：億ドル</span></div><svg viewBox="0 0 960 300" style="width:100%;height:auto;display:block"><rect x="30" y="59" width="110" height="191" rx="6" fill="#2f7fc4"/><text x="85.0" y="47" text-anchor="middle" font-size="19" font-weight="800" fill="#0d2236" font-family="Inter">3,658億ドル</text><text x="85.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#4d6a86">2021年度</text><text x="85.0" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7fc4">前年比 +33%</text><rect x="182" y="44" width="110" height="206" rx="6" fill="#2f7fc4"/><text x="237.0" y="32" text-anchor="middle" font-size="19" font-weight="800" fill="#0d2236" font-family="Inter">3,943億ドル</text><text x="237.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#4d6a86">2022年度</text><text x="237.0" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7fc4">前年比 +8%</text><rect x="334" y="50" width="110" height="200" rx="6" fill="#c23b2a"/><text x="389.0" y="38" text-anchor="middle" font-size="19" font-weight="800" fill="#0d2236" font-family="Inter">3,833億ドル</text><text x="389.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#4d6a86">2023年度</text><text x="389.0" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7fc4">前年比 -3%</text><rect x="486" y="46" width="110" height="204" rx="6" fill="#2f7fc4"/><text x="541.0" y="34" text-anchor="middle" font-size="19" font-weight="800" fill="#0d2236" font-family="Inter">3,910億ドル</text><text x="541.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#4d6a86">2024年度</text><text x="541.0" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7fc4">前年比 +2%</text><rect x="638" y="33" width="110" height="217" rx="6" fill="#2f7fc4"/><text x="693.0" y="21" text-anchor="middle" font-size="19" font-weight="800" fill="#0d2236" font-family="Inter">4,162億ドル</text><text x="693.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#4d6a86">2025年度</text><text x="693.0" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7fc4">前年比 +6%</text><rect x="790" y="0" width="110" height="250" rx="6" fill="#0a4d8c"/><text x="845.0" y="-12" text-anchor="middle" font-size="19" font-weight="800" fill="#0d2236" font-family="Inter">4,788億ドル</text><text x="845.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#4d6a86">2026年度</text><text x="845.0" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7fc4">前年比 +15%</text><line x1="10" y1="250" x2="950" y2="250" stroke="#d9e6f2" stroke-width="2"/></svg><div class="callout"><span class="big">2023年度は減収</span><span class="txt">2023年度は3,833億2,900万ドルと前年比3%減りました。鈍った年も消さずに並べます。2026年度は4,788億3,400万ドルと15%増え、過去最高を更新しました。</span></div></div>
-</div>
+
 <div class="src"><span>出典：Apple Form 10-K（2021〜2026年度）。2026年度は2026年11月3日提出の10-Kと第4四半期決算資料</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>成長の変遷 ─ 07 / 24</span></div>
-<div class="main"><div class="kick rise">FULL YEAR</div><h2 class="rise d1">通期で見ても、増分はiPhoneが作った</h2>
+<section class="slide" data-n="6">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">成長の変遷 ─ 06/24</span></div>
+<div class="kick rise">REVENUE DETAIL</div><h2 class="rise d1">通期で見ても、増分はiPhoneが作った</h2>
 <div class="crow rise"><span class="dt">iPhone</span><div class="nm">売上全体の53.1%<span>計算値</span></div><span class="am"><em>+21%</em>2,540億9,800万ドル</span></div><div class="crow rise"><span class="dt">サービス</span><div class="nm">粗利率76.2%<span>通期の計算値</span></div><span class="am"><em>+13%</em>1,233億100万ドル</span></div><div class="crow rise"><span class="dt">Mac</span><div class="nm">製品ではiPhoneに次ぐ規模<span></span></div><span class="am"><em>+13%</em>379億2,900万ドル</span></div><div class="crow rise"><span class="dt">iPad</span><div class="nm">前年とほぼ同水準<span></span></div><span class="am"><em>-0.3%</em>279億2,900万ドル</span></div><div class="crow rise"><span class="dt">ウェアラブル等</span><div class="nm">前年とほぼ同水準<span></span></div><span class="am"><em>-0.3%</em>355億7,700万ドル</span></div><div class="callout rise d3"><span class="big">増分の71%</span><span class="txt">2026年度の売上増分626億7,300万ドルのうち、iPhoneの増分は445億1,200万ドルで71%を占めます（計算値）。2026年度は端末の年でした。</span></div>
-</div>
+
 <div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1）の通期部門別売上</span><span>FRONTIER LAB</span></div>
 </section>
+<section class="slide" data-n="7">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">成長の変遷 ─ 07/24</span></div>
+<div class="kick rise">REVENUE MIX</div><h2 class="rise d1">売上の内訳 ─ 伸びたのはiPhoneとMacだけ</h2>
+<div class="crow rise"><span class="dt">iPhone</span><div class="nm">9月期として過去最高<span>売上全体の50.3%（計算値）</span></div><span class="am"><em>+17%</em>575億8,300万ドル</span></div><div class="crow rise"><span class="dt">サービス</span><div class="nm">過去最高を更新<span>粗利率76.0%（計算値）</span></div><span class="am"><em>+10%</em>315億7,300万ドル</span></div><div class="crow rise"><span class="dt">Mac</span><div class="nm">製品ではiPhoneに次ぐ伸び<span>四半期で24%増えました</span></div><span class="am"><em>+24%</em>107億9,200万ドル</span></div><div class="crow rise"><span class="dt">iPad</span><div class="nm">端末で唯一の2桁減<span>売上全体の5.4%（計算値）</span></div><span class="am"><em>-10%</em>62億2,900万ドル</span></div><div class="crow rise"><span class="dt">ウェアラブル等</span><div class="nm">Apple WatchとAirPodsを含む部門<span>売上全体の7.3%（計算値）</span></div><span class="am"><em>-8%</em>83億ドル</span></div><div class="callout rise d3"><span class="big">増分の71%</span><span class="txt">第4四半期の売上増分120億1,100万ドルのうち、iPhoneの増分は85億5,800万ドルで71%を占めます（計算値）。四半期の成長はiPhoneが作りました。</span></div>
 
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>成長の変遷 ─ 08 / 24</span></div>
-<div class="main"><div class="kick rise">HISTORY</div><h2 class="rise d1">沿革 ─ 転機だけを抜く</h2>
+<div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1）。前年同期比は会社発表の値、比率は計算値</span><span>FRONTIER LAB</span></div>
+</section>
+<section class="slide" data-n="8">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">成長の変遷 ─ 08/24</span></div>
+<div class="kick rise">HISTORY</div><h2 class="rise d1">沿革 ─ 転機だけを抜く</h2>
 <div class="tl"><div class="ev rise"><span class="yr">1976</span><span class="dot"></span><div><div class="tt">カリフォルニア州で創業</div><p class="tx">パーソナルコンピュータの会社として始まります。</p><p class="ch">製品を自社で設計する姿勢が今の製品作りに残っています。</p></div></div><div class="ev rise"><span class="yr">2007</span><span class="dot"></span><div><div class="tt">iPhone発売</div><p class="tx">電話にコンピュータを入れた端末が会社の中心になりました。</p><p class="ch">以後の売上はiPhoneの買い替え周期で動きます。</p></div></div><div class="ev rise"><span class="yr">2011</span><span class="dot"></span><div><div class="tt">創業者のJobsが死去、CookがCEOに</div><p class="tx">供給網の専門家が経営を引き継ぎました。</p><p class="ch">調達の強さが利益率を作る時代が始まります。</p></div></div><div class="ev rise"><span class="yr">2020</span><span class="dot"></span><div><div class="tt">Apple silicon（M1）へ移行</div><p class="tx">Macの頭脳をIntel製から自社設計へ替えました。</p><p class="ch">部品を買う側から、設計する側へ広げる動きです。</p></div></div><div class="ev rise"><span class="yr">2023</span><span class="dot"></span><div><div class="tt">Vision Pro発表（発売は2024年）</div><p class="tx">空間コンピュータを新しい製品群として提示しました。</p><p class="ch">iPhoneの次の入口を試す製品です。売上への貢献はまだ小さい段階にあります。</p></div></div><div class="ev rise"><span class="yr">2026</span><span class="dot"></span><div><div class="tt">CEOがTernusに交代</div><p class="tx">2026年11月2日の決算発表でJohn TernusがCEOとして業績を発表しました。iPhone Duoを「初代以来の変革」と位置づけています。</p><p class="ch">ハードウェア出身のCEOが端末の変革を担います。</p></div></div></div>
-</div>
+
 <div class="src"><span>出典：2026年のCEO交代は2026年11月2日の決算発表（SEC Form 8-K Exhibit 99.1）による</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>検証 ─ 09 / 24</span></div>
-<div class="main"><div class="kick rise">SCORECARD</div><h2 class="rise d1">決算の答え合わせ ─ 今回から始める</h2>
+<section class="slide" data-n="9">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">成長の変遷 ─ 09/24</span></div>
+<div class="kick rise">SCORECARD</div><h2 class="rise d1">決算の答え合わせ ─ 今回から始める</h2>
 <p class="lead rise d2">前回の決算の前に予告した数字の記録がこの会社にはありませんでした。無かったものは無かったと書きます。答え合わせは今回から始めます。2027年1月28日の決算で、次の3点を判定し、外れたものも消さずに残します。</p><div class="krow rise"><span class="mark mid">設定</span><div><div class="p">粗利率は46.9%前後を守れるか</div><p class="res">今期は47.9%でした。関税還付の押し上げ約1ポイントを除いた水準が物差しです。</p></div></div><div class="krow rise"><span class="mark mid">設定</span><div><div class="p">製品の粗利率は37.2%から下がるか</div><p class="res">メモリ価格の読みを判定する物差しです。今期の37.2%は決算数字からの計算値です。</p></div></div><div class="krow rise"><span class="mark mid">設定</span><div><div class="p">サービス売上の伸び率は10%を上回るか</div><p class="res">iPhoneの波をサービスがならせるかの判定です。今期は10%増でした。</p></div></div>
-</div>
+
 <div class="src"><span></span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>検証 ─ 10 / 24</span></div>
-<div class="main"><div class="kick rise">NEXT EARNINGS</div><h2 class="rise d1">次の決算まで</h2>
-<div class="kq-head rise"><span class="q">次は2027年1月28日（見込み）</span><span class="r">2026年10〜12月期 ─ 年末商戦を含む四半期です</span></div><div class="krow rise"><span class="mark mid">見る 1</span><div><div class="p">粗利率</div><p class="res">前回値は<b>47.9%</b>です。関税還付の押し上げを除いた46.9%前後を下回るかを見ます。</p></div></div><div class="krow rise"><span class="mark mid">見る 2</span><div><div class="p">iPhone売上</div><p class="res">前回値は<b>575億8,300万ドル</b>、前年同期比17%増です。年末商戦でも2桁の伸びが続くかを見ます。</p></div></div><div class="krow rise"><span class="mark mid">見る 3</span><div><div class="p">サービス売上</div><p class="res">前回値は<b>315億7,300万ドル</b>、前年同期比10%増です。伸び率が10%を上回るかを見ます。</p></div></div>
-</div>
-<div class="src"><span>決算日は見込みです。前回値はApple 2026年度第4四半期決算資料による</span><span>FRONTIER LAB</span></div>
-</section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>エコシステムと競合 ─ 11 / 24</span></div>
-<div class="main"><div class="kick rise">ECOSYSTEM</div><h2 class="rise d1">サービスの内側 ─ 開示がある範囲で読む</h2>
+<section class="slide" data-n="10">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">エコシステム ─ 10/24</span></div>
+<div class="kick rise">ECOSYSTEM</div><h2 class="rise d1">サービスの内側 ─ 開示がある範囲で読む</h2>
 <p class="lead rise d2">サービス売上は2026年度に1,233億100万ドルです。個別サービスの売上は会社が公表していないため、内訳の金額は書きません。仕組みと、開示のある材料だけを置きます。</p><div class="partners"><div class="prow rise"><div class="lg"><span class="tx">App Store</span></div><div><div class="nm">アプリの手数料</div><p class="tx2">アプリの販売とアプリ内課金から手数料を取ります。サービスの中心です。</p></div></div><div class="prow rise"><div class="lg"><span class="tx">iCloud等</span></div><div><div class="nm">月額課金</div><p class="tx2">iCloud、Apple Music、Apple TVの継続課金です。端末を持っている間は毎月積み上がります。</p></div></div><div class="prow rise"><div class="lg"><span class="tx">Apple Pay</span></div><div><div class="nm">決済の手数料</div><p class="tx2">決済のたびに手数料が入る構造です。端末の利用頻度が課金に直結します。</p></div></div><div class="prow rise"><div class="lg"><span class="tx">検索</span></div><div><div class="nm">Googleとの取り決め</div><p class="tx2">Googleが既定の検索エンジンである対価を払う取り決めです。米国司法省のGoogle訴訟の是正措置で、対価の条件が禁じられる可能性があると10-Kは開示します。</p></div></div></div>
-</div>
+
 <div class="src"><span>出典：事業の説明はApple Form 10-K（2026年度）。検索の取り決めのリスクも同10-Kの開示による</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>エコシステムと競合 ─ 12 / 24</span></div>
-<div class="main"><div class="kick rise">SUPPLY CHAIN</div><h2 class="rise d1">供給の構造 ─ 工場を持たない会社の弱点の住所</h2>
+<section class="slide" data-n="11">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">エコシステム ─ 11/24</span></div>
+<div class="kick rise">SUPPLY CHAIN</div><h2 class="rise d1">供給の構造 ─ 工場を持たない会社の弱点の住所</h2>
 <p class="lead rise d2">Appleは工場を持たず、製造を委託先に任せます。10-Kは製造の大半が中国本土、インド、日本、韓国、台湾、ベトナムの委託先で行われ、多くの部品は単一の調達先に頼ると開示します。</p><div class="crow rise"><span class="dt">債権</span><div class="nm">ベンダー非貿易債権 398億9,600万ドル<span>委託先が使う部品をAppleが先に調達して渡す仕組みの債権です。前年から20%増えました</span></div><span class="am">398億9,600万ドル</span></div><div class="crow rise"><span class="dt">在庫</span><div class="nm">在庫 145億4,100万ドル<span>前年の57億1,800万ドルの2.5倍です。理由は会社が説明していません。部品価格が上がる局面での先行確保と読む余地があります</span></div><span class="am">145億4,100万ドル</span></div><div class="callout rise d3"><span class="big">調達が先に動く</span><span class="txt">債権と在庫の増え方は部品を確保する動きが強まっていることを示します。メモリの論点はこの2つの数字からも追えます。</span></div>
-</div>
+
 <div class="src"><span>出典：Apple 2026年度第4四半期決算資料の貸借対照表と、Form 10-K（2026年度）の事業の説明</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>エコシステムと競合 ─ 13 / 24</span></div>
-<div class="main"><div class="kick rise">COMPETITORS</div><h2 class="rise d1">競合比較 ─ 読めるのは台数でなく利益の差</h2>
-<div class="crow rise"><span class="dt">Samsung電子</span><div class="nm">MX部門（スマートフォン）<span>売上37兆3,000億ウォンと前年同期比11%増。MXとネットワークの合算は営業損失6,000億ウォンで、前年同期の営業利益3兆6,000億ウォンから赤字に沈みました。理由はコスト圧力と同社は説明します</span></div><span class="am">営業赤字</span></div><div class="crow rise"><span class="dt">Alphabet</span><div class="nm">サブスクリプション・プラットフォーム・デバイス<span>142億9,000万ドルと前年同期比11%増。Pixel等の端末とYouTube Premium等の課金を束ねた区分で、端末単体の売上は開示がありません</span></div><span class="am">142億9,000万ドル</span></div><div class="callout rise d3"><span class="big">利益の差</span><span class="txt">端末の台数シェアは調査会社の集計で、一次資料ではないため本資料では扱いません。一次資料で読めるのは利益です。iPhoneを含む製品の粗利率は37.2%（計算値）で、Samsung電子の端末部門は赤字でした。</span></div>
-</div>
-<div class="src"><span>出典：Samsung Electronics 3Q 2026 Earnings Call資料（2026年10月29日）。Alphabet Form 10-Q（2026年7〜9月期、SEC）</span><span>FRONTIER LAB</span></div>
-</section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>CEOと製品 ─ 14 / 24</span></div>
-<div class="main"><div class="kick rise">CEO QUOTES</div><h2 class="rise d1">Ternusの言葉で読む、記録の年</h2>
+<section class="slide" data-n="12">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">CEOと製品 ─ 12/24</span></div>
+<div class="kick rise">CEO QUOTES</div><h2 class="rise d1">Ternusの言葉で読む、記録の年</h2>
 <div class="qrow rise"><p class="q">「売上は1,145億ドルと9月期の記録を作り、iPhoneは9月期の過去最高、サービスは史上最高を更新しました。過去最高の事業年度を締めくくります。」</p><div class="m">2026年11月2日／2026年度第4四半期の決算発表 ─ 原文：Today, Apple is proud to report a September quarter revenue record of $114.5 billion, up 12 percent from a year ago, with iPhone reaching a September quarter record and Services reaching an all-time high, capping off our best fiscal year ever.</div><p class="p">端末とサービスの両方の記録に触れています。2層の構造を、経営自身が売りの中心に置く言い方です。</p></div><div class="qrow rise"><p class="q">「iPhone Duoは初代iPhone以来で最も大きな変革です。」</p><div class="m">2026年11月2日／同発表 ─ 原文：That includes the iPhone Duo, the most transformational iPhone since the original, alongside iPhone 18 Pro and iPhone 18 Pro Max, our most powerful iPhones yet.</div><p class="p">年末商戦の主役を新しい形状のiPhoneに置く宣言です。次の決算のiPhone売上がこの言葉の答え合わせになります。</p></div>
-</div>
+
 <div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1）に収録されたCEO John Ternusの発言</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>CEOと製品 ─ 15 / 24</span></div>
-<div class="main"><div class="kick rise">PRODUCTS</div><h2 class="rise d1">製品 ─ 年末商戦に並ぶもの</h2>
+<section class="slide" data-n="13">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">CEOと製品 ─ 13/24</span></div>
+<div class="kick rise">PRODUCT GUIDE</div><h2 class="rise d1">製品 ─ 年末商戦に並ぶもの</h2>
 <p class="lead rise d2">2026年11月2日の決算発表で、CEOが年末商戦の製品群として並べたものです。会社の公式発表で確認できる範囲に限ります。</p><div class="crow rise"><span class="dt">iPhone Duo</span><div class="nm">初代以来の変革<span>CEOが決算発表でそう位置づけました</span></div><span class="am">新形状</span></div><div class="crow rise"><span class="dt">iPhone 18 Pro</span><div class="nm">18 Proと18 Pro Max<span>最も高性能なiPhoneとCEOは述べました</span></div><span class="am">旗艦</span></div><div class="crow rise"><span class="dt">ホーム製品</span><div class="nm">新しい世代のホーム向け製品群<span>決算発表で導入が述べられました</span></div><span class="am">新世代</span></div><div class="crow rise"><span class="dt">Mac / Siri</span><div class="nm">Touchを初めて載せたMacと、新しいSiri AI<span>決算発表で導入が述べられました</span></div><span class="am">刷新</span></div><div class="callout rise d3"><span class="big">製品売上 829億400万ドル</span><span class="txt">第4四半期の製品部門の売上です。粗利率は37.2%（計算値）。製品の言葉が数字に変わるかは2027年1月28日に判定します。</span></div>
-</div>
+
 <div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1）のCEO発言</span><span>FRONTIER LAB</span></div>
 </section>
+<section class="slide" data-n="14">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">競合比較 ─ 14/24</span></div>
+<div class="kick rise">RIVALS</div><h2 class="rise d1">競合比較 ─ 読めるのは台数でなく利益の差</h2>
+<div class="crow rise"><span class="dt">Samsung電子</span><div class="nm">MX部門（スマートフォン）<span>売上37兆3,000億ウォンと前年同期比11%増。MXとネットワークの合算は営業損失6,000億ウォンで、前年同期の営業利益3兆6,000億ウォンから赤字に沈みました。理由はコスト圧力と同社は説明します</span></div><span class="am">営業赤字</span></div><div class="crow rise"><span class="dt">Alphabet</span><div class="nm">サブスクリプション・プラットフォーム・デバイス<span>142億9,000万ドルと前年同期比11%増。Pixel等の端末とYouTube Premium等の課金を束ねた区分で、端末単体の売上は開示がありません</span></div><span class="am">142億9,000万ドル</span></div><div class="callout rise d3"><span class="big">利益の差</span><span class="txt">端末の台数シェアは調査会社の集計で、一次資料ではないため本資料では扱いません。一次資料で読めるのは利益です。iPhoneを含む製品の粗利率は37.2%（計算値）で、Samsung電子の端末部門は赤字でした。</span></div>
 
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>反対側の論点 ─ 16 / 24</span></div>
-<div class="main"><div class="kick rise">BEAR CASE 1</div><h2 class="rise d1">弱点1 ─ iPhoneへの集中</h2>
+<div class="src"><span>出典：Samsung Electronics 3Q 2026 Earnings Call資料（2026年10月29日）。Alphabet Form 10-Q（2026年7〜9月期、SEC）</span><span>FRONTIER LAB</span></div>
+</section>
+<section class="slide" data-n="15">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">競合比較 ─ 15/24</span></div>
+<div class="kick rise">BEAR CASE 1</div><h2 class="rise d1">弱点1 ─ iPhoneへの集中</h2>
 <div class="bigmoney rise"><span class="v">53.1%</span><span class="t">通期売上に占めるiPhoneの比率です（計算値）。金額は2,540億9,800万ドルです。</span></div><div class="frow rise"><div class="n">a</div><div><div class="t">伸びた端末は2つだけ</div><p class="b">第4四半期はiPadが前年同期比<b>10%減</b>、ウェアラブル等が<b>8%減</b>でした。伸びた端末はiPhoneとMacだけです。</p></div></div><div class="frow rise"><div class="n">b</div><div><div class="t">肩代わりできない構造</div><p class="b">売上増分の<b>71%</b>をiPhoneが作ります（計算値）。iPhoneの伸びが鈍れば、サービス売上の10%増では全体の増分を肩代わりできません。</p></div></div><div class="frow rise"><div class="n">c</div><div><div class="t">崩れる条件</div><p class="b">端末の買い替え周期が延びるほど、四半期の波は大きくなります。iPhoneの伸びが1桁に落ちる決算が構造の判定になります。</p></div></div>
-</div>
+
 <div class="src"><span>出典：Apple 2026年度第4四半期決算資料（SEC Form 8-K Exhibit 99.1）</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>反対側の論点 ─ 17 / 24</span></div>
-<div class="main"><div class="kick rise">BEAR CASE 2</div><h2 class="rise d1">弱点2 ─ 部品を買う力と、規制</h2>
+<section class="slide" data-n="16">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">競合比較 ─ 16/24</span></div>
+<div class="kick rise">BEAR CASE 2</div><h2 class="rise d1">弱点2 ─ 部品を買う力と、規制</h2>
 <div class="frow rise"><div class="n">a</div><div><div class="t">メモリ価格の上昇</div><p class="b">Samsung電子はモバイルメモリの平均購入価格が前年平均比<b>263%</b>上がったと開示しました（同社の四半期報告書に基づく2026年11月17日の報道）。最も値切る力の強かった買い手が価格の受け手に回る局面です。</p></div></div><div class="frow rise"><div class="n">b</div><div><div class="t">製造と調達の集中</div><p class="b">製造の大半はアジアの委託先にあり、多くの部品は単一の調達先に頼ります（10-Kの開示）。地政学の緊張が供給に直結する構造です。</p></div></div><div class="frow rise"><div class="n">c</div><div><div class="t">訴訟が2つ進む</div><p class="b">米国司法省は<b>2024年3月21日</b>に、高性能スマートフォン市場の独占の疑いで反トラスト訴訟を提起しました。Google訴訟の是正措置では検索ライセンスの対価条件が禁じられる可能性があります（いずれも10-Kの開示）。</p></div></div>
-</div>
+
 <div class="src"><span>出典：Apple Form 10-K（2026年度）。メモリ価格はSamsung電子の四半期報告書に基づく報道（ソウル経済新聞、2026年11月17日）</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>定点観測 ─ 18 / 24</span></div>
-<div class="main"><div class="kick rise">VALUATION</div><h2 class="rise d1">株価の定点観測 ─ 高値圏で、なお10.9倍</h2>
+<section class="slide" data-n="17">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">競合比較 ─ 17/24</span></div>
+<div class="kick rise">VALUATION</div><h2 class="rise d1">株価の定点観測 ─ 高値圏で、なお10.9倍</h2>
 <p class="lead rise d2">株価は日々の値動きでなく、決算ごとの定点で記録します。今回がAppleの初回の定点です。</p><div class="cover-kpis num rise d3" style="grid-template-columns:repeat(4,1fr)"><div class="ck"><div class="l">株価（2026年11月27日終値）</div><div class="v">358.54ドル</div><div class="d">Nasdaq</div><div class="s">52週の範囲は243.42〜360.83ドル</div></div><div class="ck"><div class="l">時価総額</div><div class="v">5兆2,100億ドル</div><div class="d">約802兆円</div><div class="s">株価×発行済株式数145億3,218万株（2026年10月23日時点、10-K）で計算</div></div><div class="ck"><div class="l">売上倍率</div><div class="v">10.9倍</div><div class="d">2026年度の売上4,788億3,400万ドルで割った計算値</div><div class="s">時価総額÷売上</div></div><div class="ck"><div class="l">PER</div><div class="v">39.9倍</div><div class="d">2026年度の希薄化後EPS 8.98ドルで割った計算値</div><div class="s">株価÷EPS</div></div></div><div class="callout rise d4"><span class="big">高値まで0.6%</span><span class="txt">52週高値360.83ドルまで0.6%の位置にあります（計算値）。市場の期待は高い側に置かれた状態で、次の決算を迎えます。</span></div>
-</div>
+
 <div class="src"><span>出典：株価はNasdaq（2026年11月27日終値）。発行済株式数はApple Form 10-K（2026年度）の表紙</span><span>FRONTIER LAB</span></div>
 </section>
+<section class="slide" data-n="18">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">競合比較 ─ 18/24</span></div>
+<div class="kick rise">BEFORE THE EARNINGS</div><h2 class="rise d1">次の決算まで</h2>
+<div class="kq-head rise"><span class="q">次は2027年1月28日（見込み）</span><span class="r">2026年10〜12月期 ─ 年末商戦を含む四半期です</span></div><div class="krow rise"><span class="mark mid">見る 1</span><div><div class="p">粗利率</div><p class="res">前回値は<b>47.9%</b>です。関税還付の押し上げを除いた46.9%前後を下回るかを見ます。</p></div></div><div class="krow rise"><span class="mark mid">見る 2</span><div><div class="p">iPhone売上</div><p class="res">前回値は<b>575億8,300万ドル</b>、前年同期比17%増です。年末商戦でも2桁の伸びが続くかを見ます。</p></div></div><div class="krow rise"><span class="mark mid">見る 3</span><div><div class="p">サービス売上</div><p class="res">前回値は<b>315億7,300万ドル</b>、前年同期比10%増です。伸び率が10%を上回るかを見ます。</p></div></div>
 
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>本人の記録と用語 ─ 19 / 24</span></div>
-<div class="main"><div class="kick rise">KASHIWABARA ARCHIVE</div><h2 class="rise d1">本人の記録 ─ 脇役として拾ってきた</h2>
+<div class="src"><span>決算日は見込みです。前回値はApple 2026年度第4四半期決算資料による</span><span>FRONTIER LAB</span></div>
+</section>
+<section class="slide" data-n="19">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">動画・X ─ 19/24</span></div>
+<div class="kick rise">VIDEOS</div><h2 class="rise d1">本人の記録 ─ 脇役として拾ってきた</h2>
 <p class="lead rise d2">柏原のX投稿にAppleの単独投稿はなく、Appleを主役にした動画もありません。拾ってきたのは他社の文脈に現れるAppleです。その事実をそのまま記録します。</p><div class="crow rise"><span class="dt">DAY記事</span><div class="nm">Micron深掘り（2026年9月28日配信、DAY記事は2026年10月1日）<span>メモリ価格の値上げを受け入れた買い手として「Appleの白旗」と記録しました。動画内容の記録で、一次資料の裏取りはしていない材料です</span></div><span class="am">脇役</span></div><div class="crow rise"><span class="dt">レーダー</span><div class="nm">メモリは横断テーマ<span>外れ値レーダーでは、メモリは横断9チャンネル・スコア14.0の最大の名前つきテーマでした（2026年11月28日時点）。Appleはその買い手として登場します</span></div><span class="am">横断</span></div><div class="crow rise"><span class="dt">本資料</span><div class="nm">Appleの見解と資料は今回が初回<span>予告と答え合わせは、2027年1月28日の決算から始めます</span></div><span class="am">初回</span></div>
-</div>
+
 <div class="src"><span>出典：DAY記事 2026年10月1日。外れ値レーダーの集計は2026年11月28日時点の社内集計</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>本人の記録と用語 ─ 20 / 24</span></div>
-<div class="main"><div class="kick rise">GLOSSARY</div><h2 class="rise d1">決算を読むための12語</h2>
+<section class="slide" data-n="20">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">用語 ─ 20/24</span></div>
+<div class="kick rise">GLOSSARY</div><h2 class="rise d1">決算を読むための12語</h2>
 <p class="lead rise d2">Appleの決算に出る言葉だけを置きます。</p><div class="tgrid"><div class="tcard rise"><div class="mono">FY</div><div style="font-weight:900;font-size:17px;color:var(--navy)">会計年度<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">かいけいねんど</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">Appleの1年は9月末で終わります。2026年度は2026年9月26日までの52週です。四半期の数え方もこの年度に合わせます。</p></div><div class="tcard rise"><div class="mono">2区</div><div style="font-weight:900;font-size:17px;color:var(--navy)">製品とサービス<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">せいひんとサービス</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">決算の2区分です。製品は端末、サービスは継続課金。粗利率が37.2%と76.0%で大きく違います（計算値）。</p></div><div class="tcard rise"><div class="mono">GM</div><div style="font-weight:900;font-size:17px;color:var(--navy)">粗利率<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">あらりりつ</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">売上から原価を引いた割合です。関税還付のような一時要因が混ざる期は実力を分けて読みます。</p></div><div class="tcard rise"><div class="mono">IB</div><div style="font-weight:900;font-size:17px;color:var(--navy)">アクティブデバイス<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">あくてぃぶでばいす</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">使用中のApple端末の総数です。2026年11月2日の決算発表で過去最高と述べられました。台数そのものは開示がありません。</p></div><div class="tcard rise"><div class="mono">関</div><div style="font-weight:900;font-size:17px;color:var(--navy)">関税還付<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">かんぜいかんぷ</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">払った関税が戻った分です。今期は粗利率を約1ポイント、EPSを0.05ドル押し上げました。</p></div><div class="tcard rise"><div class="mono">債</div><div style="font-weight:900;font-size:17px;color:var(--navy)">ベンダー非貿易債権<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">べんだーひぼうえきさいけん</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">委託先が使う部品をAppleが調達して渡す際に生じる債権です。調達の動きが先に表れる数字です。</p></div></div>
-</div>
+
 <div class="src"><span></span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>本人の記録と用語 ─ 21 / 24</span></div>
-<div class="main"><div class="kick rise">GLOSSARY</div><h2 class="rise d1">決算を読むための12語（続き）</h2>
+<section class="slide" data-n="21">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">用語 ─ 21/24</span></div>
+<div class="kick rise">GLOSSARY</div><h2 class="rise d1">決算を読むための12語（続き）</h2>
 <div class="tgrid"><div class="tcard rise"><div class="mono">DR</div><div style="font-weight:900;font-size:17px;color:var(--navy)">DRAMとNAND<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">どらむとなんど</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">スマートフォンのメモリ2種です。DRAMは作業用、NANDは保存用。2026年はAI向けの需要で価格が跳ねました。</p></div><div class="tcard rise"><div class="mono">MX</div><div style="font-weight:900;font-size:17px;color:var(--navy)">MX部門<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">えむえっくすぶもん</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">Samsung電子のスマートフォン部門の名前です。競合比較に出ます。</p></div><div class="tcard rise"><div class="mono">買</div><div style="font-weight:900;font-size:17px;color:var(--navy)">自社株買い<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">じしゃかぶかい</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">会社が自社の株を買い戻すことです。2026年度は863億9,000万ドルでした。株数が減り、EPSを押し上げます。</p></div><div class="tcard rise"><div class="mono">EP</div><div style="font-weight:900;font-size:17px;color:var(--navy)">希薄化後EPS<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">きしゃくかごいーぴーえす</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">潜在株式まで数えた1株利益です。2026年度は8.98ドルでした。</p></div><div class="tcard rise"><div class="mono">設</div><div style="font-weight:900;font-size:17px;color:var(--navy)">設置ベース<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">せっちべーす</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">アクティブデバイスの言い方です。課金の土台の大きさを指します。</p></div><div class="tcard rise"><div class="mono">DO</div><div style="font-weight:900;font-size:17px;color:var(--navy)">DOJ<span style="font-size:11.5px;color:var(--faint);font-weight:500;margin-left:8px">でぃーおーじぇー</span></div><p style="font-size:12.5px;color:var(--sub);line-height:1.85;margin-top:5px">米国司法省の略です。2024年3月にAppleへ反トラスト訴訟を提起しました。</p></div></div>
-</div>
+
 <div class="src"><span></span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>論点 ─ 22 / 24</span></div>
-<div class="main"><div class="kick rise">KASHIWABARA'S VIEW</div><h2 class="rise d1">柏原の論点</h2>
+<section class="slide" data-n="22">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">論点 ─ 22/24</span></div>
+<div class="kick rise">KASHIWABARA'S VIEW</div><h2 class="rise d1">柏原の論点</h2>
 <div class="rise d2" style="margin-top:22px;border:2px solid var(--gold);border-radius:16px;padding:36px 32px;background:#fff">
 <p style="font-size:15px;color:var(--ink);line-height:2.05;max-width:46em">僕はAppleを、端末の売れ行きでなく、部品の買い手としての力で見ます。売上の半分はiPhoneで、利益の土台は粗利率76.0%（計算値）のサービスです。この構造は強く、営業キャッシュフロー1,450億9,700万ドルが自社株買いを支えています。</p>
 <p style="font-size:15px;color:var(--ink);line-height:2.05;max-width:46em;margin-top:14px">判定を分けるのはメモリです。Samsung電子は購入価格が263%上がったと開示し、端末部門が赤字になりました。Appleが値上げを受け入れる側に回ったなら、製品の粗利率37.2%（計算値）が下がり、値切る力で作ってきた利益率の前提が変わります。</p>
 <p style="font-size:15px;color:var(--ink);line-height:2.05;max-width:46em;margin-top:14px">次に確かめるのは2027年1月28日です。粗利率が46.9%前後を守り、製品の粗利率が大きく下がらなければ、買い手の力は残っていると判定します。</p>
 </div>
-</div>
+
 <div class="src"><span>FRONTIER LAB ─ 柏原の論点</span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>出典 ─ 23 / 24</span></div>
-<div class="main"><div class="kick rise">SOURCES</div><h2 class="rise d1">出典一覧</h2>
+<section class="slide" data-n="23">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">案内 ─ 23/24</span></div>
+<div class="kick rise">SOURCES</div><h2 class="rise d1">出典一覧</h2>
 <ul class="srclist" style="list-style:none"><li style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm" target="_blank" rel="noopener">Apple Reports Fourth Quarter Results（2026年11月2日、SEC Form 8-K Exhibit 99.1）</a></li><li style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm" target="_blank" rel="noopener">Apple Form 10-K 2026年度（2026年11月3日提出、SEC）</a></li><li style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm" target="_blank" rel="noopener">Alphabet Form 10-Q（2026年7〜9月期、SEC）</a></li><li style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_conference_eng.pdf" target="_blank" rel="noopener">Samsung Electronics 3Q 2026 Earnings Call資料（2026年10月29日、同社IR）</a></li><li style="padding:10px 0;border-bottom:1px solid var(--line)"><a href="https://en.sedaily.com/business/2026/11/17/samsungs-mobile-memory-purchase-prices-soar-263-percent-as" target="_blank" rel="noopener">Samsung電子のモバイルメモリ購入価格の開示に関する報道（2026年11月17日、ソウル経済新聞）</a></li><li style="padding:10px 0;border-bottom:1px solid var(--line)">株価：Nasdaq（2026年11月27日終値 358.54ドル、52週の範囲 243.42〜360.83ドル）</li><li style="padding:10px 0;border-bottom:1px solid var(--line)">本人の記録：DAY記事 2026年10月1日（Micron深掘り回、2026年9月28日配信）</li></ul><p class="lead rise d3" style="margin-top:18px">円換算は1ドル=154円です。比率と倍率は決算数字からの計算値であることを各所に明記しました。本資料は2026年11月29日時点の版です。</p>
-</div>
+
 <div class="src"><span></span><span>FRONTIER LAB</span></div>
 </section>
-
-<section class="slide">
-<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span>閉じ ─ 24 / 24</span></div>
-<div class="main"><div class="kick rise">NEXT</div><h2 class="rise d1">Appleを、決算のたびに検証する</h2>
+<section class="slide" data-n="24">
+<div class="furniture"><span class="fl"><svg class="flm"><use href="#flmark"/></svg>FRONTIER <i>LAB</i> ─ APPLE</span><span class="fr">案内 ─ 24/24</span></div>
+<div class="kick rise">NEXT</div><h2 class="rise d1">Appleを、決算のたびに検証する</h2>
 <p class="lead rise d2" style="font-size:clamp(15px,1.6vw,20px)">次の決算は2027年1月28日（見込み）です。予告した3点（粗利率、iPhone売上、サービス売上）を、この資料で判定します。判定は外れたものも残します。</p>
-</div>
+
 <div class="src"><span></span><span>FRONTIER LAB</span></div>
 </section>
 <script>
 document.querySelectorAll('img[data-fb]').forEach(function(im){im.addEventListener('error',function h(){im.removeEventListener('error',h);im.src='https://i.ytimg.com/vi/'+im.dataset.fb+'/hqdefault.jpg'})});
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')})},{threshold:.3});
-document.querySelectorAll('.slide').forEach(s=>io.observe(s));
-const bar=document.getElementById('pbar');
-addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var bar=document.getElementById('pbar');
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+document.querySelectorAll('.slide').forEach(function(el){io.observe(el);});
+addEventListener('keydown',function(ev){if(ev.key!=='ArrowDown'&&ev.key!=='ArrowUp'&&ev.key!==' ')return;var ss=[].slice.call(document.querySelectorAll('.slide'));var y=scrollY+innerHeight*.4;var cur=0;ss.forEach(function(s,i){if(s.offsetTop<=y)cur=i;});var nx=ev.key==='ArrowUp'?cur-1:cur+1;if(ss[nx]){ev.preventDefault();ss[nx].scrollIntoView({behavior:'smooth'});}});
 
 (function(){
 var KEY='fl-mode',mode='browse';
