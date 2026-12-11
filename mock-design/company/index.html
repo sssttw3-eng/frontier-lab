@@ -263,7 +263,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more.guest .fl-more-bar{display:none}
 .fl-more.guest .fl-more-scroll{overflow:hidden}
 @media (max-width:640px){.fl-more-veil{padding-top:48px}}
-/* 会員：残りはぼかしなしのアコーディオン。バーを見出し行にし、高さアニメーションで開閉 */
+/* 会員：残りはぼかして見せ、タップで開く。バーを見出し行にし、高さアニメーションで開閉 */
 .fl-more.acc{display:flex;flex-direction:column}
 .fl-more.acc .fl-more-bar{order:-1;margin-top:0;margin-bottom:14px;cursor:pointer}
 .fl-more.acc .fl-more-note{display:none}
@@ -271,9 +271,11 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more.acc .fl-more-btn:hover{background:none;color:var(--blue)}
 .fl-more.acc .fl-more-btn::after{content:'';flex:none;width:10px;height:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .35s ease}
 .fl-more.acc.acc-open .fl-more-btn::after{transform:rotate(225deg)}
-.fl-more.acc .fl-more-scroll{max-height:0;overflow:hidden;border:none;border-radius:0;background:transparent;transition:max-height .55s ease}
-.fl-more.acc .fl-more-inner{filter:none;-webkit-filter:none;pointer-events:none}
-.fl-more.acc.acc-open .fl-more-inner{pointer-events:auto}
+.fl-more.acc .fl-more-scroll{max-height:430px;overflow:hidden;cursor:pointer;transition:max-height .55s ease}
+.fl-more.acc.acc-open .fl-more-scroll{cursor:auto}
+@media (max-width:640px){.fl-more.acc:not(.acc-open) .fl-more-scroll{max-height:360px}}
+.fl-more.acc .fl-more-inner{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;transition:filter .45s ease,-webkit-filter .45s ease}
+.fl-more.acc.acc-open .fl-more-inner{filter:none;-webkit-filter:none;pointer-events:auto;-webkit-user-select:auto;user-select:auto}
 </style>
 <script>
 (function(){
@@ -331,7 +333,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   var links=inner.querySelectorAll('a');
   Array.prototype.forEach.call(links,function(a){a.setAttribute('tabindex','-1');});
   // 会員ゲート：判定は gate.js（meta fl-gate-mode="state" で判定専用）が data-fl-state に出す。
-  // 会員はぼかしなしのアコーディオン（初期は閉、見出し行クリックで開閉。ロック・ぼかしなし）。
+  // 会員はぼかしプレビュー＋タップで開くアコーディオン（初期は閉、バー／ぼかし領域タップで開閉。ロックなし）。
   // 非会員には gate.js と同じロックカードをぼかし領域に重ねる。未判定の間は非会員扱い。
   var C=window.FL_JOIN||{};
   var state=null,veil=null,accOpen=false;
@@ -354,6 +356,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       Array.prototype.forEach.call(links,function(a){a.setAttribute('tabindex','-1');});
     }
   }
+  function previewH(){return window.innerWidth<=640?360:430;}
   function accTo(openIt,instant){
     accOpen=openIt;
     wrap.classList.toggle('acc-open',openIt);
@@ -370,9 +373,9 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       scroll.style.maxHeight=scroll.scrollHeight+'px';
     }else{
       setLinks(false);
-      if(instant){scroll.style.maxHeight='0px';return;}
+      if(instant){scroll.style.maxHeight=previewH()+'px';return;}
       scroll.style.maxHeight=scroll.scrollHeight+'px';
-      requestAnimationFrame(function(){requestAnimationFrame(function(){scroll.style.maxHeight='0px';});});
+      requestAnimationFrame(function(){requestAnimationFrame(function(){scroll.style.maxHeight=previewH()+'px';});});
     }
   }
   function applyState(s){
@@ -383,7 +386,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       if(veil){veil.remove();veil=null;}
       wrap.classList.add('acc');
       note.textContent='';
-      btn.textContent='残りの会社を見る（'+rest+'社）';
+      btn.textContent='残りの会社を見る';
       accTo(false,true);
     }else{
       wrap.classList.remove('acc','acc-open');
@@ -398,6 +401,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     }
   }
   bar.addEventListener('click',function(){if(state==='member')accTo(!accOpen,false);});
+  scroll.addEventListener('click',function(){if(state==='member'&&!accOpen)accTo(true,false);});
   var q=document.getElementById('fl-company-q');
   if(q){q.addEventListener('input',function(){if(state==='member'&&q.value.replace(/\s+/g,' ').trim()&&!accOpen)accTo(true,false);});}
   applyState(document.documentElement.getAttribute('data-fl-state'));
