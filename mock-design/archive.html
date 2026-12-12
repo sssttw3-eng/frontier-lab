@@ -241,14 +241,14 @@ h2.sec{font-size:19px;margin:24px 0 4px}
 .areas .area-arrow{display:none}
 }
 
-/* 資料保管庫PC表示の領域タイル5列化（2026-12-13）：19領域を5-5-5-4で配置。スマホ4列は現行維持 */
+/* 資料保管庫PC表示の領域タイル5列化（2026-12-13）：19領域を5-5-5-4で配置し、さらに小型化。スマホ4列は現行維持 */
 @media(min-width:1024px){
-.areas{grid-template-columns:repeat(5,1fr);gap:10px}
-.areas .area{aspect-ratio:16/10;padding:10px 12px 11px;border-radius:12px}
-.areas .area-icon svg{width:32px;height:32px}
-.areas .area .an{font-size:13.5px;line-height:1.45}
-.areas .area .am{font-size:10.5px;line-height:1.45}
-.areas .area .ac{font-size:11px;margin-top:2px}
+.areas{grid-template-columns:repeat(5,1fr);gap:8px}
+.areas .area{aspect-ratio:16/8;padding:8px 10px 9px;border-radius:11px}
+.areas .area-icon svg{width:26px;height:26px}
+.areas .area .an{font-size:12.5px;line-height:1.4}
+.areas .area .am{font-size:10px;line-height:1.4}
+.areas .area .ac{font-size:10.5px;margin-top:1px}
 }
 </style>
 <link rel="stylesheet" href="../fl-features.css">
