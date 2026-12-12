@@ -739,7 +739,7 @@
     b.innerHTML = '<div class="fl-welcome-head"><h3>まずは、ここから。</h3>' +
       '<button type="button" class="fl-dismiss" aria-label="閉じる（次回から表示しません）">×</button></div>' +
       '<div class="fl-welcome-grid">' +
-      '<a class="fl-wcard" href="#themes"><span class="fl-wcheck">1</span><span class="fl-wtx"><b>今週の論点を読む</b><small>今週の市場の論点 4本</small></span></a>' +
+      '<a class="fl-wcard" href="#themes"><span class="fl-wcheck">1</span><span class="fl-wtx"><b>今週の論点を読む</b><small>今週の論点 4本</small></span></a>' +
       '<a class="fl-wcard" href="' + navHref({ href: 'mock-design/company/index.html' }) + '"><span class="fl-wcheck">2</span><span class="fl-wtx"><b>気になる企業を1社見る</b><small>FRONTIER LAB 6社特集・114社から</small></span></a>' +
       '<a class="fl-wcard" href="' + navHref({ href: 'mock-design/guide.html' }) + '"><span class="fl-wcheck">3</span><span class="fl-wtx"><b>活用ガイドを開く</b><small>毎週の流れ 5ステップ</small></span></a>' +
       '</div>';
