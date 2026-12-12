@@ -211,6 +211,12 @@ a.chip:hover{border-color:var(--blue2);color:var(--blue)}
 .area-toggle:focus-visible{outline:2px solid var(--blue2,#2f7fc4);outline-offset:2px}
 }
 @media(prefers-reduced-motion:reduce){.area-toggle svg{transition:none}}
+
+/* 資料保管庫スマホ表示の目次導線削除（2026-12-12）：スマホでは横スクロールチップ列を出さない。PC左サイド目次は維持 */
+@media(max-width:820px){
+.toc{display:none}
+.area-section,.legacy-anchor,#areas{scroll-margin-top:76px}
+}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 </head><body>
@@ -410,7 +416,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     if(current&&links[current])links[current].classList.remove('current');
     current=id;
     links[id].classList.add('current');
-    if(window.innerWidth<=1023){
+    if(window.innerWidth<=1023&&window.innerWidth>820){
       links[id].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
     }
   }
