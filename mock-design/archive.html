@@ -217,6 +217,23 @@ a.chip:hover{border-color:var(--blue2);color:var(--blue)}
 .toc{display:none}
 .area-section,.legacy-anchor,#areas{scroll-margin-top:76px}
 }
+
+/* 資料保管庫スマホ表示のタイル小型化（2026-12-12）：全体を少し小さくし、ファーストビューで13個前後が見える4列配置。PCは従来表示 */
+@media(max-width:560px){
+.wrap{padding:0 16px}
+h1{font-size:25px;margin:20px 0 2px}
+h2.sec{font-size:19px;margin:24px 0 4px}
+.intro{font-size:13px;line-height:1.8;margin-top:6px}
+.areas{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.areas .area{aspect-ratio:auto;align-items:center;text-align:center;padding:9px 4px 8px;border-radius:12px}
+.areas .area-icon{flex:0 0 auto}
+.areas .area-icon svg{width:29px;height:29px}
+.areas .area-main{width:100%}
+.areas .area .an{display:flex;align-items:center;justify-content:center;min-height:2.7em;margin-top:4px;font-size:11px;line-height:1.35}
+.areas .area .am{display:none}
+.areas .area .ac{justify-content:center;margin-top:2px;font-size:10px;line-height:1.4}
+.areas .area-arrow{display:none}
+}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 </head><body>
