@@ -333,6 +333,31 @@
       var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(best.date);
       if (m) dateEl.textContent = m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日';
       linkEl.href = best.source || ('https://www.youtube.com/watch?v=' + best.id);
+      // 資料保管庫サムネイル帯も videos.json の新しい順に組み直す（静的HTMLの並びが古くならないように）
+      var track = $('.flab-track');
+      if (track) {
+        var names = { p: 'Palantir', n: 'NVIDIA', i: 'IonQ', s: 'SoFi', a: 'AMD', t: 'Tesla' };
+        var anchors = { p: 'v-palantir', n: 'v-nvidia', i: 'v-ionq', s: 'v-sofi', a: 'v-amd', t: 'v-tesla' };
+        var seen = {}, uniq = [];
+        items.slice().sort(function (x, y) { return x.date < y.date ? 1 : (x.date > y.date ? -1 : 0); }).forEach(function (it) {
+          if (!it || !it.id || !it.date || seen[it.id]) return;
+          seen[it.id] = 1; uniq.push(it);
+        });
+        var cards = uniq.slice(0, 14).map(function (it) {
+          var href = 'mock-design/archive.html' + (anchors[it.company] ? '#' + anchors[it.company] : '');
+          return '<a class="flab-card" href="' + href + '"><img loading="lazy" src="https://i.ytimg.com/vi/' + encodeURIComponent(it.id) + '/hqdefault.jpg" alt="' + escapeHtml(it.title || '') + '"><span class="flab-t">' + escapeHtml(it.title || '') + '</span><span class="flab-m">' + escapeHtml(names[it.company] || '') + '／' + escapeHtml(it.date) + '</span></a>';
+        }).join('');
+        if (cards) track.innerHTML = cards + cards; // ループ表示のため2周分
+      }
+      // フッターの最終更新は、論点の更新日と最新動画日の新しい方に合わせる
+      var fmeta = $('.fmeta');
+      if (fmeta) {
+        var themeEl = $('[data-fl-new]');
+        var themeDate = themeEl ? themeEl.getAttribute('data-fl-new') : '';
+        var latest = best.date > themeDate ? best.date : themeDate;
+        var lm = /^(\d{4})-(\d{2})-(\d{2})/.exec(latest || '');
+        if (lm) fmeta.textContent = fmeta.textContent.replace(/最終更新：\d{4}年\d{1,2}月\d{1,2}日/, '最終更新：' + lm[1] + '年' + (+lm[2]) + '月' + (+lm[3]) + '日');
+      }
     }).catch(function () { /* 取れないときはHTMLの初期表示のまま */ });
   }
 
@@ -359,6 +384,12 @@
       var d = el.getAttribute('data-fl-new');
       var dt = new Date(d + 'T00:00:00+09:00');
       if (isNaN(dt)) return;
+      // 見出しの月・最終更新と、お知らせ行の日付を data-fl-new から自動表示する
+      var sub = el.querySelector('.bhsub');
+      var dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(d); if (sub && dm) sub.textContent = dm[1] + '年' + (+dm[2]) + '月／最終更新 ' + (+dm[2]) + '月' + (+dm[3]) + '日';
+      $all('.fl-announce:not(.fl-ytnotice) .fl-announce-date').forEach(function (ae) {
+        if (dm) ae.textContent = dm[1] + '年' + (+dm[2]) + '月' + (+dm[3]) + '日';
+      });
       if ((now - dt) / 86400000 <= 21) {
         var b = document.createElement('span');
         b.className = 'fl-badge-new'; b.textContent = 'NEW';
@@ -470,8 +501,11 @@
       var now = new Date();
       var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       var t = new Date(today.getFullYear(), mo - 1, dy);
-      if (t.getTime() < today.getTime()) t = new Date(today.getFullYear() + 1, mo - 1, dy);
-      return Math.round((t.getTime() - today.getTime()) / 86400000);
+      var diff = Math.round((t.getTime() - today.getTime()) / 86400000);
+      // 直近（60日以内）に過ぎた決算は翌年へ回さず「発表済み」と出す。
+      // それより前に過ぎた月日は、次回（翌年）の決算として数える。
+      if (diff < -60) diff = Math.round((new Date(today.getFullYear() + 1, mo - 1, dy).getTime() - today.getTime()) / 86400000);
+      return diff;
     }
     var cal = null;
     if (chip) {
@@ -483,7 +517,7 @@
       if (dm) {
         mon = dm[1]; dayTx = dm[2];
         var days = daysUntil(+dm[1], +dm[2]);
-        rest = days === 0 ? '本日' : 'あと' + days + '日';
+        rest = days === 0 ? '本日' : (days < 0 ? '発表済み' : 'あと' + days + '日');
       } else {
         // 日付が「◯月上旬」「◯月下旬〜◯月上旬」のような幅のある表記のときは、
         // 残り日数を出さず、元の期間表記をそのまま添える
