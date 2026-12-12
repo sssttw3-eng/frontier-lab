@@ -379,6 +379,19 @@ html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-next-veil{display:none!impor
 /* 次の決算は見出し横の説明文が長いため、スマホでは説明文を見出しの下の行に回す */
 #next .blkhead{flex-wrap:wrap}
 #next #nextLead{order:3;flex:1 1 100%}
+/* 次の決算はスマホで一回り小さく（2026-12-12）: ロゴ・日付・会社を1行に収める */
+#next #nextLead{font-size:12px}
+#next .calrows{border-radius:12px;margin-top:12px}
+#next .calrow{grid-template-columns:32px auto 1fr;gap:10px;padding:10px 14px}
+#next .calrow .clogo2{width:32px;height:32px;padding:3px}
+#next .calrow .clogo2 .mono{font-size:15px}
+#next .calrow .cwhen{font-size:14px;white-space:nowrap}
+#next .calrow .cmain{grid-column:auto;min-width:0}
+#next .calrow .cwhat{font-size:14px}
+#next .calrow .cwhat span{font-size:11px!important;margin-left:6px!important}
+#next .calrow .cdet{font-size:11px;line-height:1.5;margin-top:0}
+#next .calrow .cvrow{margin-top:2px}
+#next .calrow .cv{font-size:11px}
 .fl-acc-panel [id]{scroll-margin-top:72px}
 /* 会員特典はセクション自体は開いたまま、各特典の説明文（.note）だけを畳む（2026-12-12） */
 html.fl-acc-js #value .irow:not(.fl-ben-open) .note{display:none}
