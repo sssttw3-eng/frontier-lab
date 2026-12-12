@@ -4,7 +4,7 @@
 //   ・記事ページは <meta name="fl-article" content="pltr"> を付ける。ゲストが最初に開いた1本だけ全文で読める
 // 使い方：各ページの <head> に
 //   <script src="/frontier-lab/join/config.js"></script><link rel="stylesheet" href="/frontier-lab/join/gate.css"><script src="/frontier-lab/join/gate.js" defer></script>
-//   ・ロックカードの文言はページ側の <meta name="fl-lock-title|fl-lock-body|fl-lock-btn|fl-lock-note"> で差し替えできる（Palantir資料＝無料登録区分用）
+//   ・ロックカードの文言はページ側の <meta name="fl-lock-title|fl-lock-body|fl-lock-btn|fl-lock-note"> で差し替えできる
 (function () {
   var C = window.FL_JOIN || {}, root = document.documentElement;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
