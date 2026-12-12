@@ -250,6 +250,14 @@ h2.sec{font-size:19px;margin:24px 0 4px}
 .areas .area .am{font-size:10px;line-height:1.4}
 .areas .area .ac{font-size:10.5px;margin-top:1px}
 }
+
+/* 資料保管庫領域タイルの本数表示（2026-12-13）：「◯本 →」を最下段ではなく領域名と同じ行の右側へ配置。スマホ小型タイルは現行維持 */
+@media(min-width:561px){
+.areas .area-main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;width:100%}
+.areas .area .an{grid-column:1;grid-row:1;min-width:0}
+.areas .area .ac{grid-column:2;grid-row:1;justify-content:flex-end;margin-top:0;white-space:nowrap}
+.areas .area .am{grid-column:1/-1;grid-row:2;min-width:0}
+}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 </head><body>
