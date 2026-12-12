@@ -27,6 +27,7 @@
 
   /* ============ 1. ヘッダーナビ統一 + 現在地 ============ */
   var NAV = [
+    { label: 'TOP', href: 'index.html', key: 'top' },
     { label: '今週の論点', href: 'index.html#themes', key: 'themes' },
     { label: '注目企業', href: 'mock-design/company/index.html', key: 'map' },
     { label: '資料保管庫', href: 'mock-design/archive.html', key: 'archive' },
@@ -79,6 +80,7 @@
   function navAppendOnly() { return /join\.html$/.test(path); }
   // 置き換え方式での現在地ラベル
   function navCurrentLabel(key) {
+    if (key === 'top') return 'TOP';
     if (key === 'mypage') return 'My Page';
     if (key === 'company' || key === 'companies' || key === 'map') return '注目企業';
     if (key === 'themes') return '今週の論点';
