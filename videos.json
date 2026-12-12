@@ -1,8 +1,68 @@
 {
-  "checkedAt": "2026-11-11",
+  "checkedAt": "2026-12-12",
   "channel": "https://www.youtube.com/@KashiwabaraJin",
   "uploads": "UUYrbht7gNUX3xlbGRXjhrnQ",
   "items": [
+    {
+      "company": "n",
+      "kind": "解説",
+      "id": "9JxsmZj92vs",
+      "title": "【SpaceX合併 12月実現へ】テスラ100株が、SpaceXの約309株に。20%上乗せで約370株｜注目6社（NVIDIA・OpenAI・SpaceX・テスラ・Bloom・ネオクラウド）",
+      "publisher": "柏原迅",
+      "date": "2026-12-06",
+      "source": "https://www.youtube.com/watch?v=9JxsmZj92vs",
+      "topic": "過去の関連動画",
+      "archiveSource": "公式チャンネルの公開動画一覧",
+      "thumbnailRemote": true
+    },
+    {
+      "company": "t",
+      "kind": "解説",
+      "id": "9JxsmZj92vs",
+      "title": "【SpaceX合併 12月実現へ】テスラ100株が、SpaceXの約309株に。20%上乗せで約370株｜注目6社（NVIDIA・OpenAI・SpaceX・テスラ・Bloom・ネオクラウド）",
+      "publisher": "柏原迅",
+      "date": "2026-12-06",
+      "source": "https://www.youtube.com/watch?v=9JxsmZj92vs",
+      "topic": "過去の関連動画",
+      "archiveSource": "公式チャンネルの公開動画一覧",
+      "thumbnailRemote": true
+    },
+    {
+      "company": "n",
+      "kind": "解説",
+      "id": "vcSqEF4n7hw",
+      "title": "【AIバブルは弾けたのか】NVIDIAの保証の9割はOpenAI向けだった。Anthropic IPO後の行方と\"建てる\"から\"稼ぐ\"へ｜注目10社（NVIDIA・CoreWeave・SpaceX）",
+      "publisher": "柏原迅",
+      "date": "2026-11-22",
+      "source": "https://www.youtube.com/watch?v=vcSqEF4n7hw",
+      "topic": "過去の関連動画",
+      "archiveSource": "公式チャンネルの公開動画一覧",
+      "thumbnailRemote": true
+    },
+    {
+      "company": "n",
+      "kind": "解説",
+      "id": "mA5Ie5x_dgU",
+      "title": "【ジェンスン辞任】NVIDIAの信用で回ってきたAIのお金はどうなるのか｜中国・Huawei・AMD・「AIの中央銀行」・CoreWeaveとNebiusの借金まで",
+      "publisher": "柏原迅",
+      "date": "2026-11-12",
+      "source": "https://www.youtube.com/watch?v=mA5Ie5x_dgU",
+      "topic": "過去の関連動画",
+      "archiveSource": "公式チャンネルの公開動画一覧",
+      "thumbnailRemote": true
+    },
+    {
+      "company": "a",
+      "kind": "解説",
+      "id": "mA5Ie5x_dgU",
+      "title": "【ジェンスン辞任】NVIDIAの信用で回ってきたAIのお金はどうなるのか｜中国・Huawei・AMD・「AIの中央銀行」・CoreWeaveとNebiusの借金まで",
+      "publisher": "柏原迅",
+      "date": "2026-11-12",
+      "source": "https://www.youtube.com/watch?v=mA5Ie5x_dgU",
+      "topic": "過去の関連動画",
+      "archiveSource": "公式チャンネルの公開動画一覧",
+      "thumbnailRemote": true
+    },
     {
       "company": "p",
       "kind": "解説",
@@ -3410,6 +3470,6 @@
       }
     },
     "classification": "公開動画のタイトルに企業名が含まれる動画を分類。複数社の動画は各社に掲載。タイトルに社名がない動画の網羅は未確認。",
-    "discoveredVideos": 404
+    "discoveredVideos": 408
   }
 }
