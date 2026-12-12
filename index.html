@@ -31,23 +31,23 @@ body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#f
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 .kick{font-size:12px;letter-spacing:.34em;font-weight:900}
-.hero{position:relative;color:#fff;overflow:hidden;background:#04101f;min-height:86svh;display:flex;flex-direction:column}
+.hero{position:relative;color:#fff;overflow:hidden;background:#04101f;min-height:62svh;display:flex;flex-direction:column}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,31,.45),rgba(4,16,31,.05) 40%,rgba(4,16,31,.72))}
 .hero header{position:relative;display:flex;align-items:center;gap:11px;padding:17px 34px;font-weight:900;letter-spacing:.16em;font-size:14px}
 .hero header svg{width:24px;height:24px}
 .hero header nav{margin-left:auto;display:flex;gap:28px;font-size:12.5px;letter-spacing:.06em}
 .hero header nav a{text-decoration:none;color:#dcebf7}
-.hero .hin{position:relative;width:100%;max-width:1120px;margin:0 auto;padding:60px 32px 54px;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
-.hero .kick{font-size:12px;letter-spacing:.3em;font-weight:800;color:#cfe3f2;margin-bottom:22px}
+.hero .hin{position:relative;width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 40px;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .kick{font-size:12px;letter-spacing:.3em;font-weight:800;color:#cfe3f2;margin-bottom:16px}
 .hero .kick b{color:#e9b558}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
 .hero .btn1{background:#fff;color:#0a3a5f;font-weight:900;font-size:14.5px;padding:15px 30px;border-radius:999px;text-decoration:none}
 .hero .btn2{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.6);font-weight:800;font-size:14.5px;padding:15px 30px;border-radius:999px;text-decoration:none;backdrop-filter:blur(4px)}
 .hero h1{font-family:'Shippori Mincho',serif;font-size:clamp(37px,5.3vw,57px);line-height:1.5;letter-spacing:.06em;text-shadow:0 2px 26px rgba(0,0,0,.45)}
-.hero .lead{font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.15;letter-spacing:.04em;max-width:600px;margin-top:32px;color:#e6eff7;text-shadow:0 1px 12px rgba(0,0,0,.5);font-weight:600}
+.hero .lead{font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.15;letter-spacing:.04em;max-width:600px;margin-top:24px;color:#e6eff7;text-shadow:0 1px 12px rgba(0,0,0,.5);font-weight:600}
 .hero .credit{position:absolute;right:18px;bottom:12px;font-size:11px;color:rgba(220,235,247,.75)}
-section.blk{padding:64px 0 0}
+section.blk{padding:48px 0 0}
 .blkhead{border-bottom:1px solid var(--navy);padding-bottom:16px;display:flex;align-items:flex-end;gap:16px}
 .blk{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}.blk.in{opacity:1;transform:none}.blkhead h2{font-family:'Shippori Mincho',serif;font-size:28px;font-weight:700;color:var(--navy);letter-spacing:.03em}
 .blkhead p{font-size:14px;color:var(--sub)}
@@ -209,7 +209,8 @@ body.shoot .hero .credit{display:none}
 /* --- F mobile fixes: MOBILE_QA TOP-1/TOP-3/MAP-2/CAL-1/COM-3 (desktop unchanged) --- */
 @media(max-width:620px){
 .wrap{padding:0 18px}
-.hero .hin{padding:48px 18px 44px}
+.hero{min-height:56svh}
+.hero .hin{padding:32px 18px 36px}
 .hero header{padding:14px 18px;flex-wrap:wrap;row-gap:8px}
 .hero header nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-left:0;width:100%;font-size:12px}
 .philo .in{padding:56px 18px 50px}
