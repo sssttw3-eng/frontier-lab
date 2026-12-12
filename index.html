@@ -186,6 +186,11 @@ body.shoot .hero .credit{display:none}
 @media(min-width:900px){body.shoot .hero .hin{max-width:920px}}
 @media print{.modebar{display:none}.flx .flxp.clamped{display:block;-webkit-line-clamp:unset;overflow:visible}.flx .flxhint{display:none}}
 
+.fl-next{margin-top:20px}
+.fl-next-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.fl-next-head h3{margin:0;font-size:17px;font-weight:900;color:var(--navy)}
+.fl-next-head p{margin:0;font-size:13.5px;color:var(--sub)}
+.fl-next .calrows{margin-top:12px}
 .calg{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px}
 .calg-head{display:flex;align-items:center;justify-content:space-between;background:#f7fafc;padding:12px 18px;border-bottom:1px solid var(--line)}
 .calg-head button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;color:var(--navy)}
@@ -333,10 +338,10 @@ section.blk{padding-top:36px}
 .toc-icon{display:inline-flex;flex:0 0 auto;width:18px;height:18px;color:#2f7fc4}
 .toc-icon svg{width:100%;height:100%;display:block}
 .toc a.current .toc-icon{color:var(--blue)}
-#news,#themes,#special,#next,#archive,#value,#map,#calendar,#operator{scroll-margin-top:20px}
+#news,#themes,#special,#archive,#value,#map,#calendar,#operator{scroll-margin-top:20px}
 @media(max-width:1023px){
 .top-shell{display:block;padding:0 18px}
-#news,#themes,#special,#next,#archive,#value,#map,#calendar,#operator{scroll-margin-top:64px}
+#news,#themes,#special,#archive,#value,#map,#calendar,#operator{scroll-margin-top:64px}
 .toc{position:sticky;top:0;z-index:40;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 -18px;padding:10px 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
 .toc::-webkit-scrollbar{display:none}
 .toc-title{display:none}
@@ -357,15 +362,13 @@ section.blk{padding-top:36px}
 html.fl-acc-js #special:not(.fl-acc-open) .fl6-grid,
 html.fl-acc-js #special:not(.fl-acc-open) .fl6-more,
 html.fl-acc-js #special:not(.fl-acc-open) .fl-acc-panel,
-html.fl-acc-js #next:not(.fl-acc-open)>:not(.blkhead),
 html.fl-acc-js #archive:not(.fl-acc-open)>:not(.blkhead):not(style),
 html.fl-acc-js #map:not(.fl-acc-open)>:not(.blkhead),
 html.fl-acc-js #calendar:not(.fl-acc-open)>.wrap>:not(.blkhead):not(script){display:none}
 /* 運営者はアコーディオン対象外で常時表示（2026-12-12） */
 /* 閉じたセクションのロックカードが他のコンテンツに被らないよう、ベール自体も描画しない（2026-12-12） */
 html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-more-veil,
-html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-cal-veil,
-html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-next-veil{display:none!important}
+html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-cal-veil{display:none!important}
 .fl-acc-head{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fl-acc-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:center;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--blue);cursor:pointer}
 .fl-acc-btn svg{width:20px;height:20px;transition:transform .3s ease}
@@ -376,22 +379,19 @@ html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-next-veil{display:none!impor
 #special .fl-acc-headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #special .fl6-grid,#special .fl6-more{cursor:auto}
 #special .fl-acc-btn{margin:0;background:rgba(255,255,255,.08);border-color:rgba(212,162,74,.65);color:var(--gold)}
-/* 次の決算は見出し横の説明文が長いため、スマホでは説明文を見出しの下の行に回す */
-#next .blkhead{flex-wrap:wrap}
-#next #nextLead{order:3;flex:1 1 100%}
-/* 次の決算はスマホで一回り小さく（2026-12-12）: ロゴ・日付・会社を1行に収める */
-#next #nextLead{font-size:12px}
-#next .calrows{border-radius:12px;margin-top:12px}
-#next .calrow{grid-template-columns:32px auto 1fr;gap:10px;padding:10px 14px}
-#next .calrow .clogo2{width:32px;height:32px;padding:3px}
-#next .calrow .clogo2 .mono{font-size:15px}
-#next .calrow .cwhen{font-size:14px;white-space:nowrap}
-#next .calrow .cmain{grid-column:auto;min-width:0}
-#next .calrow .cwhat{font-size:14px}
-#next .calrow .cwhat span{font-size:11px!important;margin-left:6px!important}
-#next .calrow .cdet{font-size:11px;line-height:1.5;margin-top:0}
-#next .calrow .cvrow{margin-top:2px}
-#next .calrow .cv{font-size:11px}
+/* 次の決算（決算カレンダー内へ統合・2026-12-12）はスマホで一回り小さく: ロゴ・日付・会社を1行に収める */
+.fl-next-head h3{font-size:15px}
+.fl-next #nextLead{font-size:12px}
+.fl-next .calrows{border-radius:12px;margin-top:10px}
+.fl-next .calrow{grid-template-columns:32px auto 1fr;gap:10px;padding:10px 14px}
+.fl-next .calrow .clogo2{width:32px;height:32px;padding:3px}
+.fl-next .calrow .clogo2 .mono{font-size:15px}
+.fl-next .calrow .cwhen{font-size:14px;white-space:nowrap}
+.fl-next .calrow .cmain{grid-column:auto;min-width:0}
+.fl-next .calrow .cwhat{font-size:14px}
+.fl-next .calrow .cwhat span{font-size:11px!important;margin-left:6px!important}
+.fl-next .calrow .cvrow{margin-top:2px}
+.fl-next .calrow .cv{font-size:11px}
 .fl-acc-panel [id]{scroll-margin-top:72px}
 /* 会員特典はセクション自体は開いたまま、各特典の説明文（.note）だけを畳む（2026-12-12） */
 html.fl-acc-js #value .irow:not(.fl-ben-open) .note{display:none}
@@ -407,7 +407,7 @@ html.fl-acc-js #value .irow:not(.fl-ben-open) .note{display:none}
 @media (prefers-reduced-motion: reduce){.fl-acc-btn svg,.fl-ben-btn svg{transition:none}}
 @media print{.fl-acc-btn,.fl-ben-btn{display:none!important}.fl-acc-panel{display:block!important}#value .irow .note{display:block!important}}
 </style>
-<div class="top-shell"><aside class="toc" aria-label="ページの目次"><p class="toc-title">目次</p><nav><a href="#news" data-toc="news"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span>お知らせ</span></a><a href="#themes" data-toc="themes"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>今週の論点</span></a><a href="#special" data-toc="special"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span>6社特集</span></a><a href="#next" data-toc="next"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span>次の決算</span></a><a href="#archive" data-toc="archive"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>資料保管庫</span></a><a href="#value" data-toc="value"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg></span><span>会員特典</span></a><a href="#map" data-toc="map"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17"/><path d="M14 9h5a1 1 0 0 1 1 1v11"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span><span>注目企業</span></a><a href="#calendar" data-toc="calendar"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>決算カレンダー</span></a><a href="#operator" data-toc="operator"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>運営者</span></a></nav></aside><div class="top-main">
+<div class="top-shell"><aside class="toc" aria-label="ページの目次"><p class="toc-title">目次</p><nav><a href="#news" data-toc="news"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span>お知らせ</span></a><a href="#themes" data-toc="themes"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>今週の論点</span></a><a href="#special" data-toc="special"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span>6社特集</span></a><a href="#archive" data-toc="archive"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>資料保管庫</span></a><a href="#value" data-toc="value"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg></span><span>会員特典</span></a><a href="#map" data-toc="map"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17"/><path d="M14 9h5a1 1 0 0 1 1 1v11"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span><span>注目企業</span></a><a href="#calendar" data-toc="calendar"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>決算カレンダー</span></a><a href="#operator" data-toc="operator"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>運営者</span></a></nav></aside><div class="top-main">
 <div class="wrap">
 <div class="fl-announce" id="news"><span class="fl-announce-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/></svg></span><span class="fl-announce-tag">お知らせ</span><span class="fl-announce-date">2026年11月29日</span><span class="fl-announce-tx">今週の論点と決算カレンダーを更新しました。</span></div>
 <div class="fl-announce fl-ytnotice"><span class="fl-announce-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/></svg></span><span class="fl-announce-tag">お知らせ</span><span class="fl-announce-date" data-fl-yt-date>2026年11月8日</span><span class="fl-announce-tx">YouTubeで新しい動画を公開しました。<a class="fl-ytnotice-link" data-fl-yt-link href="https://www.youtube.com/watch?v=CPKpGY0K5yo" target="_blank" rel="noopener">動画を見る →</a></span></div>
@@ -456,12 +456,6 @@ a.fl6-card:hover{background:rgba(255,255,255,.11);border-color:rgba(212,162,74,.
 @media(max-width:620px){.fl6{padding:24px 18px 20px;border-radius:16px}.fl6-title{font-size:23px}.fl6-grid{grid-template-columns:1fr}}
 </style>
 <div class="fl6" aria-label="FRONTIER LAB 6社特集"><p class="fl6-kick">SPECIAL FEATURE</p><h2 class="fl6-title">FRONTIER LAB 6社特集</h2><p class="fl6-lead">FRONTIER LABが最も深く追う6社です。決算のたびに見解と数字を読み解き直します。</p><div class="fl6-grid"><a class="fl6-card" href="mock-design/company/palantir.html"><span class="fl6-logo"><span class="mono">P</span><img src="assets/logo-p.svg" alt="" loading="lazy" onerror="this.remove()" style="background:#172b3a"></span><span class="fl6-main"><span class="fl6-name">Palantir</span><span class="fl6-meta">AIソフト・防衛 ─ 登場62本</span></span><span class="fl6-arrow" aria-hidden="true">→</span></a><a class="fl6-card" href="mock-design/company/nvidia.html"><span class="fl6-logo"><span class="mono">N</span><img src="assets/logo-n.svg" alt="" loading="lazy" onerror="this.remove()"></span><span class="fl6-main"><span class="fl6-name">NVIDIA</span><span class="fl6-meta">AI半導体 ─ 登場145本</span></span><span class="fl6-arrow" aria-hidden="true">→</span></a><a class="fl6-card" href="mock-design/company/spacex.html"><span class="fl6-logo"><span class="mono">S</span><img src="assets/logos/spacex.svg" alt="" loading="lazy" onerror="this.remove()"></span><span class="fl6-main"><span class="fl6-name">SpaceX</span><span class="fl6-meta">宇宙・AIクラウド ─ 登場31本</span></span><span class="fl6-arrow" aria-hidden="true">→</span></a><a class="fl6-card" href="mock-design/company/ionq.html"><span class="fl6-logo"><span class="mono">I</span><img src="assets/logo-i.svg" alt="" loading="lazy" onerror="this.remove()"></span><span class="fl6-main"><span class="fl6-name">IonQ</span><span class="fl6-meta">量子 ─ 登場59本</span></span><span class="fl6-arrow" aria-hidden="true">→</span></a><a class="fl6-card" href="mock-design/company/sofi.html"><span class="fl6-logo"><span class="mono">S</span><img src="assets/logo-s.svg" alt="" loading="lazy" onerror="this.remove()"></span><span class="fl6-main"><span class="fl6-name">SoFi</span><span class="fl6-meta">フィンテック ─ 登場44本</span></span><span class="fl6-arrow" aria-hidden="true">→</span></a><a class="fl6-card" href="mock-design/company/amd.html"><span class="fl6-logo"><span class="mono">A</span><img src="assets/new-amd-logo.svg" alt="" loading="lazy" onerror="this.remove()" style="background:#172b3a"></span><span class="fl6-main"><span class="fl6-name">AMD</span><span class="fl6-meta">AI半導体 ─ 登場15本</span></span><span class="fl6-arrow" aria-hidden="true">→</span></a></div></div>
-</section>
-
-<section class="blk" id="next">
-<div class="blkhead"><div class="bhmain"><span class="kick2">NEXT EARNINGS</span><h2>次の決算</h2></div><p id="nextLead">直近に決算を迎える会社です。</p></div>
-<div class="calrows" id="nextRows"></div>
-<p style="margin-top:14px;font-size:14px"><a href="#calendar" style="color:var(--blue);font-weight:800;text-decoration:none">月表示の決算カレンダーへ →</a></p>
 </section>
 
 <section class="blk" id="archive">
@@ -514,6 +508,10 @@ a.fl6-card:hover{background:rgba(255,255,255,.11);border-color:rgba(212,162,74,.
 </div>
 <section class="blk fl-acc-open" id="calendar"><div class="wrap">
 <div class="blkhead"><div class="bhmain"><span class="kick2">EARNINGS CALENDAR</span><h2>決算カレンダー</h2></div></div>
+<div class="fl-next">
+<div class="fl-next-head"><h3>次の決算</h3><p id="nextLead">直近に決算を迎える会社です。</p></div>
+<div class="calrows" id="nextRows"></div>
+</div>
 <div class="calg">
 <div class="calg-head"><button type="button" id="calPrev" aria-label="前の月">← 前の月</button><div class="calg-title" id="calTitle"></div><button type="button" id="calNext" aria-label="次の月">次の月 →</button></div>
 <div class="calg-week"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
@@ -564,15 +562,12 @@ function renderNext(){
   var wd=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
   rows.innerHTML=picked.map(function(x){
     var d=new Date(x.d+'T00:00:00');
-    var diff=Math.round((d-new Date(calToday.getFullYear(),calToday.getMonth(),calToday.getDate()))/86400000);
-    var when=diff===0?'本日':diff===1?'明日':'あと'+diff+'日';
     var cell=document.querySelector('.mapcell[data-name^="'+x.n+' "] img')||document.querySelector('.mapcell[data-name="'+x.n+'"] img');
     var logo=cell?'<img src="'+cell.getAttribute('src')+'" alt="" onerror="this.remove()">':'<span class="mono">'+x.n.charAt(0)+'</span>';
     return '<div class="calrow"><span class="clogo2">'+logo+'</span>'
       +'<div class="cwhen">'+fmt(x.d)+'</div>'
       +'<div class="cmain"><div class="cwhat">'+x.n
       +'<span style="font-size:12px;color:var(--sub);font-weight:700;margin-left:9px">'+wd[d.getDay()]+'・'+x.st+'</span></div>'
-      +'<div class="cdet">'+when+'に決算発表を迎えます。</div>'
       +'<div class="cvrow"><a class="cv" href="mock-design/company/'+x.s+'.html">詳細 →</a></div></div></div>';
   }).join('');
 }
@@ -949,12 +944,11 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 })();
 </script>
 <script>
-/* スマホ用アコーディオン（2026-12-12）: 820px以下でのみ、6社特集・次の決算・資料保管庫・注目企業を初期は閉じて表示し、決算カレンダーは初期から開いて表示する。運営者はアコーディオン無しで常時表示する（2026-12-12）。会員特典はセクション自体は開いたまま、各特典の説明文だけを畳む。
+/* スマホ用アコーディオン（2026-12-12）: 820px以下でのみ、6社特集・資料保管庫・注目企業を初期は閉じて表示し、決算カレンダー（次の決算を統合）は初期から開いて表示する。運営者はアコーディオン無しで常時表示する（2026-12-12）。会員特典はセクション自体は開いたまま、各特典の説明文だけを畳む。
    見出しタップ／開閉ボタンで開閉し、目次チップ等のページ内リンクやURLハッシュで飛んだ場合は該当セクションを自動で開く。PC幅ではボタン非表示・本文常時表示。 */
 (function(){
   var TARGETS=[
     {id:'special',label:'FRONTIER LAB 6社特集'},
-    {id:'next',label:'次の決算'},
     {id:'archive',label:'資料保管庫'},
     {id:'map',label:'注目企業'},
     {id:'calendar',label:'決算カレンダー'}
