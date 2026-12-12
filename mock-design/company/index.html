@@ -246,9 +246,10 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 <script src="../../fl-features.js" defer></script>
 <style>
 /* 残りの会社：非会員はぼかし＋エリア内スクロール、会員はぼかしなしのアコーディオン（.acc、初期は閉） */
-.fl-more{margin-top:44px;position:relative}
-.fl-more-scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff;scrollbar-width:thin}
-.fl-more-inner{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;padding:6px 20px 20px}
+.fl-more{margin-top:0;position:relative}
+.fl-more-scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;background:#fff;scrollbar-width:thin}
+.fl-more-inner{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;padding:0 20px 20px}
+.fl-more-inner .mapgrid{margin-top:0}
 .fl-more-inner .sec:first-child{border-top:none;margin-top:14px;padding-top:6px}
 .fl-more-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 .fl-more-note{margin:0;color:var(--sub);font-size:14px;line-height:1.7}
@@ -257,7 +258,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more.open .fl-more-scroll{max-height:none;overflow:visible;border:none;border-radius:0}
 .fl-more.open .fl-more-inner{filter:none;-webkit-filter:none;pointer-events:auto;-webkit-user-select:auto;user-select:auto;padding:0}
 .fl-more.open .fl-more-bar{display:none}
-@media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-inner{padding:6px 12px 16px}.fl-more-btn{width:100%}}
+@media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-inner{padding:0 12px 16px}.fl-more-btn{width:100%}}
 /* 非会員：ぼかし領域にロックカード（gate.css の .fl-card）を重ね、展開バーは隠す */
 .fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px)}
 .fl-more.guest .fl-more-bar{display:none}
@@ -265,7 +266,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 @media (max-width:640px){.fl-more-veil{padding-top:48px}}
 /* 会員：残りはぼかして見せ、タップで開く。バーを見出し行にし、高さアニメーションで開閉 */
 .fl-more.acc{display:flex;flex-direction:column}
-.fl-more.acc .fl-more-bar{order:-1;margin-top:0;margin-bottom:14px;cursor:pointer}
+.fl-more.acc .fl-more-bar{order:-1;margin-top:0;margin-bottom:0;border-top:none;border-radius:0;cursor:pointer}
 .fl-more.acc .fl-more-note{display:none}
 .fl-more.acc .fl-more-btn{background:none;color:var(--navy);width:100%;text-align:left;padding:2px 0;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .fl-more.acc .fl-more-btn:hover{background:none;color:var(--blue)}
@@ -279,7 +280,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 </style>
 <script>
 (function(){
-  var LIMIT=30;
+  var LIMIT=32; // 4列グリッドの最終行を埋めるため32社表示
   var heads=Array.prototype.slice.call(document.querySelectorAll('h2.sec'));
   if(!heads.length)return;
   var total=0,splitAt=-1,partial=null;
