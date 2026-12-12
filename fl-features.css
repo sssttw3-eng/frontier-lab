@@ -354,9 +354,9 @@ button.fl-act-btn.on:hover{ background:var(--fl-blue); }
 .fl-head-main{ flex:1 1 180px; min-width:0; }
 /* 企業名の下の分野タグ：企業一覧の分野タグと同じ小さなチップで統一 */
 .fl-sectags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-.fl-sectag{ font-size:11px; font-weight:700; color:var(--fl-blue); border:1px solid var(--fl-line); border-radius:999px; padding:2px 9px; white-space:nowrap; background:var(--fl-paper); line-height:1.5; }
+.fl-sectag{ display:inline-flex; align-items:center; gap:3px; font-size:12px; font-weight:700; color:var(--fl-blue); border:1px solid var(--fl-line); border-radius:999px; padding:3px 11px; white-space:nowrap; background:var(--fl-paper); line-height:1.5; }
 a.fl-sectag{ text-decoration:none; cursor:pointer; }
-a.fl-sectag::after{ content:'›'; margin-left:3px; opacity:.55; }
+a.fl-sectag::after{ content:'›'; margin-left:0; opacity:.55; }
 a.fl-sectag:hover{ background:#e8f3fb; }
 
 /* 右上は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右） */
