@@ -452,9 +452,6 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   var DEEP6=['palantir','nvidia','ionq','sofi','amd'];
   var cells=Array.prototype.slice.call(document.querySelectorAll('.mapcell'));
   cells.forEach(function(c){
-    if(c.tagName==='A'){
-      var b=document.createElement('span');b.className='fl-badge-view';b.textContent='見解あり';c.appendChild(b);
-    }
     var href=c.getAttribute('href')||'';
     var slug=href.replace(/\.html$/,'');
     if(DEEP6.indexOf(slug)>=0){

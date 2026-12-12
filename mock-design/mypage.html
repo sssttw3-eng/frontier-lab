@@ -231,7 +231,7 @@ footer.site .mk{width:15px;height:15px}
       var li=document.createElement('li');
       var grow=document.createElement('span'); grow.className='grow';
       if(c){
-        grow.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(c.name)+'</a> <span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+' ─ '+(c.hasView?'見解あり':'見解ページはまだありません')+'</span>';
+        grow.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(c.name)+'</a> <span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+(c.hasView?'':' ─ 見解ページはまだありません')+'</span>';
       }else{
         grow.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(slug)+'</a>';
       }
