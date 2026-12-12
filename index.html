@@ -732,12 +732,13 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more.open .fl-more-bar{display:none}
 @media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-btn{width:100%}}
 /* 非会員：ぼかし領域にロックカード（gate.css の .fl-card）を重ね、展開バーは隠す */
-.fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px);box-sizing:border-box;overflow:hidden}
+.fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:36px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px);box-sizing:border-box;overflow:hidden}
 /* ロックカードがセクション外へはみ出さないよう、ゲスト時はカード分の高さを確保する（2026-12-12） */
-.fl-more.guest{min-height:380px}
+.fl-more.guest{min-height:300px}
+.fl-more.guest .fl-more-scroll{max-height:300px}
 .fl-more.guest .fl-more-bar{display:none}
 .fl-more.guest .fl-more-scroll{overflow:hidden}
-@media (max-width:640px){.fl-more-veil{padding-top:48px}}
+@media (max-width:640px){.fl-more-veil{padding-top:28px}.fl-more.guest{min-height:330px}.fl-more.guest .fl-more-scroll{max-height:330px}}
 /* 会員：ぼかして見せ、ぼかしの上に重ねたボタン／ぼかし領域のタップで開く */
 .fl-more.acc{display:block}
 .fl-more.acc .fl-more-bar{position:absolute;z-index:6;left:50%;top:86px;transform:translate(-50%,-50%);margin:0;padding:0;background:none;border:none;cursor:pointer;transition:top .55s ease,transform .55s ease}
@@ -805,7 +806,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       Array.prototype.forEach.call(links,function(a){a.setAttribute('tabindex','-1');});
     }
   }
-  function previewH(){return window.innerWidth<=640?360:430;}
+  function previewH(){return window.innerWidth<=640?190:172;} /* ぼかしプレビューは約2行分（2026-12-13、下3行分を削除） */
   function accTo(openIt,instant){
     accOpen=openIt;
     wrap.classList.toggle('acc-open',openIt);
