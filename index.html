@@ -574,7 +574,7 @@ function renderNext(){
     return '<div class="calrow"><span class="clogo2">'+logo+'</span>'
       +'<div class="cwhen">'+fmt(x.d)+'</div>'
       +'<div class="cmain"><div class="cwhat">'+x.n
-      +'<span style="font-size:12px;color:var(--sub);font-weight:700;margin-left:9px">'+wd[d.getDay()]+'・'+x.st+'</span></div>'
+      +'<span style="font-size:12px;color:var(--sub);font-weight:700;margin-left:9px">'+wd[d.getDay()]+(x.st==='見込み'?'・見込み':'')+'</span></div>'
       +'<div class="cvrow"><a class="cv" href="mock-design/company/'+x.s+'.html">詳細 →</a></div></div></div>';
   }).join('');
 }
