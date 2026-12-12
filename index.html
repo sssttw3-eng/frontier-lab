@@ -342,6 +342,39 @@ section.blk{padding-top:36px}
 }
 @media print{.toc{display:none}.top-shell{display:block}}
 </style>
+<script>document.documentElement.classList.add('fl-acc-js');</script>
+<style>
+/* スマホ用アコーディオン（2026-12-12）: 820px以下でのみ長いセクションを畳む。PCは従来表示のまま（ボタン非表示・本文常時表示） */
+.fl-acc-btn{display:none}
+@media(max-width:820px){
+/* JS有効時のみ初期表示から本文を畳む（見出しは常時表示）。開閉状態は section の .fl-acc-open で表す */
+html.fl-acc-js #special:not(.fl-acc-open) .fl6-grid,
+html.fl-acc-js #special:not(.fl-acc-open) .fl6-more,
+html.fl-acc-js #special:not(.fl-acc-open) .fl-acc-panel,
+html.fl-acc-js #next:not(.fl-acc-open)>:not(.blkhead),
+html.fl-acc-js #archive:not(.fl-acc-open)>:not(.blkhead):not(style),
+html.fl-acc-js #value:not(.fl-acc-open)>:not(.blkhead),
+html.fl-acc-js #map:not(.fl-acc-open)>:not(.blkhead),
+html.fl-acc-js #calendar:not(.fl-acc-open)>.wrap>:not(.blkhead):not(script),
+html.fl-acc-js #operator:not(.fl-acc-open)>.wrap>:not(.blkhead){display:none}
+.fl-acc-head{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl-acc-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:center;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--blue);cursor:pointer}
+.fl-acc-btn svg{width:20px;height:20px;transition:transform .3s ease}
+.fl-acc-open .fl-acc-btn svg{transform:rotate(180deg)}
+.fl-acc-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#archive .fl-acc-btn{margin-left:2px}
+/* 6社特集は見出しが紺パネル内にあるため、ボタンはSPECIAL FEATUREの行の右端に置く */
+#special .fl-acc-headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#special .fl6-grid,#special .fl6-more{cursor:auto}
+#special .fl-acc-btn{margin:0;background:rgba(255,255,255,.08);border-color:rgba(212,162,74,.65);color:var(--gold)}
+/* 次の決算は見出し横の説明文が長いため、スマホでは説明文を見出しの下の行に回す */
+#next .blkhead{flex-wrap:wrap}
+#next #nextLead{order:3;flex:1 1 100%}
+.fl-acc-panel [id]{scroll-margin-top:72px}
+}
+@media (prefers-reduced-motion: reduce){.fl-acc-btn svg{transition:none}}
+@media print{.fl-acc-btn{display:none!important}.fl-acc-panel{display:block!important}}
+</style>
 <div class="top-shell"><aside class="toc" aria-label="ページの目次"><p class="toc-title">目次</p><nav><a href="#news" data-toc="news"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span>お知らせ</span></a><a href="#themes" data-toc="themes"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>今週の市場の論点</span></a><a href="#special" data-toc="special"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span>6社特集</span></a><a href="#next" data-toc="next"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span>次の決算</span></a><a href="#archive" data-toc="archive"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>資料保管庫</span></a><a href="#value" data-toc="value"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg></span><span>会員特典</span></a><a href="#map" data-toc="map"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17"/><path d="M14 9h5a1 1 0 0 1 1 1v11"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span><span>注目企業</span></a><a href="#calendar" data-toc="calendar"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>決算カレンダー</span></a><a href="#operator" data-toc="operator"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>運営者</span></a></nav></aside><div class="top-main">
 <div class="wrap">
 <div class="fl-announce" id="news"><span class="fl-announce-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/></svg></span><span class="fl-announce-tag">お知らせ</span><span class="fl-announce-date">2026年11月29日</span><span class="fl-announce-tx">今週の論点と決算カレンダーを更新しました。</span></div>
@@ -664,7 +697,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 @media (max-width:640px){.fl-more-veil{padding-top:48px}}
 /* 会員：ぼかして見せ、ぼかしの上に重ねたボタン／ぼかし領域のタップで開く */
 .fl-more.acc{display:block}
-.fl-more.acc .fl-more-bar{position:absolute;z-index:6;left:50%;top:215px;transform:translate(-50%,-50%);margin:0;padding:0;background:none;border:none;cursor:pointer;transition:top .55s ease,transform .55s ease}
+.fl-more.acc .fl-more-bar{position:absolute;z-index:6;left:50%;top:86px;transform:translate(-50%,-50%);margin:0;padding:0;background:none;border:none;cursor:pointer;transition:top .55s ease,transform .55s ease}
 .fl-more.acc .fl-more-note{display:none}
 .fl-more.acc .fl-more-btn{background:var(--navy);color:#fff;width:auto;text-align:center;padding:13px 28px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;box-shadow:0 10px 28px rgba(13,34,54,.28)}
 .fl-more.acc .fl-more-btn:hover{background:var(--blue);color:#fff}
@@ -673,9 +706,9 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more.acc.acc-open .fl-more-btn{padding:9px 20px;font-size:14px;background:rgba(255,255,255,.94);color:var(--navy);border:1px solid var(--line);box-shadow:0 6px 20px rgba(13,34,54,.16)}
 .fl-more.acc.acc-open .fl-more-btn:hover{background:#fff;color:var(--blue)}
 .fl-more.acc.acc-open .fl-more-btn::after{border-color:var(--blue);transform:rotate(225deg) translateY(-1px)}
-.fl-more.acc .fl-more-scroll{max-height:430px;overflow:hidden;cursor:pointer;transition:max-height .55s ease}
+.fl-more.acc .fl-more-scroll{max-height:172px;overflow:hidden;cursor:pointer;transition:max-height .55s ease}
 .fl-more.acc.acc-open .fl-more-scroll{cursor:auto}
-@media (max-width:640px){.fl-more.acc:not(.acc-open) .fl-more-scroll{max-height:360px}.fl-more.acc .fl-more-bar{top:180px}.fl-more.acc.acc-open .fl-more-bar{top:12px}.fl-more.acc .fl-more-btn{width:auto;padding:12px 24px}}
+@media (max-width:640px){.fl-more.acc:not(.acc-open) .fl-more-scroll{max-height:190px}.fl-more.acc .fl-more-bar{top:95px}.fl-more.acc.acc-open .fl-more-bar{top:12px}.fl-more.acc .fl-more-btn{width:auto;padding:12px 24px}}
 .fl-more.acc .fl-more-inner{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;transition:filter .45s ease,-webkit-filter .45s ease}
 .fl-more.acc .fl-more-inner .mapgrid{border:1px solid var(--line)}
 .fl-more.acc.acc-open .fl-more-inner{filter:none;-webkit-filter:none;pointer-events:auto;-webkit-user-select:auto;user-select:auto}
@@ -941,6 +974,136 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     targets.forEach(function(t){if(t)io.observe(t);});
   }
   setCurrent('news');
+})();
+</script>
+<script>
+/* スマホ用アコーディオン（2026-12-12）: 820px以下でのみ、6社特集・次の決算・資料保管庫・会員特典・注目企業・決算カレンダー・運営者を初期は閉じて表示する。
+   見出しタップ／開閉ボタンで開閉し、目次チップ等のページ内リンクやURLハッシュで飛んだ場合は該当セクションを自動で開く。PC幅ではボタン非表示・本文常時表示。 */
+(function(){
+  var TARGETS=[
+    {id:'special',label:'FRONTIER LAB 6社特集'},
+    {id:'next',label:'次の決算'},
+    {id:'archive',label:'資料保管庫'},
+    {id:'value',label:'会員特典'},
+    {id:'map',label:'注目企業'},
+    {id:'calendar',label:'決算カレンダー'},
+    {id:'operator',label:'運営者'}
+  ];
+  var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>';
+  var mq=window.matchMedia('(max-width:820px)');
+  var items={};
+  function setOpen(item,open){
+    item.sec.classList.toggle('fl-acc-open',open);
+    item.btn.setAttribute('aria-expanded',open?'true':'false');
+    item.btn.setAttribute('aria-label',item.label+(open?'を閉じる':'を開く'));
+    if(open){
+      /* 閉じた状態で初期化された描画（決算カレンダーのロックベール位置等）を、開いた寸法で再計算させる */
+      requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'));});
+    }
+  }
+  TARGETS.forEach(function(t){
+    var sec=document.getElementById(t.id);
+    if(!sec)return;
+    var panel=document.createElement('div');
+    panel.className='fl-acc-panel';
+    panel.id='fl-acc-panel-'+t.id;
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='fl-acc-btn';
+    btn.id='fl-acc-btn-'+t.id;
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-controls',panel.id);
+    btn.setAttribute('aria-label',t.label+'を開く');
+    btn.innerHTML=CHEV;
+    var head;
+    if(t.id==='special'){
+      /* 6社特集は見出し（kick・タイトル・リード）が紺パネル内にあるため、カード群だけを本文として包む */
+      var fl6=sec.querySelector('.fl6');
+      if(!fl6)return;
+      head=fl6;
+      var grid=fl6.querySelector('.fl6-grid');
+      var more=fl6.querySelector('.fl6-more');
+      if(grid)panel.appendChild(grid);
+      if(more)panel.appendChild(more);
+      fl6.appendChild(panel);
+      var kick=fl6.querySelector('.fl6-kick');
+      if(kick){
+        var row=document.createElement('div');
+        row.className='fl-acc-headrow';
+        fl6.insertBefore(row,kick);
+        row.appendChild(kick);
+        row.appendChild(btn);
+      }else{
+        fl6.appendChild(btn);
+      }
+    }else{
+      head=sec.querySelector(':scope > .blkhead')||sec.querySelector(':scope > .wrap > .blkhead');
+      if(!head)return;
+      var parent=head.parentNode;
+      parent.insertBefore(panel,head.nextSibling);
+      var node=panel.nextSibling;
+      while(node){
+        var next=node.nextSibling;
+        if(node.nodeType===1&&node.tagName!=='SCRIPT'&&node.tagName!=='STYLE')panel.appendChild(node);
+        node=next;
+      }
+      head.appendChild(btn);
+    }
+    sec.classList.add('fl-acc');
+    head.classList.add('fl-acc-head');
+    var item={sec:sec,btn:btn,panel:panel,label:t.label};
+    items[t.id]=item;
+    head.addEventListener('click',function(e){
+      if(!mq.matches)return; /* PC幅では従来どおり何もしない */
+      var el=e.target;
+      if(!el.closest)return;
+      if(el.closest('a,input,select,textarea'))return; /* 見出し内のリンク等とは競合させない */
+      var b=el.closest('button');
+      if(b&&b!==btn)return;
+      if(t.id==='special'&&el.closest('.fl6-grid,.fl6-more'))return;
+      setOpen(item,!sec.classList.contains('fl-acc-open'));
+    });
+  });
+  function sectionOf(el){
+    if(!el||!el.closest)return null;
+    var sec=el.closest('section.fl-acc');
+    return (sec&&items[sec.id])?items[sec.id]:null;
+  }
+  function openForHash(id){
+    if(!id)return null;
+    var el=null;
+    try{el=document.getElementById(decodeURIComponent(id));}catch(e){el=document.getElementById(id);}
+    if(!el)return null;
+    var item=sectionOf(el);
+    if(!item)return null;
+    var wasClosed=!item.sec.classList.contains('fl-acc-open');
+    if(wasClosed)setOpen(item,true);
+    return {el:el,wasClosed:wasClosed};
+  }
+  /* 目次チップ等のページ内リンク: アンカー移動の前に開いておく */
+  document.addEventListener('click',function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    openForHash(a.getAttribute('href').slice(1));
+  },true);
+  /* URLハッシュ指定で開いた場合（初期表示・戻る/進む）も該当セクションを開く */
+  var initial=openForHash((location.hash||'').slice(1));
+  if(initial&&initial.wasClosed){
+    requestAnimationFrame(function(){
+      var root=document.documentElement;
+      var prev=root.style.scrollBehavior;
+      root.style.scrollBehavior='auto';
+      initial.el.scrollIntoView({block:'start'});
+      root.style.scrollBehavior=prev;
+    });
+  }
+  window.addEventListener('hashchange',function(){
+    var r=openForHash((location.hash||'').slice(1));
+    if(r&&r.wasClosed&&r.el.id&&!items[r.el.id]){
+      /* 本文内の要素へのハッシュは、閉じていた間アンカー移動できないため開いた後に寄せる */
+      requestAnimationFrame(function(){r.el.scrollIntoView({block:'start'});});
+    }
+  });
 })();
 </script>
 </body></html>

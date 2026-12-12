@@ -192,6 +192,25 @@ a.chip:hover{border-color:var(--blue2);color:var(--blue)}
 .toc a.current{background:#dcecf8;color:var(--blue);font-weight:900;box-shadow:none}
 .toc a.current .toc-icon{color:var(--blue)}
 @media(max-width:1023px){.toc a.current{border-color:#b9d2e6;background:#dcecf8}}
+
+/* 資料保管庫スマホ用アコーディオン（2026-12-12）：PCは従来表示、820px以下でのみ見出しタップで開閉 */
+.area-toggle{display:none}
+@media(max-width:820px){
+.area-section{margin-top:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.areas+.area-section{margin-top:28px;border-top:1px solid var(--line)}
+.area-head{flex-wrap:nowrap;margin-bottom:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.area-head>div{min-width:0}
+.area-section.is-open .area-head{margin-bottom:18px}
+.area-head .area-back{display:none}
+.area-icon.large{flex-basis:46px;width:46px;height:46px;border-radius:13px}
+.area-icon.large svg{width:30px;height:30px}
+.area-section:not(.is-open) .area-body{display:none}
+.area-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--blue);cursor:pointer}
+.area-toggle svg{width:20px;height:20px;display:block;transition:transform .2s}
+.area-section.is-open .area-toggle svg{transform:rotate(180deg)}
+.area-toggle:focus-visible{outline:2px solid var(--blue2,#2f7fc4);outline-offset:2px}
+}
+@media(prefers-reduced-motion:reduce){.area-toggle svg{transition:none}}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 </head><body>
@@ -398,14 +417,98 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   var targets=[document.getElementById('areas')].concat(
     Array.prototype.slice.call(document.querySelectorAll('.area-section')));
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting)setCurrent(e.target.id);
+    var io=new IntersectionObserver(function(){
+      // 閉じた領域が短く並んでも現在位置がずれないよう、帯に入った要素ではなく
+      // 全対象から「画面上部30%の線を過ぎた最後の領域」を現在位置とする
+      var line=window.innerHeight*0.3,best=null;
+      targets.forEach(function(t){
+        if(t&&t.getBoundingClientRect().top<=line)best=t.id;
       });
+      if(best)setCurrent(best);
     },{rootMargin:'-15% 0px -70% 0px'});
     targets.forEach(function(t){if(t)io.observe(t);});
   }
   setCurrent('areas');
+})();
+</script>
+<script>
+/* 資料保管庫スマホ用アコーディオン（2026-12-12）
+   820px以下でのみ各領域を見出し＋開閉にし、初期は全領域を閉じる。
+   PC幅では開閉ボタン非表示・本文常時表示（CSS側で担保）。
+   目次チップ／領域解説タイル／legacy anchor（#v-nvidia等）で飛んだ領域は自動で開く。 */
+(function(){
+  var sections=Array.prototype.slice.call(document.querySelectorAll('.area-section'));
+  if(!sections.length)return;
+  var mq=window.matchMedia('(max-width:820px)');
+  function setOpen(section,open){
+    section.classList.toggle('is-open',open);
+    var btn=section.querySelector('.area-toggle');
+    if(!btn)return;
+    var shown=!mq.matches||open;
+    btn.setAttribute('aria-expanded',shown?'true':'false');
+    btn.setAttribute('aria-label',(btn.getAttribute('data-area-name')||'領域')+(shown?'を閉じる':'を開く'));
+  }
+  sections.forEach(function(section){
+    var head=section.querySelector('.area-head');
+    if(!head)return;
+    var body=document.createElement('div');
+    body.className='area-body';
+    body.id=section.id+'-body';
+    var node=head.nextSibling;
+    while(node){var next=node.nextSibling;body.appendChild(node);node=next;}
+    section.appendChild(body);
+    var title=head.querySelector('h3');
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='area-toggle';
+    btn.setAttribute('aria-controls',body.id);
+    btn.setAttribute('data-area-name',title?title.textContent.trim():'領域');
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+    head.appendChild(btn);
+    setOpen(section,false);
+    head.addEventListener('click',function(e){
+      if(!mq.matches)return;
+      if(e.target.closest&&e.target.closest('a'))return;
+      setOpen(section,!section.classList.contains('is-open'));
+    });
+  });
+  function openSectionOf(el){
+    var section=null;
+    if(el&&el.classList&&el.classList.contains('area-section'))section=el;
+    else if(el&&el.closest)section=el.closest('.area-section');
+    if(section)setOpen(section,true);
+    return section;
+  }
+  function targetFromHash(){
+    if(!location.hash||location.hash.length<2)return null;
+    var id=location.hash.slice(1);
+    try{id=decodeURIComponent(id);}catch(e){}
+    return document.getElementById(id);
+  }
+  // ページ内リンク（目次・タイル・戻り等）は既存のスクロール処理より先に開く
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(!id)return;
+    var t=document.getElementById(id);
+    if(t)openSectionOf(t);
+  },true);
+  window.addEventListener('hashchange',function(){
+    var t=targetFromHash();
+    if(t)openSectionOf(t);
+  });
+  // PC幅へ広げた／スマホ幅へ戻したとき、aria-expandedを実表示に合わせる
+  function syncAria(){
+    sections.forEach(function(s){setOpen(s,s.classList.contains('is-open'));});
+  }
+  if(mq.addEventListener)mq.addEventListener('change',syncAria);
+  else if(mq.addListener)mq.addListener(syncAria);
+  // ハッシュ付きで開かれた場合は該当領域を開き、閉じた分だけずれた位置へ寄せ直す
+  var initial=targetFromHash();
+  if(initial&&(openSectionOf(initial)||initial.id==='areas'||initial.id==='lectures')){
+    initial.scrollIntoView({behavior:'auto'});
+  }
 })();
 </script>
 </body></html>

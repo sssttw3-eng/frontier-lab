@@ -387,3 +387,64 @@ a.fl-sectag:hover{ background:#e8f3fb; }
   .fl-head-side .fl-actions{ flex:1 1 auto; }
   .fl-head-side .fl-actions .fl-act-btn{ width:100%; }
 }
+/* ---- 企業ページ：スマホ用セクションアコーディオン（2026-12-12） ----
+   対象は fl-features.js が企業ページ（/mock-design/company/ 配下・index以外・
+   .cohead あり）でのみ body.fl-coacc-on を付けた場合だけ。
+   PC幅では見出しボタンは display:contents で見出し文字だけが残り（シェブロンは
+   非表示、ボタン自体はJSが disabled にする）、本文パネルも display:contents で
+   元の兄弟要素としてそのまま並ぶため、従来表示と変わらない。
+   スマホ幅（820px以下）でのみボタンと開閉が有効になる。 */
+body.fl-coacc-on .fl-coacc-panel{ display:contents; }
+body.fl-coacc-on .fl-coacc-btn{ display:contents; font:inherit; color:inherit; }
+body.fl-coacc-on .fl-coacc-label{ font:inherit; color:inherit; }
+body.fl-coacc-on .fl-coacc-chev{ display:none; }
+/* パネルに包むと .ecorow:last-of-type が最後の連携企業行に当たって下線が消えるため、
+   包む前（後続のdivがあるので当たらない）の見た目に戻す */
+body.fl-coacc-on .fl-coacc-panel > .ecorow:last-of-type{ border-bottom:1px solid var(--fl-line); }
+@media(max-width:820px){
+  /* 撮影モード（body.shoot）では全セクションを開いた従来表示に戻す */
+  body.fl-coacc-on:not(.shoot) h2.sec.fl-coacc-head{
+    margin-top:22px; padding-top:20px; margin-bottom:6px;
+  }
+  body.fl-coacc-on:not(.shoot) h2.sec.fl-coacc-head.is-closed{ margin-bottom:0; }
+  /* 強み／弱点の既存の＋／−バッジは、開閉の印（右のシェブロン）と紛らわしいため
+     スマホのアコーディオン見出しでは出さない（PCは従来どおり） */
+  body.fl-coacc-on:not(.shoot) h2.sec.fl-coacc-head.swh::before{
+    content:none; display:none;
+  }
+  body.fl-coacc-on:not(.shoot) .fl-coacc-btn{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    width:100%; min-height:44px; padding:4px 2px; margin:0;
+    background:none; border:0; cursor:pointer; text-align:left;
+    font:inherit; color:inherit; -webkit-tap-highlight-color:transparent;
+  }
+  body.fl-coacc-on:not(.shoot) .fl-coacc-btn:focus-visible{
+    outline:2px solid var(--fl-blue2); outline-offset:3px; border-radius:8px;
+  }
+  body.fl-coacc-on:not(.shoot) .fl-coacc-label{ min-width:0; }
+  body.fl-coacc-on:not(.shoot) .fl-coacc-chev{
+    display:flex; flex:none; align-items:center; justify-content:center;
+    width:28px; height:28px; border-radius:50%;
+    border:1px solid #c9d9e8; background:var(--fl-sky); color:var(--fl-blue);
+  }
+  body.fl-coacc-on:not(.shoot) .fl-coacc-chev svg{
+    display:block; transition:transform .25s ease;
+  }
+  body.fl-coacc-on:not(.shoot) .fl-coacc-btn[aria-expanded="true"] .fl-coacc-chev svg{
+    transform:rotate(180deg);
+  }
+  /* 閉じた本文：display:none ではなく高さ0＋visibility:hidden にする。
+     横幅のレイアウトは保たれるため、X埋め込み等の幅依存要素が
+     幅0で初期化されて崩れるのを避けられる。visibility:hidden により
+     フォーカス・読み上げの対象からも外れる。 */
+  body.fl-coacc-on:not(.shoot) .fl-coacc-panel.is-closed{
+    display:block; height:0; overflow:hidden; visibility:hidden;
+  }
+}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){
+  body.fl-coacc-on:not(.shoot) .fl-coacc-chev svg{ transition:none; }
+}
+@media print{
+  body.fl-coacc-on .fl-coacc-panel{ display:contents !important; }
+  body.fl-coacc-on .fl-coacc-chev{ display:none !important; }
+}

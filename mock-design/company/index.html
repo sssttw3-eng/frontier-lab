@@ -180,6 +180,29 @@ a.fl6-card:hover{background:rgba(255,255,255,.11);border-color:rgba(212,162,74,.
 }
 </style>
 <meta name="fl-gate-mode" content="state"><script src="/frontier-lab/join/config.js"></script><link rel="stylesheet" href="/frontier-lab/join/gate.css"><script src="/frontier-lab/join/gate.js" defer></script>
+<style id="fl-company-accordion">
+/* 企業一覧：スマホ用領域アコーディオン（2026-12-12）。PCは従来表示のまま。 */
+.fl-acc-btn{display:none}
+@media(max-width:820px){
+.company-main h2.sec.fl-acc-head{position:relative;margin:0;padding:16px 46px 16px 2px;font-size:19px;line-height:1.45}
+.company-main h2.sec.fl-acc-head.fl-acc-first{margin-top:22px}
+.company-main h2.sec.fl-acc-head.fl-acc-last{border-bottom:1px solid var(--line)}
+.company-main h2.sec.fl-acc-head.fl-acc-last.fl-acc-open{border-bottom:none}
+.fl-acc-btn{display:flex;align-items:center;justify-content:flex-end;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0 2px 0 0;border:0;background:transparent;color:var(--blue);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl-acc-btn svg{width:34px;height:34px;padding:8px;border:1px solid var(--line);border-radius:50%;background:var(--paper);box-sizing:border-box;transition:transform .18s ease,background .15s ease}
+.fl-acc-head.fl-acc-open .fl-acc-btn svg{transform:rotate(180deg);background:var(--sky)}
+@media(hover:hover){.fl-acc-btn:hover svg{background:var(--sky)}}
+.fl-acc-btn:focus-visible{outline:2px solid var(--blue2,#2f7fc4);outline-offset:-2px;border-radius:6px}
+.company-main .mapgrid.fl-acc-panel{display:none}
+.company-main .mapgrid.fl-acc-panel.fl-acc-open{display:grid;margin-top:0;margin-bottom:20px}
+.company-main .mapgrid.fl-acc-panel.fl-acc-open.fl-acc-has-cont{margin-bottom:-1px}
+@media(prefers-reduced-motion:reduce){.fl-acc-btn svg{transition:none}}
+}
+@media print{
+.fl-acc-btn{display:none!important}
+.company-main .mapgrid.fl-acc-panel{display:grid!important}
+}
+</style>
 </head><body>
 <header class="top"><div class="in"><a class="brand" href="../../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../../index.html#themes">今週の論点</a><a href="../../index.html#calendar">決算カレンダー</a><a href="../../index.html#map">注目企業</a><a href="../mypage.html">My Page</a></nav></div></header>
 <div class="wrap company-wrap" id="app"><aside class="toc" aria-label="注目企業の目次"><p class="toc-title">目次</p><nav><a href="#company-feature" data-toc="company-feature"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7l4.2 10.1L39 18.5l-8.2 7.2 2.5 10.6L24 30.7l-9.3 5.6 2.5-10.6L9 18.5l10.8-1.4z"/></svg></span><span>6社特集</span><span class="toc-count">6社</span></a><a href="#area-bigtech" data-toc="area-bigtech"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7.5 10.5 7.5 17S29 36 24 41c-5-5-7.5-10.5-7.5-17S19 12 24 7z"/></svg></span><span>ビッグテック</span><span class="toc-count">5社</span></a><a href="#area-semiconductor" data-toc="area-semiconductor"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="20" height="20" rx="3"/><rect x="20" y="20" width="8" height="8" rx="1.5"/><path d="M19 14V7M24 14V7M29 14V7M19 41v-7M24 41v-7M29 41v-7M14 19H7M14 24H7M14 29H7M41 19h-7M41 24h-7M41 29h-7"/></svg></span><span>半導体</span><span class="toc-count">16社</span></a><a href="#area-ai-cloud" data-toc="area-ai-cloud"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 37h19a8 8 0 0 0 1.5-15.8A12 12 0 0 0 12.6 25 7.5 7.5 0 0 0 15 37z"/><path d="M24 28v10M19.5 33.5 24 29l4.5 4.5"/></svg></span><span>AIクラウド</span><span class="toc-count">3社</span></a><a href="#area-ai-software" data-toc="area-ai-software"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="34" height="28" rx="3"/><path d="M7 18h34M18 24l-5 4 5 4M30 24l5 4-5 4"/></svg></span><span>AI・ソフト</span><span class="toc-count">4社</span></a><a href="#area-optical" data-toc="area-optical"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="24" r="3.5"/><path d="M16 18c8-6 14-7 24-7M16 24h24M16 30c8 6 14 7 24 7"/><circle cx="41" cy="11" r="1.8" fill="currentColor" stroke="none"/><circle cx="41" cy="24" r="1.8" fill="currentColor" stroke="none"/><circle cx="41" cy="37" r="1.8" fill="currentColor" stroke="none"/></svg></span><span>光通信</span><span class="toc-count">5社</span></a><a href="#area-datacenter" data-toc="area-datacenter"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="30" height="13" rx="2.5"/><rect x="9" y="26" width="30" height="13" rx="2.5"/><circle cx="16" cy="15.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="16" cy="32.5" r="1.8" fill="currentColor" stroke="none"/><path d="M24 15.5h9M24 32.5h9"/></svg></span><span>データセンター</span><span class="toc-count">3社</span></a><a href="#area-quantum" data-toc="area-quantum"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/><ellipse cx="24" cy="24" rx="18" ry="7.5"/><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(120 24 24)"/></svg></span><span>量子</span><span class="toc-count">5社</span></a><a href="#area-security" data-toc="area-security"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l14 5v11c0 9.5-6 16.5-14 20C16 38.5 10 31.5 10 22V11z"/><path d="M17.5 24l4.5 4.5 8.5-9"/></svg></span><span>セキュリティ</span><span class="toc-count">3社</span></a><a href="#area-fintech" data-toc="area-fintech"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="6" width="22" height="36" rx="4"/><path d="M20 37h8"/><circle cx="24" cy="22" r="7"/><path d="M24 17v10M20.5 19.5c.8-1 2-1.5 3.5-1.5s2.7.5 3.5 1.5M20.5 24.5c.8 1 2 1.5 3.5 1.5s2.7-.5 3.5-1.5"/></svg></span><span>フィンテック</span><span class="toc-count">4社</span></a><a href="#area-crypto" data-toc="area-crypto"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M20 15v18M20 15h6.5a4.5 4.5 0 0 1 0 9H20M20 24h8a4.5 4.5 0 0 1 0 9h-8M24 12v3M24 33v3"/></svg></span><span>暗号資産</span><span class="toc-count">3社</span></a><a href="#area-payments" data-toc="area-payments"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="12" width="36" height="25" rx="3.5"/><path d="M6 20h36M12 30h9"/></svg></span><span>決済</span><span class="toc-count">2社</span></a><a href="#area-ev" data-toc="area-ev"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 32l3.5-11A4 4 0 0 1 15.3 18h17.4a4 4 0 0 1 3.8 3L40 32"/><path d="M6 32h36v6h-4M6 38h4"/><circle cx="14" cy="38" r="3.2"/><circle cx="34" cy="38" r="3.2"/><path d="M17.2 38h13.6M25 23l-3.5 6H26l-3.5 6"/></svg></span><span>EV・自動運転</span><span class="toc-count">7社</span></a><a href="#area-robot" data-toc="area-robot"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v6"/><circle cx="24" cy="5" r="2"/><rect x="11" y="13" width="26" height="21" rx="5"/><circle cx="18.5" cy="23" r="2" fill="currentColor" stroke="none"/><circle cx="29.5" cy="23" r="2" fill="currentColor" stroke="none"/><path d="M18 29.5h12M11 22H7M41 22h-4M19 41v-7M29 41v-7"/></svg></span><span>ロボット</span><span class="toc-count">10社</span></a><a href="#area-machinery" data-toc="area-machinery"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 7v7M24 34v7M7 24h7M34 24h7M12 12l5 5M31 31l5 5M36 12l-5 5M17 31l-5 5"/></svg></span><span>産業機械</span><span class="toc-count">18社</span></a><a href="#area-medical" data-toc="area-medical"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 15v18M15 24h18"/></svg></span><span>医療</span><span class="toc-count">7社</span></a><a href="#area-energy" data-toc="area-energy"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 5L12 27h10l-3 16L34 20H24z"/></svg></span><span>エネルギー</span><span class="toc-count">6社</span></a><a href="#area-defense" data-toc="area-defense"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40a22 22 0 0 1 32 0"/><path d="M14.5 40a15 15 0 0 1 19 0"/><circle cx="24" cy="40" r="2.2" fill="currentColor" stroke="none"/><path d="M24 40L36 20"/><circle cx="33" cy="15" r="2.4"/></svg></span><span>防衛</span><span class="toc-count">4社</span></a><a href="#area-space" data-toc="area-space"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5c6 5 9 12 9 20l-9 6-9-6c0-8 3-15 9-20z"/><circle cx="24" cy="19" r="3.5"/><path d="M15 27l-5 9 7-3M33 27l5 9-7-3M21 36c0 3 1 5 3 7 2-2 3-4 3-7"/></svg></span><span>宇宙</span><span class="toc-count">5社</span></a><a href="#area-other" data-toc="area-other"><span class="toc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="3"/><circle cx="33" cy="15" r="3"/><circle cx="15" cy="33" r="3"/><circle cx="33" cy="33" r="3"/></svg></span><span>その他</span><span class="toc-count">4社</span></a></nav></aside><main class="company-main"><h1 style="font-family:'Shippori Mincho',serif;font-size:30px;font-weight:700;color:var(--navy);line-height:1.4;margin:42px 0 4px">注目企業 全社一覧</h1>
@@ -491,6 +514,150 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     targets.forEach(function(t){if(t)io.observe(t);});
   }
   setCurrent('company-feature');
+})();
+</script>
+<script id="fl-company-accordion-js">
+(function(){
+/* 企業一覧：スマホ（820px以下）で領域見出しをアコーディオン化する。
+   ゲート（ぼかし＋ロック）と検索の既存スクリプトの後に動き、それらの
+   DOM再編（後半領域の .fl-more-inner への移動、光通信グリッドの分割）を前提にする。
+   PCではボタン非表示・グリッド常時表示で、従来表示のまま。 */
+var heads=Array.prototype.slice.call(document.querySelectorAll('.company-main h2.sec[id^="area-"]'));
+if(!heads.length)return;
+var mq=window.matchMedia('(max-width:820px)');
+var searching=false;
+var items=heads.map(function(head){
+head.classList.add('fl-acc-head');
+return {head:head,id:head.id,panels:[],btn:null,open:false,preSearchOpen:false,touched:false};
+});
+var byId={};
+items.forEach(function(item){byId[item.id]=item;});
+items[0].head.classList.add('fl-acc-first');
+items[items.length-1].head.classList.add('fl-acc-last');
+Array.prototype.slice.call(document.querySelectorAll('.company-main .mapgrid')).forEach(function(grid){
+var prev=grid.previousElementSibling;
+var item=(prev&&byId[prev.id])?byId[prev.id]:null;
+if(!item){
+/* 見出しのない継続グリッド（ゲート分割分）は、文書順で直前の領域に属する */
+for(var i=items.length-1;i>=0;i--){
+if(items[i].head.compareDocumentPosition(grid)&Node.DOCUMENT_POSITION_FOLLOWING){item=items[i];break;}
+}
+}
+if(item)item.panels.push(grid);
+});
+function renderItem(item){
+item.head.classList.toggle('fl-acc-open',item.open);
+item.panels.forEach(function(panel){panel.classList.toggle('fl-acc-open',item.open);});
+if(item.btn)item.btn.setAttribute('aria-expanded',(!mq.matches||item.open)?'true':'false');
+}
+function renderAll(){items.forEach(renderItem);}
+items.forEach(function(item){
+item.panels.forEach(function(panel,idx){
+panel.classList.add('fl-acc-panel');
+if(idx>0)panel.classList.add('fl-acc-cont');
+if(!panel.id)panel.id=item.id+'-panel'+(idx?'-'+(idx+1):'');
+});
+if(item.panels.length>1)item.panels[0].classList.add('fl-acc-has-cont');
+var btn=document.createElement('button');
+btn.type='button';
+btn.className='fl-acc-btn';
+btn.setAttribute('aria-label',(item.head.textContent||'').trim());
+btn.setAttribute('aria-controls',item.panels.map(function(panel){return panel.id;}).join(' '));
+btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>';
+btn.addEventListener('click',function(){
+item.open=!item.open;
+if(searching)item.touched=true;
+renderItem(item);
+});
+item.btn=btn;
+item.head.appendChild(btn);
+});
+if(mq.addEventListener)mq.addEventListener('change',renderAll);
+else if(mq.addListener)mq.addListener(renderAll);
+/* ゲストのぼかし領域（aria-hidden）内のボタンはフォーカス対象にしない。
+   会員判定で aria-hidden が外れたら戻す。 */
+var inner=document.querySelector('.fl-more-inner');
+function syncLockedButtons(){
+if(!inner)return;
+var locked=inner.getAttribute('aria-hidden')==='true';
+items.forEach(function(item){
+if(inner.contains(item.head))item.btn.tabIndex=locked?-1:0;
+});
+}
+if(inner&&'MutationObserver' in window){
+new MutationObserver(syncLockedButtons).observe(inner,{attributes:true,attributeFilter:['aria-hidden']});
+}
+/* 検索：既存の絞り込み（input リスナー）の後に走り、該当のある領域を開く。
+   クリア時は検索前の開閉状態に戻す（検索中に手で開閉した領域はそのまま）。 */
+var q=document.getElementById('fl-company-q');
+var tagParam='';
+try{tagParam=new URLSearchParams(location.search).get('tag')||'';}catch(e){}
+function tocLink(item){return document.querySelector('.toc a[data-toc="'+item.id+'"]');}
+function hasVisibleCell(root){
+return Array.prototype.some.call(root.querySelectorAll('.mapcell'),function(c){return c.style.display!=='none';});
+}
+function syncSearch(){
+var term=q?q.value.replace(/\s+/g,' ').trim():'';
+var active=!!(term||tagParam);
+var wrap=document.getElementById('fl-more');
+if(active&&!searching){
+searching=true;
+items.forEach(function(item){item.preSearchOpen=item.open;item.touched=false;});
+}
+if(!active){
+if(!searching)return;
+searching=false;
+items.forEach(function(item){
+if(!item.touched)item.open=item.preSearchOpen;
+item.touched=false;
+item.head.style.display='';
+var tl=tocLink(item);if(tl)tl.style.display='';
+});
+if(wrap)wrap.style.display='';
+renderAll();
+return;
+}
+items.forEach(function(item){
+var any=item.panels.some(hasVisibleCell);
+if(any)item.open=true;
+/* 分割グリッド側だけが一致した場合も見出しと目次を出す */
+item.head.style.display=any?'':'none';
+var tl=tocLink(item);if(tl)tl.style.display=any?'':'none';
+});
+/* 該当がぼかし領域に無いときはロックカードごと隠す（検索結果に重ならないように） */
+if(wrap&&inner)wrap.style.display=hasVisibleCell(inner)?'':'none';
+renderAll();
+}
+if(q)q.addEventListener('input',syncSearch);
+renderAll();
+syncLockedButtons();
+if(tagParam)syncSearch();
+else if(q&&q.value.trim())q.dispatchEvent(new Event('input',{bubbles:true}));
+/* 目次チップ／URLハッシュで領域へ飛んだら、その領域を開く。
+   目次はキャプチャ段階で開き、既存のスクロール処理に間に合わせる。 */
+function openItem(item){
+item.open=true;
+if(searching)item.touched=true;
+renderItem(item);
+}
+document.addEventListener('click',function(e){
+var a=(e.target&&e.target.closest)?e.target.closest('.toc a[href^="#"]'):null;
+if(!a)return;
+var item=byId[a.getAttribute('href').slice(1)];
+if(item)openItem(item);
+},true);
+function openFromHash(){
+var id='';
+try{id=decodeURIComponent((location.hash||'').slice(1));}catch(e){id=(location.hash||'').slice(1);}
+var item=byId[id];
+if(!item)return;
+openItem(item);
+if(window.requestAnimationFrame){
+window.requestAnimationFrame(function(){item.head.scrollIntoView({block:'start'});});
+}
+}
+window.addEventListener('hashchange',openFromHash);
+if(location.hash)openFromHash();
 })();
 </script>
 </body></html>

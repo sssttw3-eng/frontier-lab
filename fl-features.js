@@ -795,6 +795,131 @@
     syncIpo();
   }
 
+  /* ============ 5.6 企業ページ：スマホ用セクションアコーディオン ============ */
+  // スマホ幅（820px以下）でのみ、長いセクションを見出しタップで開閉できるようにする。
+  // PC幅ではCSS側でボタン・パネルとも display:contents になり従来表示のまま
+  // （ボタンは disabled にしてフォーカス・操作の対象から外す）。
+  // 対象ページは厳密に限定する：URLが /mock-design/company/ 配下で index.html でなく、
+  // .cohead を持つ企業ページだけ（企業一覧・トップ・資料保管庫等では発動しない）。
+  // 見出しは .wrap 直下の h2.sec のみを対象とし、本文は次の h2.sec（または
+  // 訂正履歴・戻るリンク・ページ更新注記）の手前までの兄弟要素をパネルに包む。
+  // script/style 要素は移動しない（X埋め込みの widgets.js 等を再実行・中断させない）。
+  // 既存アコーディオン（.flacc / .rivalacc）はノードをそのまま移すだけなので、
+  // クリックハンドラと開閉状態は保持される。
+  var COACC_CLOSED = { '売上の変遷': 1, '連携企業': 1, '競合比較': 1, '参考動画・投稿': 1, '出典一覧': 1 };
+  // 強み・弱点は短い囲みリストで中核情報のため、アコーディオン化はするが初期は開く
+  var COACC_OPEN = { '強み': 1, '弱点': 1 };
+  function companyAccordion() {
+    if (!/\/mock-design\/company\/[^\/]+\.html$/.test(path)) return;
+    if (/\/mock-design\/company\/index\.html$/.test(path)) return;
+    var cohead = $('.cohead');
+    if (!cohead) return;
+    var wrap = cohead.closest ? cohead.closest('.wrap') : null;
+    if (!wrap) return;
+    if (document.body.classList.contains('fl-coacc-on')) return;
+    var heads = $all('h2.sec', wrap).filter(function (h) { return h.parentNode === wrap; });
+    var items = [];
+    heads.forEach(function (h, idx) {
+      var name = h.textContent.replace(/\s+/g, ' ').trim();
+      var initiallyOpen;
+      if (COACC_CLOSED[name]) initiallyOpen = false;
+      else if (COACC_OPEN[name]) initiallyOpen = true;
+      else return;
+      if (h.querySelector('.fl-coacc-btn')) return;
+      // 本文の兄弟要素を集める（境界：次の見出し／訂正履歴／戻るリンク／更新注記）
+      var nodes = [];
+      var n = h.nextSibling;
+      while (n) {
+        var next = n.nextSibling;
+        if (n.nodeType === 1) {
+          var tag = n.tagName;
+          if (tag === 'H2' || tag === 'FOOTER') break;
+          if (n.classList && (n.classList.contains('fl-correction') ||
+              n.classList.contains('fl-upd-note'))) break;
+          if (tag === 'P') {
+            var back = n.querySelector ? n.querySelector('a') : null;
+            if (back && /戻る/.test(back.textContent) &&
+                n.textContent.replace(/\s+/g, '') === back.textContent.replace(/\s+/g, '')) break;
+          }
+          if (tag !== 'SCRIPT' && tag !== 'STYLE') nodes.push(n);
+        } else if (n.nodeType === 3 && n.textContent.trim()) {
+          nodes.push(n);
+        }
+        n = next;
+      }
+      if (!nodes.length) return;
+      var panel = document.createElement('div');
+      panel.className = 'fl-coacc-panel';
+      panel.id = 'fl-coacc-panel-' + idx;
+      panel.setAttribute('data-fl-coacc-section', name);
+      h.after(panel);
+      nodes.forEach(function (node) { panel.appendChild(node); });
+      // 見出しの中身をボタンに包む（元の子ノードはそのままラベルへ移す）
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fl-coacc-btn';
+      btn.setAttribute('aria-controls', panel.id);
+      var label = document.createElement('span');
+      label.className = 'fl-coacc-label';
+      while (h.firstChild) label.appendChild(h.firstChild);
+      var chev = document.createElement('span');
+      chev.className = 'fl-coacc-chev';
+      chev.setAttribute('aria-hidden', 'true');
+      chev.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+      btn.appendChild(label);
+      btn.appendChild(chev);
+      h.appendChild(btn);
+      h.classList.add('fl-coacc-head');
+      var item = { head: h, btn: btn, panel: panel, open: initiallyOpen };
+      btn.addEventListener('click', function () { setCoaccOpen(item, !item.open); });
+      items.push(item);
+    });
+    if (!items.length) return;
+    document.body.classList.add('fl-coacc-on');
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 820px)') : null;
+    function paint(item) {
+      var mobile = !mq || mq.matches;
+      item.panel.classList.toggle('is-closed', !item.open);
+      item.head.classList.toggle('is-closed', !item.open);
+      item.head.classList.toggle('is-open', item.open);
+      // PC幅では本文が常時見えるため、aria-expanded は実表示に合わせて true にし、
+      // ボタン自体は操作対象から外す。スマホに戻ると保存した開閉状態に復帰する。
+      item.btn.setAttribute('aria-expanded', (!mobile || item.open) ? 'true' : 'false');
+      item.btn.disabled = !mobile;
+    }
+    function setCoaccOpen(item, open) {
+      item.open = open;
+      paint(item);
+      if (open) {
+        // 閉じている間に初期化されたX埋め込みがあれば、開いた時点で描画し直す
+        try {
+          if (window.twttr && window.twttr.widgets && window.twttr.widgets.load &&
+              item.panel.querySelector('.twitter-tweet, iframe')) {
+            window.twttr.widgets.load(item.panel);
+          }
+        } catch (e) { /* 埋め込み側の失敗で開閉自体は止めない */ }
+      }
+    }
+    items.forEach(paint);
+    if (mq) {
+      var onMq = function () { items.forEach(paint); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq);
+      else if (mq.addListener) mq.addListener(onMq);
+    }
+    // ページ内リンク（#…）の飛び先が閉じたセクション内なら開いてから見せる
+    function openForHash() {
+      if (!location.hash || location.hash.length < 2) return;
+      var target = null;
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      if (!target) return;
+      items.forEach(function (item) {
+        if (item.panel === target || item.panel.contains(target)) setCoaccOpen(item, true);
+      });
+    }
+    openForHash();
+    window.addEventListener('hashchange', openForHash);
+  }
+
   function init() {
     unifyNav();
     ytNotice();
@@ -803,6 +928,7 @@
     tabbar();
     freshness();
     companyPage();
+    companyAccordion();
     toggles();
     spotlight();
     welcome();
