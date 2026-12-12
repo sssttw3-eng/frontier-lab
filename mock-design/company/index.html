@@ -336,7 +336,9 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more.open .fl-more-bar{display:none}
 @media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-inner{padding:0 12px 16px}.fl-more-btn{width:100%}}
 /* 非会員：ぼかし領域にロックカード（gate.css の .fl-card）を重ね、展開バーは隠す */
-.fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px)}
+.fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px);box-sizing:border-box;overflow:hidden}
+/* ロックカードがセクション外へはみ出さないよう、ゲスト時はカード分の高さを確保する（2026-12-12） */
+.fl-more.guest{min-height:400px}
 .fl-more.guest .fl-more-bar{display:none}
 .fl-more.guest .fl-more-scroll{overflow:hidden}
 @media (max-width:640px){.fl-more-veil{padding-top:48px}}
@@ -437,7 +439,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       btn.textContent='すべての会社を見る（残り'+rest+'社）';
       btn.removeAttribute('aria-expanded');
       wrap.classList.add('guest');
-      if(!veil){veil=buildCard();wrap.appendChild(veil);}
+      if(!veil||!veil.isConnected){wrap.querySelectorAll(':scope > .fl-more-veil').forEach(function(v){v.remove();});veil=buildCard();wrap.appendChild(veil);}
     }
   }
   applyState(document.documentElement.getAttribute('data-fl-state'));

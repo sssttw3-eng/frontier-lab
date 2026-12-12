@@ -56,6 +56,7 @@
   }
 
   function lockPage() {
+    if (document.querySelector('.fl-veil')) return; // ロックカードは1枚だけ（再実行・再描画で増殖させない）
     root.classList.add('fl-guest');
     var v = document.createElement('div'); v.className = 'fl-veil';
     var fv = Math.round(window.innerHeight * 0.92);            // ここまでが「最初の画面」

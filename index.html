@@ -356,6 +356,10 @@ html.fl-acc-js #archive:not(.fl-acc-open)>:not(.blkhead):not(style),
 html.fl-acc-js #map:not(.fl-acc-open)>:not(.blkhead),
 html.fl-acc-js #calendar:not(.fl-acc-open)>.wrap>:not(.blkhead):not(script),
 html.fl-acc-js #operator:not(.fl-acc-open)>.wrap>:not(.blkhead){display:none}
+/* 閉じたセクションのロックカードが他のコンテンツに被らないよう、ベール自体も描画しない（2026-12-12） */
+html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-more-veil,
+html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-cal-veil,
+html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-next-veil{display:none!important}
 .fl-acc-head{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fl-acc-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:center;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--blue);cursor:pointer}
 .fl-acc-btn svg{width:20px;height:20px;transition:transform .3s ease}
@@ -696,7 +700,9 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more.open .fl-more-bar{display:none}
 @media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-btn{width:100%}}
 /* 非会員：ぼかし領域にロックカード（gate.css の .fl-card）を重ね、展開バーは隠す */
-.fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px)}
+.fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px);box-sizing:border-box;overflow:hidden}
+/* ロックカードがセクション外へはみ出さないよう、ゲスト時はカード分の高さを確保する（2026-12-12） */
+.fl-more.guest{min-height:380px}
 .fl-more.guest .fl-more-bar{display:none}
 .fl-more.guest .fl-more-scroll{overflow:hidden}
 @media (max-width:640px){.fl-more-veil{padding-top:48px}}
@@ -809,7 +815,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       btn.textContent='すべての会社を見る（残り'+rest+'社）';
       btn.removeAttribute('aria-expanded');
       wrap.classList.add('guest');
-      if(!veil){veil=buildCard();wrap.appendChild(veil);}
+      if(!veil||!veil.isConnected){wrap.querySelectorAll(':scope > .fl-more-veil').forEach(function(v){v.remove();});veil=buildCard();wrap.appendChild(veil);}
     }
   }
   bar.addEventListener('click',function(){if(state==='member')accTo(!accOpen,false);});
@@ -825,7 +831,8 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 /* 決算カレンダー：非会員は全日程をぼかし＋ロックカードで全面ロック（月を切り替えても日程は見えない。企業グリッドのゲートと同じ見せ方） */
 .fl-cal-gwrap{position:relative}
 .fl-cal-locked{filter:blur(5px);-webkit-filter:blur(5px);pointer-events:none;-webkit-user-select:none;user-select:none}
-.fl-cal-veil{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:64px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 140px)}
+.fl-cal-veil{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:64px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 140px);box-sizing:border-box;overflow:hidden}
+.fl-cal-gwrap.fl-guest-lock{min-height:400px}
 @media (max-width:640px){.fl-cal-veil{padding-top:40px}}
 @media print{.fl-cal-veil{display:none}.fl-cal-locked{filter:none;-webkit-filter:none}}
 </style>
@@ -855,7 +862,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     var cs=grid.querySelectorAll('.calg-cell');
     if(cs.length>VISIBLE){
       var top=cs[VISIBLE].getBoundingClientRect().top-gwrap.getBoundingClientRect().top;
-      veil.style.top=Math.max(0,Math.round(top))+'px';
+      veil.style.top=Math.max(0,Math.min(Math.round(top),Math.max(0,gwrap.offsetHeight-40)))+'px';
       veil.style.display='flex';
     }else{
       veil.style.display='none';
@@ -872,10 +879,11 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
         if(locked)a.setAttribute('tabindex','-1');else a.removeAttribute('tabindex');
       });
     });
+    gwrap.classList.toggle('fl-guest-lock',!open);
     if(open){
       if(veil){veil.remove();veil=null;}
     }else{
-      if(!veil){veil=buildCard();gwrap.appendChild(veil);}
+      if(!veil||!veil.isConnected){gwrap.querySelectorAll(':scope > .fl-cal-veil').forEach(function(v){v.remove();});veil=buildCard();gwrap.appendChild(veil);}
       placeVeil();
     }
   }
@@ -887,6 +895,8 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   }
   new MutationObserver(function(){applyLock();}).observe(grid,{childList:true});
   window.addEventListener('resize',function(){placeVeil();});
+  window.addEventListener('load',function(){placeVeil();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placeVeil();});
   applyState(document.documentElement.getAttribute('data-fl-state'));
   new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
 })();
@@ -895,7 +905,8 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 /* 次の決算：非会員は日程・会社名をぼかし＋ロックカードでロック（決算カレンダーと同じ見せ方。見出しは残す） */
 .fl-next-wrap{position:relative}
 .fl-next-locked{filter:blur(5px);-webkit-filter:blur(5px);pointer-events:none;-webkit-user-select:none;user-select:none}
-.fl-next-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:44px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 120px)}
+.fl-next-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:44px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 120px);box-sizing:border-box;overflow:hidden}
+.fl-next-wrap.fl-guest-lock{min-height:340px}
 @media (max-width:640px){.fl-next-veil{padding-top:30px}}
 @media print{.fl-next-veil{display:none}.fl-next-locked{filter:none;-webkit-filter:none}}
 </style>
@@ -942,10 +953,11 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
         if(!open)a.setAttribute('tabindex','-1');else a.removeAttribute('tabindex');
       });
     });
+    wrap.classList.toggle('fl-guest-lock',!open);
     if(open){
       if(veil){veil.remove();veil=null;}
     }else{
-      if(!veil){veil=buildCard();wrap.appendChild(veil);}
+      if(!veil||!veil.isConnected){wrap.querySelectorAll(':scope > .fl-next-veil').forEach(function(v){v.remove();});veil=buildCard();wrap.appendChild(veil);}
     }
   }
   function applyState(s){state=s;applyLock();}
