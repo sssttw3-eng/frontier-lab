@@ -346,6 +346,7 @@ section.blk{padding-top:36px}
 <style>
 /* スマホ用アコーディオン（2026-12-12）: 820px以下でのみ長いセクションを畳む。PCは従来表示のまま（ボタン非表示・本文常時表示） */
 .fl-acc-btn{display:none}
+.fl-ben-btn{display:none}
 @media(max-width:820px){
 /* JS有効時のみ初期表示から本文を畳む（見出しは常時表示）。開閉状態は section の .fl-acc-open で表す */
 html.fl-acc-js #special:not(.fl-acc-open) .fl6-grid,
@@ -353,7 +354,6 @@ html.fl-acc-js #special:not(.fl-acc-open) .fl6-more,
 html.fl-acc-js #special:not(.fl-acc-open) .fl-acc-panel,
 html.fl-acc-js #next:not(.fl-acc-open)>:not(.blkhead),
 html.fl-acc-js #archive:not(.fl-acc-open)>:not(.blkhead):not(style),
-html.fl-acc-js #value:not(.fl-acc-open)>:not(.blkhead),
 html.fl-acc-js #map:not(.fl-acc-open)>:not(.blkhead),
 html.fl-acc-js #calendar:not(.fl-acc-open)>.wrap>:not(.blkhead):not(script),
 html.fl-acc-js #operator:not(.fl-acc-open)>.wrap>:not(.blkhead){display:none}
@@ -371,9 +371,17 @@ html.fl-acc-js #operator:not(.fl-acc-open)>.wrap>:not(.blkhead){display:none}
 #next .blkhead{flex-wrap:wrap}
 #next #nextLead{order:3;flex:1 1 100%}
 .fl-acc-panel [id]{scroll-margin-top:72px}
+/* 会員特典はセクション自体は開いたまま、各特典の説明文（.note）だけを畳む（2026-12-12） */
+html.fl-acc-js #value .irow:not(.fl-ben-open) .note{display:none}
+#value .itop{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#value .itop .cnt{margin-left:auto}
+.fl-ben-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--blue);cursor:pointer}
+.fl-ben-btn svg{width:16px;height:16px;transition:transform .3s ease}
+#value .irow.fl-ben-open .fl-ben-btn svg{transform:rotate(180deg)}
+.fl-ben-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 }
-@media (prefers-reduced-motion: reduce){.fl-acc-btn svg{transition:none}}
-@media print{.fl-acc-btn{display:none!important}.fl-acc-panel{display:block!important}}
+@media (prefers-reduced-motion: reduce){.fl-acc-btn svg,.fl-ben-btn svg{transition:none}}
+@media print{.fl-acc-btn,.fl-ben-btn{display:none!important}.fl-acc-panel{display:block!important}#value .irow .note{display:block!important}}
 </style>
 <div class="top-shell"><aside class="toc" aria-label="ページの目次"><p class="toc-title">目次</p><nav><a href="#news" data-toc="news"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span>お知らせ</span></a><a href="#themes" data-toc="themes"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>今週の市場の論点</span></a><a href="#special" data-toc="special"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span>6社特集</span></a><a href="#next" data-toc="next"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span>次の決算</span></a><a href="#archive" data-toc="archive"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span><span>資料保管庫</span></a><a href="#value" data-toc="value"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg></span><span>会員特典</span></a><a href="#map" data-toc="map"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17"/><path d="M14 9h5a1 1 0 0 1 1 1v11"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span><span>注目企業</span></a><a href="#calendar" data-toc="calendar"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>決算カレンダー</span></a><a href="#operator" data-toc="operator"><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>運営者</span></a></nav></aside><div class="top-main">
 <div class="wrap">
@@ -976,14 +984,13 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 })();
 </script>
 <script>
-/* スマホ用アコーディオン（2026-12-12）: 820px以下でのみ、6社特集・次の決算・資料保管庫・会員特典・注目企業・決算カレンダー・運営者を初期は閉じて表示する。
+/* スマホ用アコーディオン（2026-12-12）: 820px以下でのみ、6社特集・次の決算・資料保管庫・注目企業・決算カレンダー・運営者を初期は閉じて表示する。会員特典はセクション自体は開いたまま、各特典の説明文だけを畳む。
    見出しタップ／開閉ボタンで開閉し、目次チップ等のページ内リンクやURLハッシュで飛んだ場合は該当セクションを自動で開く。PC幅ではボタン非表示・本文常時表示。 */
 (function(){
   var TARGETS=[
     {id:'special',label:'FRONTIER LAB 6社特集'},
     {id:'next',label:'次の決算'},
     {id:'archive',label:'資料保管庫'},
-    {id:'value',label:'会員特典'},
     {id:'map',label:'注目企業'},
     {id:'calendar',label:'決算カレンダー'},
     {id:'operator',label:'運営者'}
@@ -1061,6 +1068,29 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       if(b&&b!==btn)return;
       if(t.id==='special'&&el.closest('.fl6-grid,.fl6-more'))return;
       setOpen(item,!sec.classList.contains('fl-acc-open'));
+    });
+  });
+  /* 会員特典: 特典名と見出しは常時表示し、説明文（.note）だけを項目ごとに畳む */
+  document.querySelectorAll('#value .irow').forEach(function(row){
+    var top=row.querySelector('.itop');
+    var note=row.querySelector('.note');
+    if(!top||!note)return;
+    var nameEl=row.querySelector('.name');
+    var label=nameEl?nameEl.textContent.trim():'特典';
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='fl-ben-btn';
+    b.setAttribute('aria-expanded','false');
+    b.setAttribute('aria-label',label+'の詳細を開く');
+    b.innerHTML=CHEV;
+    top.appendChild(b);
+    top.addEventListener('click',function(e){
+      if(!mq.matches)return; /* PC幅では説明文を常時表示し、何もしない */
+      var el=e.target;
+      if(el.closest&&el.closest('a,input,select,textarea'))return;
+      var open=row.classList.toggle('fl-ben-open');
+      b.setAttribute('aria-expanded',open?'true':'false');
+      b.setAttribute('aria-label',label+(open?'の詳細を閉じる':'の詳細を開く'));
     });
   });
   function sectionOf(el){
