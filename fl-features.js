@@ -511,9 +511,11 @@
     // 他のブロックと同じ .wrap の末尾へ移して幅・寄せを揃える
     var corr = $('.fl-correction');
     if (corr && wrap && !wrap.contains(corr)) wrap.appendChild(corr);
-    // タブから見解資料デッキのリンク情報を取る（タブに無い会社は「準備中」表示になる）
+    // タブから見解資料デッキのリンク情報を取る（デッキが無い会社は表示しない。
+    // タブに「資料デッキ 準備中」と明記された会社だけ「準備中」表示になる）
     var tabs = $('.fl-tabs');
     var deck = null;
+    var deckSoon = !!(tabs && /資料デッキ/.test(tabs.textContent) && /準備中/.test(tabs.textContent));
     if (tabs) {
       var da = $all('a', tabs).filter(function (a) { return !a.classList.contains('on'); })[0];
       if (da) {
@@ -538,7 +540,7 @@
       a.innerHTML = iconSvg('deck') + '<span class="fl-act-tx"><span class="fl-act-label">見解資料デッキ</span>' +
         (deck.sub ? '<small>' + escapeHtml(deck.sub) + '</small>' : '') + '</span>';
       deckEl = a;
-    } else if (tabs) {
+    } else if (deckSoon) {
       var sp = document.createElement('span');
       sp.className = 'fl-act-btn fl-deck-btn is-soon';
       sp.setAttribute('aria-disabled', 'true');

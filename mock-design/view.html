@@ -148,7 +148,7 @@ if (!d) {
   var deckMap = {palantir:'j7.html',nvidia:'deck-n.html',amd:'deck-a.html',ionq:'deck-i.html',sofi:'deck-s.html',tesla:'deck-t.html',apple:'deck-apple.html'};
   var deckFile = deckMap[slug];
   var deckSlides = {palantir:33,nvidia:34,amd:34,ionq:34,sofi:34,tesla:34,apple:24};
-  var deckTab = deckFile ? '<a href="' + deckFile + '">資料デッキ<small>スライド全文・全' + deckSlides[slug] + '枚</small></a>' : '<span style="flex:1;text-align:center;padding:11px 8px;font-size:13.5px;font-weight:900;color:var(--fl-sub);background:var(--fl-paper)">資料デッキ<small style="display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:1px">準備中</small></span>';
+  var deckTab = deckFile ? '<a href="' + deckFile + '">資料デッキ<small>スライド全文・全' + deckSlides[slug] + '枚</small></a>' : (slug === 'spacex' ? '<span style="flex:1;text-align:center;padding:11px 8px;font-size:13.5px;font-weight:900;color:var(--fl-sub);background:var(--fl-paper)">資料デッキ<small style="display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:1px">準備中</small></span>' : '');
   head += '<div class="fl-tabs"><a class="on" href="company/' + slug + '.html" aria-current="page">見解<small>3分で読める要約</small></a>' + deckTab + '</div>'
     + ''
     + '<p><button type="button" class="fl-follow-btn" data-fl-follow="' + slug + '">深掘りに追加</button>'
