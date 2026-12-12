@@ -558,6 +558,17 @@ return {head:head,id:head.id,panels:[],btn:null,open:false,preSearchOpen:false,t
 });
 var byId={};
 items.forEach(function(item){byId[item.id]=item;});
+/* スマホ初期表示：AIクラウドを選択・開いた状態にする（ハッシュ指定時はそちらを優先） */
+var defaultItem=byId['area-ai-cloud'];
+if(defaultItem&&mq.matches&&!location.hash)defaultItem.open=true;
+function selectDefaultToc(){
+if(!defaultItem||!mq.matches||location.hash)return;
+var link=document.querySelector('.toc a[data-toc="area-ai-cloud"]');
+if(!link)return;
+document.querySelectorAll('.toc a.current').forEach(function(a){a.classList.remove('current');});
+link.classList.add('current');
+if(link.scrollIntoView)link.scrollIntoView({inline:'center',block:'nearest'});
+}
 items[0].head.classList.add('fl-acc-first');
 items[items.length-1].head.classList.add('fl-acc-last');
 Array.prototype.slice.call(document.querySelectorAll('.company-main .mapgrid')).forEach(function(grid){
@@ -656,6 +667,8 @@ renderAll();
 }
 if(q)q.addEventListener('input',syncSearch);
 renderAll();
+selectDefaultToc();
+window.setTimeout(selectDefaultToc,350);
 syncLockedButtons();
 if(tagParam)syncSearch();
 else if(q&&q.value.trim())q.dispatchEvent(new Event('input',{bubbles:true}));
