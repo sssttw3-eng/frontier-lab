@@ -259,7 +259,7 @@
       if (t.title.toLowerCase().indexOf(q) !== -1) hits.push({ kind: '論点', title: t.title, desc: '今週の論点・アーカイブ', url: t.url });
     });
     D.decks.forEach(function (d) {
-      if ((d.name + ' デッキ 資料').toLowerCase().indexOf(q) !== -1) hits.push({ kind: '資料デッキ', title: d.name + 'の資料デッキ', desc: d.slides ? '全' + d.slides + 'スライド' : '', url: d.url });
+      if ((d.name + ' デッキ 資料').toLowerCase().indexOf(q) !== -1) hits.push({ kind: '資料デッキ', title: d.name + 'の資料デッキ', desc: '', url: d.url });
     });
     var pages = [
       { kind: 'ページ', title: '参加申込み ─ 非会員向けトップ', desc: '料金・無料サンプル・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 無料 サンプル join 参加' },
