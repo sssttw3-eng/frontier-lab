@@ -433,7 +433,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 </script>
 <script>
 /* 資料保管庫スマホ用アコーディオン（2026-12-12）
-   820px以下でのみ各領域を見出し＋開閉にし、初期は全領域を閉じる。
+   820px以下でのみ各領域を見出し＋開閉にし、初期は全領域を開いた状態にする（2026-12-12指示）。
    PC幅では開閉ボタン非表示・本文常時表示（CSS側で担保）。
    目次チップ／領域解説タイル／legacy anchor（#v-nvidia等）で飛んだ領域は自動で開く。 */
 (function(){
@@ -465,7 +465,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     btn.setAttribute('data-area-name',title?title.textContent.trim():'領域');
     btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
     head.appendChild(btn);
-    setOpen(section,false);
+    setOpen(section,true);
     head.addEventListener('click',function(e){
       if(!mq.matches)return;
       if(e.target.closest&&e.target.closest('a'))return;
