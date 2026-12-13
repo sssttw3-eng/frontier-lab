@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../fl-features.css">
+<link rel="stylesheet" href="../fl-features.css?v=20261213-search">
 <style>
 :root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -53,8 +53,8 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 </div>
 </div>
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
-<script src="../fl-search-data.js"></script>
-<script src="../fl-features.js" defer></script>
+<script src="../fl-search-data.js?v=20261213-search"></script>
+<script src="../fl-features.js?v=20261213-search" defer></script>
 <script>
 (function(){
   var q=(new URLSearchParams(location.search).get('q')||'').trim();
@@ -70,7 +70,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
     var D=window.FL_SEARCH||{companies:[],themes:[],decks:[]};
     D.companies.forEach(function(c){
       var hay=[c.name,c.ticker||'',c.sector,c.note,c.desc||'',c.slug].join(' ').toLowerCase();
-      if(hay.indexOf(term)!==-1) hits.push({kind:'企業',title:c.name+(c.ticker?'（'+c.ticker+'）':''),desc:(c.desc||c.note||'')+(c.hasView?'':' ─ 準備中'),url:'company/'+c.slug+'.html'});
+      if(hay.indexOf(term)!==-1) hits.push({kind:'企業',title:c.name+(c.ticker?'（'+c.ticker+'）':''),name:c.name,sector:c.sector,sub:(c.note&&c.note!==c.sector)?c.note:'',desc:c.desc||'',logo:c.logo||'',prep:!c.slug,url:c.slug?'company/'+c.slug+'.html':''});
     });
     D.themes.forEach(function(t){
       if(t.title.toLowerCase().indexOf(term)!==-1) hits.push({kind:'論点',title:t.title,desc:'今週の論点・アーカイブ',url:t.url});
@@ -100,11 +100,30 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
     count.textContent='「'+term+'」の検索結果：'+hits.length+'件';
     if(!hits.length){empty.style.display='block';return;}
     empty.style.display='none';
+    hits.sort(function(a,b){
+      var pa=(a.name&&a.name.toLowerCase().indexOf(term.toLowerCase())===0)?0:1;
+      var pb=(b.name&&b.name.toLowerCase().indexOf(term.toLowerCase())===0)?0:1;
+      if(pa!==pb)return pa-pb;
+      return (a.kind==='企業'?0:1)-(b.kind==='企業'?0:1);
+    });
     hits.forEach(function(h){
-      var a=document.createElement('a');
-      a.className='fl-result'; a.href=h.url;
-      a.innerHTML='<span class="k">'+esc(h.kind)+'</span><div class="t">'+esc(h.title)+'</div><div class="d">'+esc(h.desc)+'</div>';
-      box.appendChild(a);
+      var logo=h.logo?'<span class="fl-hit-logo"><img src="../'+esc(h.logo)+'" alt="" loading="lazy" onerror="this.remove()"></span>'
+        :'<span class="fl-hit-logo fl-hit-mono">'+esc((h.name||h.title||'?').charAt(0))+'</span>';
+      var title=esc(h.title);
+      var i=h.title.toLowerCase().indexOf(term.toLowerCase());
+      if(i!==-1)title=esc(h.title.slice(0,i))+'<mark>'+esc(h.title.slice(i,i+term.length))+'</mark>'+esc(h.title.slice(i+term.length));
+      var chips='';
+      if(h.sector)chips+='<span class="fl-chip">'+esc(h.sector)+'</span>';
+      if(h.sub)chips+='<span class="fl-hit-sub">'+esc(h.sub)+'</span>';
+      if(!h.sector)chips+='<span class="fl-chip fl-chip-kind">'+esc(h.kind)+'</span>';
+      var inner=logo+'<span class="fl-hit-main"><span class="fl-hit-title">'+title+'</span><span class="fl-hit-meta">'+chips+'</span>'
+        +(h.desc?'<span class="fl-hit-desc">'+esc(h.desc)+'</span>':'')+'</span>'
+        +(h.prep?'<span class="fl-badge-prep">準備中</span>':'<span class="fl-hit-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>');
+      var el=document.createElement(h.prep||!h.url?'div':'a');
+      el.className='fl-result'+(h.prep?' is-prep':'');
+      if(h.url&&!h.prep)el.href=h.url;
+      el.innerHTML=inner;
+      box.appendChild(el);
     });
   }
   document.getElementById('fl-search-form').addEventListener('submit',function(e){e.preventDefault();render();});

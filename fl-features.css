@@ -59,8 +59,7 @@ a.fl-login-status.is-guest:hover{ border-color:var(--fl-blue); color:var(--fl-bl
 }
 .fl-search-box input:focus{ outline:none; border-color:var(--fl-blue); }
 .fl-search-hits{ margin-top:14px; max-height:50vh; overflow:auto; }
-.fl-search-hits a{ display:block; padding:10px 4px; border-bottom:1px solid var(--fl-line); text-decoration:none; color:var(--fl-navy); font-weight:800; font-size:14.5px; }
-.fl-search-hits a small{ display:block; color:var(--fl-sub); font-weight:500; font-size:12.5px; }
+.fl-search-hits a{ text-decoration:none; }
 .fl-search-close{ margin-top:14px; background:none; border:none; color:var(--fl-sub); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
 /* ---- モバイル下部タブバー（2026-12-08：6項目化に合わせ左右余白を詰めた） ---- */
 .fl-tabbar{
@@ -287,10 +286,36 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
   .fl-spot-on .theme{ margin-bottom:16px; }
 }
 /* ---- 検索結果ページ ---- */
-.fl-result{ display:block; padding:16px 2px; border-bottom:1px solid var(--fl-line); text-decoration:none; color:inherit; }
-.fl-result .t{ font-weight:900; font-size:16px; color:var(--fl-navy); line-height:1.6; }
-.fl-result .d{ font-size:13.5px; color:var(--fl-sub); line-height:1.85; margin-top:4px; }
-.fl-result .k{ font-size:11.5px; font-weight:900; color:var(--fl-blue); letter-spacing:.08em; }
+/* ---- 検索結果（候補・検索ページ共通：ロゴ＋社名＋分類） ---- */
+.fl-hits-count{ font-size:12px; font-weight:800; color:var(--fl-sub); padding:2px 8px 8px; }
+.fl-hit,.fl-result{ display:flex; align-items:center; gap:12px; padding:10px 8px; border-bottom:1px solid var(--fl-line); border-radius:10px; text-decoration:none; color:inherit; }
+a.fl-hit:hover,a.fl-result:hover{ background:#f7fafc; }
+.fl-hit-logo{ width:40px; height:40px; flex:0 0 40px; border:1px solid var(--fl-line); border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.fl-hit-logo img{ max-width:28px; max-height:28px; object-fit:contain; display:block; }
+.fl-hit-mono{ font-weight:900; font-size:17px; color:var(--fl-blue); background:#e8f3fb; }
+.fl-hit-main{ flex:1; min-width:0; display:block; }
+.fl-hit-title{ display:block; font-weight:900; font-size:15px; color:var(--fl-navy); line-height:1.45; }
+.fl-hit-title mark{ background:#fff0c2; color:inherit; border-radius:2px; padding:0 1px; }
+.fl-hit-meta{ display:flex; align-items:center; gap:7px; margin-top:3px; flex-wrap:wrap; }
+.fl-chip{ font-size:11px; font-weight:800; color:var(--fl-blue); border:1px solid #c9ddef; border-radius:999px; padding:1px 9px; line-height:1.7; background:#fff; }
+.fl-chip-kind{ color:var(--fl-sub); border-color:var(--fl-line); }
+.fl-hit-sub{ font-size:12px; color:var(--fl-sub); font-weight:700; }
+.fl-hit-desc{ display:block; font-size:12.5px; color:var(--fl-sub); line-height:1.7; margin-top:2px; }
+.fl-hit-arrow{ flex:0 0 auto; color:#b7c9d8; display:flex; }
+.fl-hit-arrow svg{ width:16px; height:16px; }
+.fl-badge-prep{ flex:0 0 auto; font-size:10.5px; font-weight:800; color:#7d8fa1; background:#eef2f5; border-radius:999px; padding:2px 9px; }
+.fl-hit.is-prep,.fl-result.is-prep{ opacity:.62; background:#f7f9fb; }
+.fl-result{ padding:13px 10px; }
+.fl-result .fl-hit-logo{ width:48px; height:48px; flex-basis:48px; border-radius:12px; }
+.fl-result .fl-hit-logo img{ max-width:34px; max-height:34px; }
+.fl-result .fl-hit-title{ font-size:16.5px; }
+@media(max-width:620px){
+  .fl-hit,.fl-result{ gap:10px; padding:9px 6px; }
+  .fl-hit-logo{ width:36px; height:36px; flex-basis:36px; }
+  .fl-result .fl-hit-logo{ width:42px; height:42px; flex-basis:42px; }
+  .fl-hit-title{ font-size:14px; }
+  .fl-result .fl-hit-title{ font-size:15px; }
+}
 /* ---- 要点の表（料金・解約・返金。申込み確認ページの表と同じ作法） ---- */
 .fl-facts-wrap{ grid-column:1 / -1; }
 .fl-facts-title{ font-weight:900; font-size:15px; color:var(--fl-navy); margin:26px 0 0; }

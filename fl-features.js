@@ -290,7 +290,7 @@
     var D = window.FL_SEARCH;
     D.companies.forEach(function (c) {
       var hay = [c.name, c.ticker || '', c.sector, c.note, c.desc || '', c.slug].join(' ').toLowerCase();
-      if (hay.indexOf(q) !== -1) hits.push({ kind: '企業', title: c.name + (c.ticker ? '（' + c.ticker + '）' : ''), desc: (c.desc || c.note || '') + (c.hasView ? '' : ' ─ 準備中'), url: 'mock-design/company/' + c.slug + '.html' });
+      if (hay.indexOf(q) !== -1) hits.push({ kind: '企業', title: c.name + (c.ticker ? '（' + c.ticker + '）' : ''), name: c.name, sector: c.sector, sub: (c.note && c.note !== c.sector) ? c.note : '', desc: c.desc || '', logo: c.logo || '', prep: !c.slug, url: c.slug ? 'mock-design/company/' + c.slug + '.html' : '' });
     });
     D.themes.forEach(function (t) {
       if (t.title.toLowerCase().indexOf(q) !== -1) hits.push({ kind: '論点', title: t.title, desc: '今週の論点・アーカイブ', url: t.url });
@@ -310,7 +310,33 @@
     pages.forEach(function (p) {
       if ((p.title + ' ' + p.desc + ' ' + p.keys).toLowerCase().indexOf(q) !== -1) hits.push({ kind: p.kind, title: p.title, desc: p.desc, url: p.url });
     });
+    hits.sort(function (a, b) {
+      var pa = (a.name && a.name.toLowerCase().indexOf(q) === 0) ? 0 : 1;
+      var pb = (b.name && b.name.toLowerCase().indexOf(q) === 0) ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      return (a.kind === '企業' ? 0 : 1) - (b.kind === '企業' ? 0 : 1);
+    });
     return hits.slice(0, 20);
+  }
+  function hitHtml(r, q) {
+    var logo = r.logo
+      ? '<span class="fl-hit-logo"><img src="' + abs(r.logo) + '" alt="" loading="lazy" onerror="this.remove()"></span>'
+      : '<span class="fl-hit-logo fl-hit-mono">' + escapeHtml((r.name || r.title || '?').charAt(0)) + '</span>';
+    var title = escapeHtml(r.title);
+    if (q) {
+      var i = r.title.toLowerCase().indexOf(q.toLowerCase());
+      if (i !== -1) title = escapeHtml(r.title.slice(0, i)) + '<mark>' + escapeHtml(r.title.slice(i, i + q.length)) + '</mark>' + escapeHtml(r.title.slice(i + q.length));
+    }
+    var chips = '';
+    if (r.sector) chips += '<span class="fl-chip">' + escapeHtml(r.sector) + '</span>';
+    if (r.sub) chips += '<span class="fl-hit-sub">' + escapeHtml(r.sub) + '</span>';
+    if (!r.sector) chips += '<span class="fl-chip fl-chip-kind">' + escapeHtml(r.kind) + '</span>';
+    var desc = r.desc ? '<span class="fl-hit-desc">' + escapeHtml(r.desc) + '</span>' : '';
+    var inner = logo + '<span class="fl-hit-main"><span class="fl-hit-title">' + title + '</span>' +
+      '<span class="fl-hit-meta">' + chips + '</span>' + desc + '</span>' +
+      (r.prep ? '<span class="fl-badge-prep">準備中</span>' : '<span class="fl-hit-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>');
+    if (r.prep || !r.url) return '<div class="fl-hit is-prep" aria-disabled="true">' + inner + '</div>';
+    return '<a class="fl-hit" href="' + navHref({ href: r.url }) + '">' + inner + '</a>';
   }
   function openSearch() {
     var ov = $('.fl-search-overlay');
@@ -334,9 +360,7 @@
             hits.innerHTML = '<div style="padding:12px 4px;font-size:14px;color:#5a7185">見つかりませんでした。検索結果ページで近い候補をご覧ください。 <a href="' + navHref({ href: 'mock-design/search.html' }) + '?q=' + encodeURIComponent(input.value) + '" style="color:#0a4d8c;font-weight:800">検索結果ページへ →</a></div>';
             return;
           }
-          hits.innerHTML = res.map(function (r) {
-            return '<a href="' + navHref({ href: r.url }) + '"><small>' + r.kind + '</small>' + escapeHtml(r.title) + '<small>' + escapeHtml(r.desc) + '</small></a>';
-          }).join('');
+          hits.innerHTML = '<div class="fl-hits-count">' + res.length + '件見つかりました</div>' + res.map(function (r) { return hitHtml(r, input.value.trim()); }).join('');
         });
       });
       input.addEventListener('keydown', function (e) {
