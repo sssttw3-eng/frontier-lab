@@ -253,7 +253,7 @@
     var D = window.FL_SEARCH;
     D.companies.forEach(function (c) {
       var hay = [c.name, c.ticker || '', c.sector, c.note, c.desc || '', c.slug].join(' ').toLowerCase();
-      if (hay.indexOf(q) !== -1) hits.push({ kind: '企業', title: c.name + (c.ticker ? '（' + c.ticker + '）' : ''), desc: (c.desc || c.note || '') + (c.hasView ? '' : ' ─ 見解ページはまだありません'), url: 'mock-design/company/' + c.slug + '.html' });
+      if (hay.indexOf(q) !== -1) hits.push({ kind: '企業', title: c.name + (c.ticker ? '（' + c.ticker + '）' : ''), desc: (c.desc || c.note || '') + (c.hasView ? '' : ' ─ 準備中'), url: 'mock-design/company/' + c.slug + '.html' });
     });
     D.themes.forEach(function (t) {
       if (t.title.toLowerCase().indexOf(q) !== -1) hits.push({ kind: '論点', title: t.title, desc: '今週の論点・アーカイブ', url: t.url });

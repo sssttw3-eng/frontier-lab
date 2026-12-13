@@ -49,7 +49,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 <p class="count" id="fl-search-count"></p>
 <div id="fl-search-results"></div>
 <div id="fl-search-empty" style="display:none">
-<div class="fl-empty"><b>該当するものがありませんでした。</b><br>表記ゆれがある場合は、会社名の一部や分野（例：量子、半導体）でお試しください。見解のない会社は、企業一覧で「見解ページはまだありません」と表示されます。<br><a href="company/index.html">企業一覧で探す →</a>　<a href="guide.html">活用ガイドを見る →</a></div>
+<div class="fl-empty"><b>該当するものがありませんでした。</b><br>表記ゆれがある場合は、会社名の一部や分野（例：量子、半導体）でお試しください。見解のない会社は、企業一覧で「準備中」と表示されます。<br><a href="company/index.html">企業一覧で探す →</a>　<a href="guide.html">活用ガイドを見る →</a></div>
 </div>
 </div>
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
@@ -70,7 +70,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
     var D=window.FL_SEARCH||{companies:[],themes:[],decks:[]};
     D.companies.forEach(function(c){
       var hay=[c.name,c.ticker||'',c.sector,c.note,c.desc||'',c.slug].join(' ').toLowerCase();
-      if(hay.indexOf(term)!==-1) hits.push({kind:'企業',title:c.name+(c.ticker?'（'+c.ticker+'）':''),desc:(c.desc||c.note||'')+(c.hasView?'':' ─ 見解ページはまだありません'),url:'company/'+c.slug+'.html'});
+      if(hay.indexOf(term)!==-1) hits.push({kind:'企業',title:c.name+(c.ticker?'（'+c.ticker+'）':''),desc:(c.desc||c.note||'')+(c.hasView?'':' ─ 準備中'),url:'company/'+c.slug+'.html'});
     });
     D.themes.forEach(function(t){
       if(t.title.toLowerCase().indexOf(term)!==-1) hits.push({kind:'論点',title:t.title,desc:'今週の論点・アーカイブ',url:t.url});

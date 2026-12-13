@@ -124,7 +124,7 @@ var d = DATA[slug];
 var app = document.getElementById('app');
 function esc(s){var x=document.createElement('div');x.textContent=s||'';return x.innerHTML;}
 if (!d) {
-  app.innerHTML = '<h1 style="margin-top:48px">この会社の見解ページはまだありません</h1><p class="body" style="margin-top:10px"><a href="../index.html#calendar">決算カレンダーへ戻る</a></p>';
+  app.innerHTML = '<h1 style="margin-top:48px">この会社の見解ページは準備中です</h1><p class="body" style="margin-top:10px"><a href="../index.html#calendar">決算カレンダーへ戻る</a></p>';
 } else {
   document.title = '柏原の見解 ─ ' + d.name + '｜FRONTIER LAB';
   var metaDesc = '柏原の見解 ─ ' + d.name + '。' + (d.next || d.focus || '');
