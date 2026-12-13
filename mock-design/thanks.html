@@ -172,12 +172,25 @@ section.blk h2{font-size:16px}
 <h2>興味のある分野</h2>
 <p>3つまで選んでください。</p>
 <div id="fl-survey" style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:13px">
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ai" style="width:15px;height:15px;accent-color:var(--blue)"> AI半導体</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="bigtech" style="width:15px;height:15px;accent-color:var(--blue)"> ビッグテック</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="semiconductor" style="width:15px;height:15px;accent-color:var(--blue)"> 半導体</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ai-cloud" style="width:15px;height:15px;accent-color:var(--blue)"> AIクラウド</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ai-software" style="width:15px;height:15px;accent-color:var(--blue)"> AI・ソフト</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="optical" style="width:15px;height:15px;accent-color:var(--blue)"> 光通信</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="datacenter" style="width:15px;height:15px;accent-color:var(--blue)"> データセンター</label>
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="quantum" style="width:15px;height:15px;accent-color:var(--blue)"> 量子</label>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="robot" style="width:15px;height:15px;accent-color:var(--blue)"> ロボット</label>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="space" style="width:15px;height:15px;accent-color:var(--blue)"> 宇宙</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="security" style="width:15px;height:15px;accent-color:var(--blue)"> セキュリティ</label>
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="fintech" style="width:15px;height:15px;accent-color:var(--blue)"> フィンテック</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="crypto" style="width:15px;height:15px;accent-color:var(--blue)"> 暗号資産</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="payments" style="width:15px;height:15px;accent-color:var(--blue)"> 決済</label>
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ev" style="width:15px;height:15px;accent-color:var(--blue)"> EV・自動運転</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="robot" style="width:15px;height:15px;accent-color:var(--blue)"> ロボット</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="industrial" style="width:15px;height:15px;accent-color:var(--blue)"> 産業機械</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="medical" style="width:15px;height:15px;accent-color:var(--blue)"> 医療</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="energy" style="width:15px;height:15px;accent-color:var(--blue)"> エネルギー</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="defense" style="width:15px;height:15px;accent-color:var(--blue)"> 防衛</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="space" style="width:15px;height:15px;accent-color:var(--blue)"> 宇宙</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="other" style="width:15px;height:15px;accent-color:var(--blue)"> その他</label>
 </div>
 <p style="margin-top:10px"><button class="btn" type="button" id="fl-survey-btn">回答を送信する</button></p>
 <div id="fl-survey-result" style="margin-top:8px"></div>
@@ -185,12 +198,25 @@ section.blk h2{font-size:16px}
 <script>
 (function(){
   var MAP = {
-    ai: 'AI半導体',
+    bigtech: 'ビッグテック',
+    semiconductor: '半導体',
+    ai-cloud: 'AIクラウド',
+    ai-software: 'AI・ソフト',
+    optical: '光通信',
+    datacenter: 'データセンター',
     quantum: '量子',
-    robot: 'ロボット',
-    space: '宇宙',
+    security: 'セキュリティ',
     fintech: 'フィンテック',
-    ev: 'EV・自動運転'
+    crypto: '暗号資産',
+    payments: '決済',
+    ev: 'EV・自動運転',
+    robot: 'ロボット',
+    industrial: '産業機械',
+    medical: '医療',
+    energy: 'エネルギー',
+    defense: '防衛',
+    space: '宇宙',
+    other: 'その他'
   };
   var boxes = document.querySelectorAll('#fl-survey input[type="checkbox"]');
   var btn = document.getElementById('fl-survey-btn');
@@ -198,7 +224,7 @@ section.blk h2{font-size:16px}
   var saved = [];
   try { saved = JSON.parse(localStorage.getItem('fl-survey') || '[]'); } catch (e) { saved = []; }
   boxes.forEach(function (cb) {
-    if (saved.indexOf(MAP[cb.value]) !== -1) cb.checked = true;
+    if (saved.indexOf(MAP[cb.value]) !== -1 || (cb.value === 'semiconductor' && saved.indexOf('AI半導体') !== -1)) cb.checked = true;
     cb.addEventListener('change', function () {
       var checked = document.querySelectorAll('#fl-survey input[type="checkbox"]:checked');
       if (checked.length > 3) { cb.checked = false; return; }
