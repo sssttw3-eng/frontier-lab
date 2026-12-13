@@ -128,18 +128,20 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 .fl-spot-on .themes{
   display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch; scrollbar-width:none; background:none; border:none;
-  padding-bottom:6px;
 }
 .fl-spot-on .themes::-webkit-scrollbar{ display:none; }
+/* カード幅は表示領域に2枚ちょうど収まる幅（隙間16pxを引いた半分）にし、
+   2枚目の文字が途中で切れないようにする（2026-12-13）。影は付けない。 */
 .fl-spot-on .theme{
-  flex:0 0 min(560px,88%); scroll-snap-align:start;
+  flex:0 0 calc((100% - 17px) / 2); scroll-snap-align:start;
+  box-sizing:border-box; min-width:0;
   border:1px solid var(--fl-line); border-radius:16px;
+  box-shadow:none;
 }
-/* 枠と影は全カード共通（枠1px・淡色 #dfe8ef、柔らかい影）で、
-   ヒーロー／開いたカードなど状態によって見た目を変えない
-   （以前はヒーローと開いたカードだけに影が付き、1枚目だけ影がある
-     不揃いな見た目になっていたため、全カードに同じ影を付けた）。 */
-.fl-spot-on .theme{ box-shadow:0 10px 30px rgba(13,34,54,.08); }
+.fl-spot-on .theme .tin{ min-width:0; }
+@media(max-width:820px){
+  .fl-spot-on .theme{ flex-basis:88%; }
+}
 .fl-spot-ctl{ display:flex; align-items:center; gap:10px; margin-top:14px; }
 .fl-spot-ctl button{
   border:1.5px solid var(--fl-line); background:#fff; border-radius:999px;
