@@ -68,9 +68,7 @@
     if (href.charAt(0) === '#') return href;
     try { return new URL(href, 'http://x' + pageDir()).pathname; } catch (e) { return href; }
   }
-  // ナビ統一の対象外ページは現在なし。注目企業マップ（map.html）は、ページ固有の
-  // ビュー切替ボタンがヘッダーの外（2段目のバー）へ移ったため、2026-12-08から
-  // 他のページと同じく標準ヘッダーの対象に含める。
+  // ナビ統一の対象外ページは現在なし。
   function navFullSkip() { return false; }
   // 置き換えず、各ページ固有の静的ナビだけを使うページ：公開側の参加申込み
   // （非会員向けトップ。紹介LPは2026-11-30に廃止し、参加申込みへ一本化）。
@@ -235,7 +233,6 @@
   // スマホでは移動を下部タブバーに一本化し、上部ヘッダーはブランド表示だけにする
   // （CSS側の @media(max-width:820px) と対になる目印を body に付ける）。
   // 対象外：参加申込み（ヘッダー内に申込みCTAボタンを含む公開側ページ）。
-  // map.html はビュー切替ボタンがヘッダーの外へ移ったため対象に含める（2026-12-08）。
   function brandOnlyMobile() {
     if (navFullSkip() || navAppendOnly()) return;
     document.body.classList.add('fl-brandonly');
@@ -302,7 +299,7 @@
       { kind: 'ページ', title: '参加申込み ─ 非会員向けトップ', desc: '料金・無料サンプル・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 無料 サンプル join 参加' },
       { kind: 'ページ', title: '会員募集 ─ 料金と申込み', desc: '料金・得られるもの・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 募集' },
       { kind: 'ページ', title: '活用ガイド', desc: '入会後の5ステップ', url: 'mock-design/guide.html', keys: 'ガイド 使い方 初回' },
-      { kind: 'ページ', title: '注目企業', desc: '6社を切り替えて読む企業理解コンテンツ', url: 'map.html', keys: 'マップ 注目企業 6社' },
+      { kind: 'ページ', title: '注目企業', desc: '注目企業の一覧', url: 'mock-design/company/', keys: '注目企業 企業一覧 6社' },
       { kind: 'ページ', title: '資料保管庫', desc: '決算速報・講座動画', url: 'mock-design/archive.html', keys: '保管庫 動画 講座' },
       { kind: 'ページ', title: 'My Page', desc: 'プラン・深掘り企業・あとで読む', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
       { kind: 'ページ', title: '法務情報', desc: '特商法・利用規約・プライバシー・免責', url: 'mock-design/legal.html', keys: '法務 特商法 規約 免責 解約 返金' }

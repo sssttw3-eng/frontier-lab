@@ -1,5 +1,5 @@
 /* angles.js : 「01 お金の流れ」の先頭に出す帯（見立て＋いまの論点3つ）。データは angles.json。
-   置き場所は map.html の #angles-band（タブの直後）。01 のときだけ表示し、論点3つは <details> にたたむ。
+   旧・企業理解マップ用（現在は未使用）。01 のときだけ表示し、論点3つは <details> にたたむ。
    論点1つ＝1枚：上にビジュアル（sheetVisual：atlas.js）、下に見出し・言い切り・根拠の数字・発言・決算資料の場所・出典と時点。
    講師モード（body.presenting）ではビジュアルと見出しだけを残す（atlas.css）。既存の setCompany を包むだけで、既存処理は変えない。 */
 (function(){
