@@ -276,7 +276,19 @@ section.blk{padding-top:36px}
 .mapcell{min-height:88px;box-sizing:border-box;align-content:center}
 @media(max-width:820px){.mapcell{min-height:62px}}
 </style>
-</head>
+<style>/* 注目企業カード2行統一と準備中表示（2026-12-13）: 1行目=社名、2行目=分類。準備中はグレー＋右上の小さい目印 */
+.mapcell{position:relative}
+.mapcell .tf{flex:1 1 100%;margin-left:0;padding-left:40px;box-sizing:border-box;justify-content:flex-start}
+.mapcell>.tg{margin-left:40px}
+.mapcell .tf .mf{margin-left:0;overflow:hidden;text-overflow:ellipsis}
+div.mapcell{background:#f1f4f7;padding-right:54px}
+div.mapcell .mn{color:#7c8a97}
+div.mapcell .mlogo{filter:grayscale(1);opacity:.55}
+div.mapcell .tg{color:#8a97a3;border-color:#d5dde4;background:transparent}
+div.mapcell .mf{color:#93a1ad}
+div.mapcell::after{content:"準備中";position:absolute;top:7px;right:8px;font-size:9px;font-weight:700;letter-spacing:.08em;color:#8a97a3;border:1px solid #d5dde4;border-radius:999px;padding:1px 6px;background:#e9eef2;line-height:1.5}
+@media(max-width:820px){.mapcell .tf{padding-left:28px}.mapcell>.tg{margin-left:28px}div.mapcell{padding-right:46px}div.mapcell::after{top:5px;right:5px;font-size:8px;padding:0 5px}}
+</style></head>
 <body>
 <div class="hero">
 <img class="bg" src="https://images-assets.nasa.gov/image/iss074e0494675/iss074e0494675~orig.jpg" alt="">
