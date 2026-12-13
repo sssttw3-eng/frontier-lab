@@ -73,6 +73,17 @@ td{border-top:none;padding-top:3px;padding-bottom:13px}
 tr{margin-bottom:10px}
 .steps span{font-size:11px;padding:8px 2px}
 }
+
+.fltest-note{background:#fff7e6;border:1px solid #ecd9a8;color:#6b5410;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;margin:18px 0}
+.fltest-card{background:#fff;border:1px solid #e3ebf2;border-radius:16px;padding:18px;margin:14px 0}
+.fltest-card h2{font-size:16px;margin:0 0 12px}
+.fltest-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #eef3f7;font-size:13.5px}
+.fltest-row:last-child{border-bottom:none}
+.fltest-field{margin:12px 0}
+.fltest-field label{display:block;font-size:12px;font-weight:800;color:#54687e;margin-bottom:6px}
+.fltest-field input{width:100%;box-sizing:border-box;border:1px solid #d7e3ee;border-radius:10px;padding:11px 12px;font-size:14px;background:#f7fafc;color:#8ba3b8}
+.fltest-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 <style>
@@ -159,6 +170,36 @@ section.blk h2{font-size:16px}
 <p class="note">Stripeの画面に移ります。カード登録が終わるまで申込みは確定しません。</p>
 </div>
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
+
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('fltest') !== 'step3') return;
+  var steps=document.querySelectorAll('.steps span');
+  steps.forEach(function(el,i){ el.classList.toggle('on', i===2); });
+  var h1=document.querySelector('h1'); if(h1) h1.textContent='決済（テスト表示）';
+  document.title='決済（テスト表示） ─ FRONTIER LAB';
+  ['table','.backlink','.charge','.agree','[data-fl-error]','[data-fl-pay]','.note'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el){ el.style.display='none'; });
+  });
+  var wrap=document.querySelector('.wrap');
+  var div=document.createElement('div');
+  div.innerHTML =
+    '<div class="fltest-note"><strong>テスト表示です。</strong>3. 決済の画面イメージを確認するための表示で、実際の決済・申込みはできません（受付準備中）。</div>'
+    + '<div class="fltest-card"><h2>お支払い内容</h2>'
+    + '<div class="fltest-row"><span>プラン</span><strong>個人プラン</strong></div>'
+    + '<div class="fltest-row"><span>月額</span><strong>2,980円（税込）</strong></div>'
+    + '<div class="fltest-row"><span>初回請求</span><strong>2027年2月1日</strong></div>'
+    + '<div class="fltest-row"><span>本日のお支払い</span><strong>0円</strong></div></div>'
+    + '<div class="fltest-card"><h2>カード情報（ダミー）</h2>'
+    + '<div class="fltest-field"><label>カード番号</label><input value="4242 4242 4242 4242" disabled></div>'
+    + '<div class="fltest-grid"><div class="fltest-field"><label>有効期限</label><input value="12 / 34" disabled></div>'
+    + '<div class="fltest-field"><label>セキュリティコード</label><input value="123" disabled></div></div>'
+    + '<div class="fltest-field"><label>カード名義</label><input value="TEST USER" disabled></div></div>'
+    + '<button class="btn" disabled>決済する（テスト表示のため押せません）</button>'
+    + '<p class="note">本番ではStripeの決済画面に移ります。現在は受付準備中のため、決済はできません。</p>';
+  wrap.appendChild(div);
+})();
+</script>
 <script src="../join/config.js"></script><script src="../join/flow.js" defer></script>
 <!-- fl-analytics: mode=prod page=confirm id=G-2F0RM27PMP -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
