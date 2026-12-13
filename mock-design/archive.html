@@ -258,6 +258,18 @@ h2.sec{font-size:19px;margin:24px 0 4px}
 .areas .area .ac{grid-column:2;grid-row:1;justify-content:flex-end;margin-top:0;white-space:nowrap}
 .areas .area .am{grid-column:1/-1;grid-row:2;min-width:0}
 }
+
+/* 領域動画ぼかしプレビュー（9個目以降） */
+.fl-vmore{position:relative}
+.fl-vmore-clip{overflow:hidden;transition:height .45s ease}
+.fl-vmore .vcard.fl-vmore-extra{transition:filter .45s ease}
+.fl-vmore.is-collapsed .vcard.fl-vmore-extra{filter:blur(7px);pointer-events:none;user-select:none}
+.fl-vmore-veil{position:absolute;left:0;right:0;bottom:0;z-index:1;cursor:pointer;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.35) 45%,rgba(255,255,255,.8));transition:opacity .35s ease}
+.fl-vmore-btn{position:absolute;left:50%;z-index:2;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;background:#0d2236;color:#fff;border:0;border-radius:999px;padding:13px 30px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(13,34,54,.28);transition:opacity .35s ease;white-space:nowrap}
+.fl-vmore-btn svg{width:16px;height:16px}
+.fl-vmore-btn:hover{background:#0a4d8c}
+@media (max-width:820px){.fl-vmore-btn{padding:11px 24px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fl-vmore-clip,.fl-vmore .vcard.fl-vmore-extra,.fl-vmore-veil,.fl-vmore-btn{transition:none}}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 </head><body>
@@ -550,6 +562,75 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   if(initial&&(openSectionOf(initial)||initial.id==='areas'||initial.id==='lectures')){
     initial.scrollIntoView({behavior:'auto'});
   }
+})();
+</script>
+
+<script>
+/* 領域解説動画：最大8個を表示し、それ以降はぼかし＋「残りの動画も見る」 */
+(function(){
+  var SHOW=8,PREVIEW_ROWS=2;
+  document.querySelectorAll('.vgrid.dense').forEach(function(grid){
+    var cards=Array.prototype.filter.call(grid.children,function(c){return c.classList&&c.classList.contains('vcard');});
+    if(cards.length<=SHOW)return;
+    var wrap=document.createElement('div');
+    wrap.className='fl-vmore is-collapsed';
+    var clip=document.createElement('div');
+    clip.className='fl-vmore-clip';
+    grid.parentNode.insertBefore(wrap,grid);
+    wrap.appendChild(clip);
+    clip.appendChild(grid);
+    cards.slice(SHOW).forEach(function(c){c.classList.add('fl-vmore-extra');});
+    var veil=document.createElement('div');
+    veil.className='fl-vmore-veil';
+    veil.setAttribute('aria-hidden','true');
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='fl-vmore-btn';
+    btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='残りの動画も見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+    wrap.appendChild(veil);
+    wrap.appendChild(btn);
+    var expanded=false;
+    function layout(){
+      if(expanded)return;
+      var clipRect=clip.getBoundingClientRect();
+      if(!clipRect.width)return;
+      var cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length||1;
+      var gap=parseFloat(getComputedStyle(grid).rowGap)||13;
+      var visibleBottom=cards[SHOW].getBoundingClientRect().top-clipRect.top-gap;
+      var endIdx=SHOW+cols*PREVIEW_ROWS;
+      var h;
+      if(endIdx<cards.length){
+        h=cards[endIdx].getBoundingClientRect().top-clipRect.top-gap;
+      }else{
+        h=grid.getBoundingClientRect().bottom-clipRect.top;
+      }
+      clip.style.height=h+'px';
+      veil.style.height=Math.max(0,h-visibleBottom)+'px';
+      btn.style.top=(visibleBottom+Math.max(0,h-visibleBottom)/2)+'px';
+    }
+    function expand(){
+      if(expanded)return;
+      expanded=true;
+      btn.setAttribute('aria-expanded','true');
+      var full=grid.getBoundingClientRect().bottom-clip.getBoundingClientRect().top;
+      clip.style.height=full+'px';
+      wrap.classList.remove('is-collapsed');
+      veil.style.opacity='0';veil.style.pointerEvents='none';
+      btn.style.opacity='0';btn.style.pointerEvents='none';
+      setTimeout(function(){
+        clip.style.height='auto';
+        if(veil.parentNode)veil.parentNode.removeChild(veil);
+        if(btn.parentNode)btn.parentNode.removeChild(btn);
+      },500);
+    }
+    btn.addEventListener('click',expand);
+    veil.addEventListener('click',expand);
+    layout();
+    window.addEventListener('load',layout);
+    window.addEventListener('resize',layout);
+    if(window.ResizeObserver)new ResizeObserver(layout).observe(grid);
+  });
 })();
 </script>
 </body></html>

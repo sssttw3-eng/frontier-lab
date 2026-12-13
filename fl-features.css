@@ -450,3 +450,6 @@ body.fl-coacc-on .fl-coacc-panel > .ecorow:last-of-type{ border-bottom:1px solid
   body.fl-coacc-on .fl-coacc-panel{ display:contents !important; }
   body.fl-coacc-on .fl-coacc-chev{ display:none !important; }
 }
+
+/* 見解ありバッジは廃止。キャッシュされた旧HTMLが生成しても表示しない */
+.fl-badge-view{display:none!important}
