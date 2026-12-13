@@ -173,12 +173,56 @@ html:not([data-fl-state="member"]) .mp-member-only{display:none!important}
 html[data-fl-state="member"] .mp-guest-only{display:none!important}
 .mp-guest-card p{margin:0 0 8px}
 .mp-guest-card p:last-child{margin-bottom:0}
+
+/* My Page redesign 2026-12-13: unified, compact, refined */
+body{background:#f7fafc}
+.wrap{max-width:960px;padding:0 24px}
+.mp-head{padding:34px 0 4px}
+.mp-eyebrow{font-size:11px;font-weight:900;letter-spacing:.22em;color:#0067b9}
+h1{margin:6px 0 6px;font-size:28px;letter-spacing:.02em}
+.intro{font-size:13px;line-height:1.8;max-width:680px}
+h2.sec{font-size:17px;margin:30px 0 0;display:flex;align-items:baseline;gap:10px}
+h2.sec::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px)}
+.card{background:#fff;border:1px solid #e3ebf2;border-radius:12px;padding:16px 18px;margin-top:10px;box-shadow:0 1px 2px rgba(13,34,54,.03)}
+.card p{font-size:13px;line-height:1.8}
+.mp-guest-card{border-color:#cfe0ee;background:#f2f8fc}
+.invlist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.invlist .irow{padding:9px 0;border-top:1px solid #edf2f6}
+.invlist .irow:nth-child(-n+2){border-top:none}
+.invlist .ic{width:30px;height:30px;border-radius:9px;background:#eef5fa}
+.invlist .ic svg{width:17px;height:17px}
+.invlist .name{font-size:13.5px}
+.invlist .name a{display:flex;align-items:center;gap:6px}
+.invlist .name a::after{content:"›";color:#9db4c6;font-weight:700}
+.mp-plan{display:grid;grid-template-columns:220px 1fr;gap:0;padding:0;overflow:hidden}
+.mp-plan-main{background:var(--navy);color:#fff;padding:18px 20px}
+.mp-plan-main .plan-name{font-size:12px;font-weight:900;letter-spacing:.12em;color:#bcd6ea}
+.mp-plan-main .big{color:#fff;font-size:24px;margin-top:8px;line-height:1.3}
+.mp-plan-main .big small{color:#bcd6ea}
+.mp-plan-main .plan-state{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:#d9ecfa;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px}
+.mp-plan-detail{padding:14px 18px}
+.mp-plan-detail .fl-facts{margin:0}
+.mp-note{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--sub);line-height:1.75}
+.mp-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.mp-two h2.sec{margin-top:30px}
+h2.sec.mplist-sec{font-size:17px}
+.card.mplist-card{padding:14px 16px}
+.fl-facts th{color:var(--sub);font-weight:800}
+footer.site{margin-top:44px;background:#fff}
+@media(max-width:720px){
+.wrap{padding:0 16px}.mp-head{padding-top:24px}h1{font-size:23px}
+.invlist{grid-template-columns:1fr}.invlist .irow:nth-child(2){border-top:1px solid #edf2f6}
+.mp-plan{grid-template-columns:1fr}.mp-plan-main{padding:14px 16px}.mp-plan-main .big{font-size:21px;margin-top:4px}
+.mp-two{grid-template-columns:1fr;gap:0}
+h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
+}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div></header>
 <div class="wrap">
-<h1>My Page</h1>
+<div class="mp-head"><div class="mp-eyebrow">MY PAGE</div><h1>My Page</h1>
 <p class="intro mp-member-only">契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、解約の手続きができます。</p>
 <p class="intro mp-guest-only">深掘り企業・あとで読むの一覧を確認できます。プランや支払い履歴は、ログイン後に表示されます。</p>
+</div>
 <div class="card mp-guest-card mp-guest-only">
 <p><b style="color:var(--navy)">未ログインです</b></p>
 <p>この端末では、契約中のプランは確認できません。会員の方で表示されない場合は、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へご連絡ください。</p>
@@ -197,25 +241,20 @@ html[data-fl-state="member"] .mp-guest-only{display:none!important}
 </div>
 </div>
 
-<h2 class="sec mp-member-only">プラン</h2>
-<div class="card mp-member-only">
-<p><b style="color:var(--navy)">個人プラン</b></p>
-<p class="big">月額2,980円 <small>（税込）</small></p>
+<h2 class="sec mp-member-only">プランと支払い</h2>
+<div class="card mp-plan mp-member-only">
+<div class="mp-plan-main"><div class="plan-name">個人プラン</div><p class="big">月額2,980円 <small>（税込）</small></p><span class="plan-state">契約中</span></div>
+<div class="mp-plan-detail">
 <table class="fl-facts plan">
 <tr><th>初回請求</th><td>2027年2月1日。1月31日までの入会は無料です。</td></tr>
-<tr><th>改定</th><td class="nw">2027年4月以降に月額5,000円へ。お知らせの日から30日以上あとの最初の更新日から適用します。</td></tr>
+<tr><th>改定</th><td>2027年4月以降に月額5,000円へ。お知らせの日から30日以上あとの最初の更新日から適用します。</td></tr>
 <tr><th>管理</th><td><span data-fl-portal-live><a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で、次回更新日とカード情報を確認できます。</span><span data-fl-portal-preparing>契約の管理ページは準備中です。次回更新日やカード情報の確認は、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へご連絡ください。</span></td></tr>
 </table>
+<p class="mp-note"><span data-fl-portal-live>支払い履歴は<a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で確認できます。</span><span data-fl-portal-preparing>支払い履歴の表示は準備中です。</span>請求について分からないことがあれば、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へご連絡ください。</p>
+</div>
 </div>
 
-<h2 class="sec mp-member-only">支払い履歴</h2>
-<div class="card mp-member-only">
-<p data-fl-portal-live>支払い履歴は<a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で確認できます。</p>
-<p data-fl-portal-preparing>支払い履歴の表示は準備中です。確認が必要な場合は、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へご連絡ください。</p>
-<p>請求について分からないことがあれば、申込みのメールアドレスを添えて frontierlab.jp@gmail.com へご連絡ください。</p>
-</div>
-
-<h2 class="sec mplist-sec">深掘り企業</h2>
+<div class="mp-two"><div><h2 class="sec mplist-sec">深掘り企業</h2>
 <div class="card mplist-card">
 <p>「深掘りに追加」で登録した会社が並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
 <ul class="mplist" id="fl-follow-list"></ul>
@@ -227,7 +266,7 @@ html[data-fl-state="member"] .mp-guest-only{display:none!important}
 </div>
 </div>
 
-<h2 class="sec mplist-sec">あとで読む</h2>
+</div><div><h2 class="sec mplist-sec">あとで読む</h2>
 <div class="card mplist-card">
 <p>「あとで読む」で保存したものが並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
 <ul class="mplist" id="fl-later-list"></ul>
@@ -241,6 +280,7 @@ html[data-fl-state="member"] .mp-guest-only{display:none!important}
 </div>
 </div>
 
+</div></div>
 <h2 class="sec">初回アンケートの結果</h2>
 <div class="card">
 <p id="fl-survey-result">まだアンケートに回答していません。申込み完了ページで、興味のある分野を3つまで選べます。</p>
