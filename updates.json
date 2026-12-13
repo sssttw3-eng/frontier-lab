@@ -3,6 +3,12 @@
  "items": [
   {
    "date": "2026-12-13",
+   "kind": "注目企業",
+   "text": "Anthropicの企業ページを追加しました",
+   "href": "mock-design/company/anthropic.html"
+  },
+  {
+   "date": "2026-12-13",
    "type": "theme",
    "text": "今週の論点を更新しました",
    "href": "mock-design/themes-archive.html"
