@@ -264,7 +264,7 @@ h2.sec{font-size:19px;margin:24px 0 4px}
 .fl-vmore-clip{overflow:hidden;transition:height .45s ease}
 .fl-vmore .vcard.fl-vmore-extra{transition:filter .45s ease}<!-- qa:ok 動画の実際のタイトル（引用）／準備中→配信予定日はMuseへ申し送り済み・日付未定 -->
 .fl-vmore.is-collapsed .vcard.fl-vmore-extra{filter:blur(7px);pointer-events:none;user-select:none}<!-- qa:ok 動画の実際のタイトル（引用）／準備中→配信予定日はMuseへ申し送り済み・日付未定 -->
-.fl-vmore-veil{position:absolute;left:0;right:0;bottom:0;z-index:1;cursor:pointer;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.35) 45%,rgba(255,255,255,.8));transition:opacity .35s ease}
+.fl-vmore-veil{position:absolute;left:0;right:0;z-index:1;cursor:pointer;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.35) 45%,rgba(255,255,255,.8));transition:opacity .35s ease}
 .fl-vmore-btn{position:absolute;left:50%;z-index:2;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;background:#0d2236;color:#fff;border:0;border-radius:999px;padding:13px 30px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(13,34,54,.28);transition:opacity .35s ease;white-space:nowrap}
 .fl-vmore-btn svg{width:16px;height:16px}
 .fl-vmore-btn:hover{background:#0a4d8c}
@@ -621,9 +621,13 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
       }else{
         h=grid.getBoundingClientRect().bottom-clipRect.top;
       }
+      var btnH=btn.offsetHeight||48;
+      var preview=Math.max(h-visibleBottom,btnH+28);
+      h=visibleBottom+preview;
       clip.style.height=h+'px';
-      veil.style.height=Math.max(0,h-visibleBottom)+'px';
-      btn.style.top=(visibleBottom+Math.max(0,h-visibleBottom)/2)+'px';
+      veil.style.top=visibleBottom+'px';
+      veil.style.height=preview+'px';
+      btn.style.top=Math.max(visibleBottom+btnH/2+8,visibleBottom+preview/2)+'px';
     }
     function expand(){
       if(expanded)return;
@@ -645,7 +649,10 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     layout();
     window.addEventListener('load',layout);
     window.addEventListener('resize',layout);
-    if(window.ResizeObserver)new ResizeObserver(layout).observe(grid);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+    grid.querySelectorAll('img').forEach(function(im){if(!im.complete)im.addEventListener('load',layout);});
+    document.addEventListener('click',function(){setTimeout(layout,60);setTimeout(layout,500);});
+    if(window.ResizeObserver){var ro=new ResizeObserver(layout);ro.observe(grid);ro.observe(wrap);}
   });
 })();
 </script>
