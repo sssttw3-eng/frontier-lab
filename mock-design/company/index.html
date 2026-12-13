@@ -125,7 +125,7 @@ a.mapcell:hover{background:var(--sky)}
 @media(max-width:900px){.mapgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.mapcell .tf{margin-left:0;gap:4px}.mapcell .tf .mf{margin-left:0;text-align:left;width:auto;white-space:nowrap;padding-left:0;font-size:9px}.mapcell>.mf{margin-left:0;text-align:left;width:100%;white-space:normal;padding-left:28px}}
 @media(max-width:820px){.mapgrid{grid-template-columns:repeat(3,1fr)}.mapcell{padding:9px 8px;gap:6px;row-gap:3px}.mlogo{width:22px;height:22px;border-radius:6px}.mlogo .mono{font-size:11px}.mapcell .mn{font-size:11.5px}.mapcell .tg{font-size:9.5px;padding:1px 5px}.mapcell .mf{font-size:9.5px}}
-</style><link rel="stylesheet" href="../../fl-features.css?v=20261213">
+</style><link rel="stylesheet" href="../../fl-features.css?v=20261213-star2">
 
 <style id="fl-six">
 /* === FRONTIER LAB 6社特集ゾーン (2026-11-30) === */
@@ -312,7 +312,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   }, true);
 })();
 </script>
-<script src="../../fl-features.js?v=20261213" defer></script>
+<script src="../../fl-features.js?v=20261213-star2" defer></script>
 <style>
 /* 残りの会社：非会員は領域タイトルを全て表示し、企業グリッドだけぼかす。会員はぼかしなしで全社表示 */
 .fl-more{margin-top:0;position:relative}
@@ -452,7 +452,14 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     var href=c.getAttribute('href')||'';
     var slug=href.replace(/\.html$/,'');
     if(DEEP6.indexOf(slug)>=0){
-      var t=document.createElement('span');t.className='fl-star-badge';t.title='6社特集';t.setAttribute('aria-label','6社特集');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';c.classList.add('fl-has-star');c.appendChild(t);
+      if(c.querySelector('.fl-star-badge'))return;
+      var t=document.createElement('span');t.className='fl-star-badge';t.title='6社特集';t.setAttribute('aria-label','6社特集');
+      /* 企業名の右上に付ける。共有CSSのキャッシュに左右されないよう配置はインラインで確定させる */
+      t.style.cssText='position:relative;top:-.45em;right:auto;display:inline-flex;align-items:center;flex:none;margin-left:3px;pointer-events:none;line-height:0';
+      t.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="display:block;fill:#e3a008"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
+      c.classList.add('fl-has-star');
+      var nm=c.querySelector('.mn');
+      if(nm){nm.appendChild(t);}else{c.appendChild(t);}
     }
   });
   var q=document.getElementById('fl-company-q');
