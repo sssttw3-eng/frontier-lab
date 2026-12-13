@@ -88,7 +88,15 @@ a.fl-login-status.is-guest:hover{ border-color:var(--fl-blue); color:var(--fl-bl
      状態が未確定でバッジが見えていない間は、従来どおりナビごと隠れる。 */
   body.fl-brandonly header nav:has(> .fl-login-status.is-visible),
   body.fl-brandonly .topbar nav:has(> .fl-login-status.is-visible){
-    display:flex !important; align-items:center; gap:0; margin-left:auto;
+    display:flex !important; align-items:center; justify-content:flex-end;
+    gap:0; margin-left:auto; width:auto;
+  }
+  /* トップのヒーローヘッダーはスマホで nav が幅100%・左寄せ指定のため、
+     バッジがロゴ下の左側に出ていた（2026-12-13）。他ページと同じく
+     ロゴと同じ行の右端に出す。スクロール固定はしない。 */
+  body.fl-brandonly .hero header{ flex-wrap:nowrap; }
+  body.fl-brandonly .hero header nav:has(> .fl-login-status.is-visible){
+    flex:none; margin-left:auto;
   }
   body.fl-brandonly header nav:has(> .fl-login-status.is-visible) > :not(.fl-login-status),
   body.fl-brandonly .topbar nav:has(> .fl-login-status.is-visible) > :not(.fl-login-status){
