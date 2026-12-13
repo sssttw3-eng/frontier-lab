@@ -511,3 +511,23 @@ body.fl-coacc-on .fl-coacc-panel > .ecorow:last-of-type{ border-bottom:1px solid
   footer .flinks{gap:8px 16px;padding:0 18px;font-size:11.5px}
   footer .flinks a{white-space:nowrap}
 }
+
+/* ---- 論点の「いいね」「保存」ボタン（2026-12-13） ---- */
+.fl-theme-actions{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.fl-theme-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1.5px solid var(--fl-blue); background:#fff; color:var(--fl-blue);
+  border-radius:999px; font-family:inherit; font-weight:800; font-size:12.5px;
+  padding:6px 14px; cursor:pointer; line-height:1.4;
+}
+.fl-theme-btn .fl-ic{ display:inline-flex; }
+.fl-theme-btn .fl-ic svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
+.fl-theme-btn.on{ background:var(--fl-blue); color:#fff; }
+.fl-theme-btn.on .fl-ic svg{ fill:currentColor; }
+.fl-theme-actions-art{ margin-top:16px; }
+.fl-theme-actions-end{ margin-top:36px; }
+@media(max-width:620px){
+  .fl-theme-actions{ margin-top:9px; }
+  .fl-theme-btn{ font-size:12px; padding:5px 12px; }
+  .fl-theme-btn .fl-ic svg{ width:14px; height:14px; }
+}

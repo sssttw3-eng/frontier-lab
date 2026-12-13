@@ -493,6 +493,7 @@
         if (i === -1) { l.push(slug); btn.classList.add('on'); setBtnLabel(btn, '深掘り中'); }
         else { l.splice(i, 1); btn.classList.remove('on'); setBtnLabel(btn, '深掘りに追加'); }
         store('fl-follow', l);
+        logAction('follow', slug, i === -1);
       });
     });
     $all('[data-fl-later]').forEach(function (btn) {
@@ -512,11 +513,100 @@
           btn.classList.remove('on'); setBtnLabel(btn, 'あとで読む');
         }
         store('fl-later', l);
+        logAction('save', id, i === -1);
       });
     });
     $all('[data-fl-print]').forEach(function (btn) {
       btn.addEventListener('click', function () { window.print(); });
     });
+  }
+
+
+  /* ============ 5.1 論点の「いいね」「保存（あとで読む）」 ============
+     保存は既存の fl-later（My Page「あとで読む」）に、いいねは fl-likes に入れる。
+     どちらも {id,title,url} 形式（id=記事ファイル名、url=My Page基準の相対パス）。
+     現状はこのブラウザの localStorage のみで、管理者側の集計はできない。
+     登録まわり（Cloudflare Worker）稼働後は、logAction の記録をアカウントに
+     紐づけて送り、件数を集計できるようにする（設計メモ参照）。 */
+  function logAction(type, id, on) {
+    var log = read('fl-action-log', []);
+    log.push({ type: type, id: id, on: !!on, ts: Date.now() });
+    if (log.length > 500) log = log.slice(log.length - 500);
+    store('fl-action-log', log);
+  }
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9C1.3 7.9 3.4 4.5 6.8 4.5c2 0 3.9 1.1 5.2 2.9 1.3-1.8 3.2-2.9 5.2-2.9 3.4 0 5.5 3.4 4.1 7-1.8 4.4-9.3 9-9.3 9z"/></svg>';
+  var BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9a1 1 0 0 1 1 1v14.5l-5.5-4-5.5 4V5a1 1 0 0 1 1-1z"/></svg>';
+  function themeActionBar(item) {
+    var bar = document.createElement('div');
+    bar.className = 'fl-theme-actions';
+    function makeBtn(kind, icon, label, onLabel) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fl-theme-btn fl-' + kind + '-btn';
+      b.setAttribute('data-fl-theme-' + kind, item.id);
+      b.innerHTML = '<span class="fl-ic" aria-hidden="true">' + icon + '</span><span class="fl-btn-label">' + label + '</span>';
+      function paint() {
+        var list = read(kind === 'like' ? 'fl-likes' : 'fl-later', []);
+        var has = list.some(function (x) { return x.id === item.id; });
+        b.classList.toggle('on', has);
+        b.setAttribute('aria-pressed', has ? 'true' : 'false');
+        setBtnLabel(b, has ? onLabel : label);
+      }
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var key = kind === 'like' ? 'fl-likes' : 'fl-later';
+        var l = read(key, []);
+        var i = -1;
+        l.forEach(function (x, n) { if (x.id === item.id) i = n; });
+        if (i === -1) l.push({ id: item.id, title: item.title, url: item.url, ts: Date.now() });
+        else l.splice(i, 1);
+        store(key, l);
+        logAction(kind === 'like' ? 'like' : 'save', item.id, i === -1);
+        $all('[data-fl-theme-' + kind + '="' + item.id + '"]').forEach(function (other) {
+          other.classList.toggle('on', i === -1);
+          other.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+          setBtnLabel(other, i === -1 ? onLabel : label);
+        });
+      });
+      paint();
+      return b;
+    }
+    bar.appendChild(makeBtn('like', HEART, 'いいね', 'いいね済み'));
+    bar.appendChild(makeBtn('save', BOOKMARK, '保存', '保存済み'));
+    return bar;
+  }
+  function themeItemFromHref(href, title) {
+    var file = String(href || '').split('/').pop().split(/[?#]/)[0];
+    if (!/^theme-[^\/]+\.html$/.test(file)) return null;
+    return { id: file.replace(/\.html$/, ''), title: title, url: file };
+  }
+  function themeActions() {
+    // トップの論点カード
+    $all('#themes .theme').forEach(function (card) {
+      var go = card.querySelector('a.tgo[href]');
+      var h = card.querySelector('h3');
+      if (!go || !h || card.querySelector('.fl-theme-actions')) return;
+      var item = themeItemFromHref(go.getAttribute('href'), h.textContent.trim());
+      if (!item) return;
+      go.after(themeActionBar(item));
+    });
+    // 論点記事ページ（タイトル下と本文末尾）
+    var m = path.match(/\/(theme-[^\/]+)\.html$/);
+    if (!m) return;
+    var art = $('.art');
+    var h1 = art && art.querySelector('h1');
+    if (!art || !h1) return;
+    var item = { id: m[1], title: h1.textContent.trim(), url: m[1] + '.html' };
+    var meta = art.querySelector('.meta');
+    var bar1 = themeActionBar(item);
+    bar1.classList.add('fl-theme-actions-art');
+    if (meta) meta.after(bar1); else h1.after(bar1);
+    var back = art.querySelector('.backlinks');
+    if (back) {
+      var bar2 = themeActionBar(item);
+      bar2.classList.add('fl-theme-actions-art', 'fl-theme-actions-end');
+      back.before(bar2);
+    }
   }
 
   /* ============ 5.5 企業ページ：上部の検索窓＋アクション行の統一 ============ */
@@ -998,6 +1088,7 @@
     companyPage();
     companyAccordion();
     toggles();
+    themeActions();
     spotlight();
     welcome();
     thanksChecklist();
