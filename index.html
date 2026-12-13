@@ -186,6 +186,19 @@ body.shoot .hero .credit{display:none}
 .fl-next-head h3{margin:0;font-size:17px;font-weight:900;color:var(--navy)}
 .fl-next-head p{margin:0;font-size:13.5px;color:var(--sub)}
 .fl-next .calrows{margin-top:12px}
+/* 次の決算の行を小さく・高さ低めに（2026-12-13） */
+.fl-next{margin-top:14px}
+.fl-next-head h3{font-size:15.5px}
+.fl-next-head p{font-size:12.5px}
+.fl-next .calrows{margin-top:8px;border-radius:12px}
+.fl-next .calrow{grid-template-columns:34px 118px 1fr;gap:12px;padding:8px 18px}
+.fl-next .calrow .clogo2{width:34px;height:34px;padding:3px}
+.fl-next .calrow .clogo2 .mono{font-size:15px}
+.fl-next .calrow .cwhen{font-size:15px}
+.fl-next .calrow .cwhat{font-size:14px;line-height:1.35}
+.fl-next .calrow .cwhat span{font-size:11px!important;margin-left:7px!important}
+.fl-next .calrow .cvrow{margin-top:1px;line-height:1.35}
+.fl-next .calrow .cv{font-size:11px}
 .calg{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px}
 .calg-head{display:flex;align-items:center;justify-content:space-between;background:#f7fafc;padding:12px 18px;border-bottom:1px solid var(--line)}
 .calg-head button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;color:var(--navy)}
@@ -439,15 +452,15 @@ html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-more-veil{display:none!impor
 /* 次の決算（決算カレンダー内へ統合・2026-12-12）はスマホで一回り小さく: ロゴ・日付・会社を1行に収める */
 .fl-next-head h3{font-size:15px}
 .fl-next #nextLead{font-size:12px}
-.fl-next .calrows{border-radius:12px;margin-top:10px}
-.fl-next .calrow{grid-template-columns:32px auto 1fr;gap:10px;padding:10px 14px}
-.fl-next .calrow .clogo2{width:32px;height:32px;padding:3px}
-.fl-next .calrow .clogo2 .mono{font-size:15px}
-.fl-next .calrow .cwhen{font-size:14px;white-space:nowrap}
+.fl-next .calrows{border-radius:12px;margin-top:8px}
+.fl-next .calrow{grid-template-columns:26px auto 1fr;gap:9px;padding:6px 12px}
+.fl-next .calrow .clogo2{width:26px;height:26px;padding:2px}
+.fl-next .calrow .clogo2 .mono{font-size:13px}
+.fl-next .calrow .cwhen{font-size:12.5px;white-space:nowrap}
 .fl-next .calrow .cmain{grid-column:auto;min-width:0}
-.fl-next .calrow .cwhat{font-size:14px}
+.fl-next .calrow .cwhat{font-size:13px}
 .fl-next .calrow .cwhat span{font-size:11px!important;margin-left:6px!important}
-.fl-next .calrow .cvrow{margin-top:2px}
+.fl-next .calrow .cvrow{margin-top:0}
 .fl-next .calrow .cv{font-size:11px}
 .fl-acc-panel [id]{scroll-margin-top:72px}
 /* 会員特典はセクション自体は開いたまま、各特典の説明文（.note）だけを畳む（2026-12-12） */
