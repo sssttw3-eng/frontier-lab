@@ -351,84 +351,60 @@
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 
-  /* ============ X投稿お知らせ：x-posts.json の最新投稿に日付・抜粋・リンク・画像を合わせる ============ */
-  function xNotice() {
-    var box = $('.fl-xnotice');
-    if (!box) return;
-    fetch(abs('x-posts.json')).then(function (r) {
-      if (!r.ok) throw new Error('x-posts');
-      return r.json();
-    }).then(function (d) {
-      var items = (d && d.items) || [];
-      var best = null;
-      items.forEach(function (it) {
-        if (!it || !it.date || !it.id) return;
-        if (!best || it.date > best.date) best = it;
+  /* ============ お知らせ：YouTube（videos.json）・X（x-posts.json）・今週の論点の更新を日付順に統合し、最新3件を1行ずつ表示 ============ */
+  function noticeList() {
+    var list = $('[data-fl-news-list]');
+    var track = $('.flab-track');
+    var fmeta = $('.fmeta');
+    if (!list && !track && !fmeta) return;
+    function getJson(name) {
+      return fetch(abs(name)).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }).catch(function () { return null; });
+    }
+    Promise.all([getJson('videos.json'), getJson('x-posts.json')]).then(function (res) {
+      var vids = (res[0] && res[0].items) || [];
+      var xposts = (res[1] && res[1].items) || [];
+      var items = [];
+      var seen = {}, uniq = [];
+      vids.slice().sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); }).forEach(function (it) {
+        if (!it || !it.id || !it.date || seen[it.id]) return;
+        seen[it.id] = 1; uniq.push(it);
       });
-      if (!best) return;
-      var url = 'https://x.com/' + ((d && d.account) || 'web700marketing') + '/status/' + best.id;
-      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(best.date);
-      var dateEl = box.querySelector('[data-fl-x-date]');
-      if (dateEl && m) dateEl.textContent = m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日';
-      var exEl = box.querySelector('[data-fl-x-excerpt]');
-      if (exEl && best.text) exEl.textContent = best.text;
-      var linkEl = box.querySelector('[data-fl-x-link]');
-      if (linkEl) linkEl.href = url;
-      var thumbEl = box.querySelector('[data-fl-x-thumb]');
-      if (thumbEl) {
-        thumbEl.href = url;
-        if (best.image) thumbEl.innerHTML = '<img loading="lazy" src="' + escapeHtml(best.image) + '" alt="">';
+      uniq.slice(0, 3).forEach(function (it) {
+        items.push({ date: it.date, kind: 'YouTube', text: 'YouTubeに動画を投稿しました：' + (it.title || ''), href: it.source || ('https://www.youtube.com/watch?v=' + it.id), ext: true });
+      });
+      var account = (res[1] && res[1].account) || 'web700marketing';
+      xposts.forEach(function (it) {
+        if (!it || !it.date || !(it.id || it.url)) return;
+        items.push({ date: it.date, kind: 'X', text: 'Xに投稿しました：' + (it.text || ''), href: it.url || ('https://x.com/' + account + '/status/' + it.id), ext: true });
+      });
+      var themeEl = $('[data-fl-new]');
+      var themeDate = themeEl ? themeEl.getAttribute('data-fl-new') : '';
+      if (themeDate) items.push({ date: themeDate, kind: '今週の論点', text: '今週の論点と決算カレンダーを更新しました', href: 'mock-design/themes-archive.html', ext: false });
+      items.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+      if (list && items.length) {
+        list.innerHTML = items.slice(0, 3).map(function (it) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(it.date);
+          var d = m ? (+m[2]) + '/' + (+m[3]) : it.date;
+          return '<li><a href="' + escapeHtml(it.href) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : '') + '><span class="fl-news-date">' + d + '</span><span class="fl-news-kind">' + escapeHtml(it.kind) + '</span><span class="fl-news-tx">' + escapeHtml(it.text) + '</span><span class="fl-news-arrow">→</span></a></li>';
+        }).join('');
       }
-    }).catch(function () { /* 取れないときはHTMLの初期表示のまま */ });
-  }
-
-  /* ============ YouTube更新お知らせ：videos.json の最新動画に日付とリンクを合わせる ============ */
-  function ytNotice() {
-    var box = $('.fl-ytnotice');
-    if (!box) return;
-    var dateEl = box.querySelector('[data-fl-yt-date]');
-    var linkEl = box.querySelector('[data-fl-yt-link]');
-    if (!dateEl || !linkEl) return;
-    fetch(abs('videos.json')).then(function (r) {
-      if (!r.ok) throw new Error('videos');
-      return r.json();
-    }).then(function (d) {
-      var items = (d && d.items) || [];
-      var best = null;
-      items.forEach(function (it) {
-        if (!it || !it.date || !it.id) return;
-        if (!best || it.date > best.date) best = it;
-      });
-      if (!best) return;
-      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(best.date);
-      if (m) dateEl.textContent = m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日';
-      linkEl.href = best.source || ('https://www.youtube.com/watch?v=' + best.id);
-      // 資料保管庫サムネイル帯も videos.json の新しい順に組み直す（静的HTMLの並びが古くならないように）
-      var track = $('.flab-track');
-      if (track) {
+      // 資料保管庫サムネイル帯も videos.json の新しい順に組み直す
+      if (track && uniq.length) {
         var names = { p: 'Palantir', n: 'NVIDIA', i: 'IonQ', s: 'SoFi', a: 'AMD', t: 'Tesla' };
         var anchors = { p: 'v-palantir', n: 'v-nvidia', i: 'v-ionq', s: 'v-sofi', a: 'v-amd', t: 'v-tesla' };
-        var seen = {}, uniq = [];
-        items.slice().sort(function (x, y) { return x.date < y.date ? 1 : (x.date > y.date ? -1 : 0); }).forEach(function (it) {
-          if (!it || !it.id || !it.date || seen[it.id]) return;
-          seen[it.id] = 1; uniq.push(it);
-        });
         var cards = uniq.slice(0, 14).map(function (it) {
           var href = 'mock-design/archive.html' + (anchors[it.company] ? '#' + anchors[it.company] : '');
           return '<a class="flab-card" href="' + href + '"><img loading="lazy" src="https://i.ytimg.com/vi/' + encodeURIComponent(it.id) + '/hqdefault.jpg" alt="' + escapeHtml(it.title || '') + '"><span class="flab-t">' + escapeHtml(it.title || '') + '</span><span class="flab-m">' + escapeHtml(names[it.company] || '') + '／' + escapeHtml(it.date) + '</span></a>';
         }).join('');
-        if (cards) track.innerHTML = cards + cards; // ループ表示のため2周分
+        if (cards) track.innerHTML = cards + cards;
       }
       // フッターの最終更新は、論点の更新日と最新動画日の新しい方に合わせる
-      var fmeta = $('.fmeta');
-      if (fmeta) {
-        var themeEl = $('[data-fl-new]');
-        var themeDate = themeEl ? themeEl.getAttribute('data-fl-new') : '';
-        var latest = best.date > themeDate ? best.date : themeDate;
+      if (fmeta && uniq.length) {
+        var latest = uniq[0].date > themeDate ? uniq[0].date : themeDate;
         var lm = /^(\d{4})-(\d{2})-(\d{2})/.exec(latest || '');
         if (lm) fmeta.textContent = fmeta.textContent.replace(/最終更新：\d{4}年\d{1,2}月\d{1,2}日/, '最終更新：' + lm[1] + '年' + (+lm[2]) + '月' + (+lm[3]) + '日');
       }
-    }).catch(function () { /* 取れないときはHTMLの初期表示のまま */ });
+    });
   }
 
   /* ============ 4. 鮮度表示・新着・既読 ============ */
@@ -457,9 +433,6 @@
       // 見出しの月・最終更新と、お知らせ行の日付を data-fl-new から自動表示する
       var sub = el.querySelector('.bhsub');
       var dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(d); if (sub && dm) sub.textContent = dm[1] + '年' + (+dm[2]) + '月／最終更新 ' + (+dm[2]) + '月' + (+dm[3]) + '日';
-      $all('.fl-announce:not(.fl-ytnotice) .fl-announce-date').forEach(function (ae) {
-        if (dm) ae.textContent = dm[1] + '年' + (+dm[2]) + '月' + (+dm[3]) + '日';
-      });
       if ((now - dt) / 86400000 <= 21) {
         var b = document.createElement('span');
         b.className = 'fl-badge-new'; b.textContent = 'NEW';
@@ -728,35 +701,24 @@
       $all('button', dots).forEach(function (d, n) { d.classList.toggle('on', n === i); });
     }
     var selfScroll = false, selfTimer = null;
-    var pos = 0;
-    /* 表示領域に複数枚収まる場合（PCは2枚）は、スクロールできる位置までを
-       1周とする。最後の位置では残りのカードがまとめて見える。 */
-    function maxIndex() {
-      var max = grid.scrollWidth - grid.clientWidth;
-      if (max <= 0) return 0;
-      var w = cards[0].offsetWidth + 16;
-      return Math.max(0, Math.min(cards.length - 1, Math.round(max / w)));
-    }
     function go(i) {
       i = Math.max(0, Math.min(cards.length - 1, i));
-      pos = Math.min(i, maxIndex());
       selfScroll = true;
       grid.scrollTo({ left: i * (cards[0].offsetWidth + 16), behavior: 'smooth' });
       setTimeout(paint, 350);
       if (selfTimer) clearTimeout(selfTimer);
-      selfTimer = setTimeout(function () { selfScroll = false; }, 1400);
+      selfTimer = setTimeout(function () { selfScroll = false; }, 900);
     }
     /* ---- 自動回転：5秒ごとに次のカードへ進み、最後の次は先頭に戻る。
-       マウスが乗っていても回し続ける（止まって見えないように）。
-       タッチ・手動操作のあとは少し止まり、しばらくすると再開する。
+       ホバー・タッチ・手動操作のあとは止まり、しばらくすると再開する。
        画面の外にある間、タブが裏の間、カードを開いている間と、
        prefers-reduced-motion のときは回さない ---- */
-    var AUTO_MS = 5000, RESUME_MS = 5000;
+    var AUTO_MS = 5000, RESUME_MS = 8000;
     var autoTimer = null, resumeTimer = null;
-    var touching = false, inView = true;
+    var hovering = false, touching = false, inView = true;
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function autoWanted() {
-      return !reduced && inView && !touching && !document.hidden &&
+      return !reduced && inView && !hovering && !touching && !document.hidden &&
         !sec.querySelector('.theme.open');
     }
     function stopAuto() {
@@ -767,7 +729,8 @@
       if (!autoWanted()) return;
       autoTimer = setInterval(function () {
         if (!autoWanted()) return;
-        go(pos >= maxIndex() ? 0 : pos + 1);
+        var n = current() + 1;
+        go(n >= cards.length ? 0 : n);
       }, AUTO_MS);
     }
     function pauseAuto() {
@@ -779,7 +742,7 @@
     ctl.querySelector('.fl-spot-next').addEventListener('click', function () { go(current() + 1); pauseAuto(); });
     grid.addEventListener('scroll', function () {
       paint();
-      if (!selfScroll) { pos = Math.min(current(), maxIndex()); pauseAuto(); }
+      if (!selfScroll) pauseAuto();
     }, { passive: true });
     grid.setAttribute('tabindex', '0');
     grid.addEventListener('keydown', function (e) {
@@ -787,6 +750,8 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); pauseAuto(); }
     });
     grid.addEventListener('click', function () { pauseAuto(); });
+    sec.addEventListener('mouseenter', function () { hovering = true; stopAuto(); });
+    sec.addEventListener('mouseleave', function () { hovering = false; startAuto(); });
     grid.addEventListener('touchstart', function () { touching = true; stopAuto(); }, { passive: true });
     grid.addEventListener('touchend', function () { touching = false; pauseAuto(); }, { passive: true });
     grid.addEventListener('touchcancel', function () { touching = false; pauseAuto(); }, { passive: true });
@@ -796,7 +761,7 @@
           inView = x.isIntersecting;
           if (inView) startAuto(); else stopAuto();
         });
-      }, { threshold: 0.05 }).observe(sec);
+      }, { threshold: 0.2 }).observe(sec);
     }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stopAuto(); else startAuto();
@@ -1002,8 +967,7 @@
 
   function init() {
     unifyNav();
-    ytNotice();
-    xNotice();
+    noticeList();
     watchLoginStatus();
     brandOnlyMobile();
     tabbar();
