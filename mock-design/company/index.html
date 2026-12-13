@@ -314,10 +314,11 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 </script>
 <script src="../../fl-features.js?v=20261213" defer></script>
 <style>
-/* 残りの会社：非会員はぼかし＋エリア内スクロール、会員はぼかしなしで全社表示 */
+/* 残りの会社：非会員は領域タイトルを全て表示し、企業グリッドだけぼかす。会員はぼかしなしで全社表示 */
 .fl-more{margin-top:0;position:relative}
 .fl-more-scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;background:#fff;scrollbar-width:thin}
-.fl-more-inner{filter:blur(6px);-webkit-filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;padding:0 20px 20px}
+.fl-more-inner{pointer-events:none;-webkit-user-select:none;user-select:none;padding:0 20px 20px}
+.fl-more-inner .mapgrid{filter:blur(6px);-webkit-filter:blur(6px)}
 .fl-more-inner .mapgrid{margin-top:0}
 .fl-more-inner .sec:first-child{border-top:none;margin-top:14px;padding-top:6px}
 .fl-more-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
@@ -325,16 +326,20 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 .fl-more-btn{appearance:none;-webkit-appearance:none;border:none;cursor:pointer;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:15px;line-height:1.4;border-radius:999px;padding:11px 26px}
 .fl-more-btn:hover{background:var(--blue)}
 .fl-more.open .fl-more-scroll{max-height:none;overflow:visible;border:none;border-radius:0}
-.fl-more.open .fl-more-inner{filter:none;-webkit-filter:none;pointer-events:auto;-webkit-user-select:auto;user-select:auto;padding:0}
+.fl-more.open .fl-more-inner{pointer-events:auto;-webkit-user-select:auto;user-select:auto;padding:0}
+.fl-more.open .fl-more-inner .mapgrid{filter:none;-webkit-filter:none}
 .fl-more.open .fl-more-bar{display:none}
 @media (max-width:640px){.fl-more-scroll{max-height:360px}.fl-more-inner{padding:0 12px 16px}.fl-more-btn{width:100%}}
-/* 非会員：ぼかし領域にロックカード（gate.css の .fl-card）を重ね、展開バーは隠す */
+/* 非会員：ロックカード（gate.css の .fl-card）をぼかし領域の先頭に置き、展開バーは隠す。
+   領域タイトルはカードの下に全て表示し、企業グリッドだけをぼかして見えなくする（2026-12-13） */
 .fl-more-veil{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 150px);box-sizing:border-box;overflow:hidden}
-/* ロックカードがセクション外へはみ出さないよう、ゲスト時はカード分の高さを確保する（2026-12-12） */
-.fl-more.guest{min-height:400px}
+.fl-more.guest{display:flex;flex-direction:column}
+.fl-more.guest .fl-more-veil{position:static;order:-1;padding:28px 16px 8px;background:none;overflow:visible}
 .fl-more.guest .fl-more-bar{display:none}
-.fl-more.guest .fl-more-scroll{overflow:hidden}
-@media (max-width:640px){.fl-more-veil{padding-top:48px}}
+/* ゲスト時は全領域タイトルが見えるよう高さ制限を外し、各グリッドはぼかしプレビュー分だけ見せる */
+.fl-more.guest .fl-more-scroll{max-height:none;overflow:visible}
+.fl-more.guest .fl-more-inner .mapgrid{max-height:176px;overflow:hidden}
+@media (max-width:640px){.fl-more.guest .fl-more-veil{padding-top:20px}}
 </style>
 <script>
 (function(){
