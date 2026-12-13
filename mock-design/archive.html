@@ -584,7 +584,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 <script>
 /* 領域解説動画：最大8個を表示し、それ以降はぼかし＋「残りの動画も見る」 */
 (function(){
-  var SHOW=8,PREVIEW_ROWS=2;
+  var SHOW=8,PREVIEW_ROWS=1;
   document.querySelectorAll('.vgrid.dense').forEach(function(grid){
     var cards=Array.prototype.filter.call(grid.children,function(c){return c.classList&&c.classList.contains('vcard');});
     if(cards.length<=SHOW)return;
