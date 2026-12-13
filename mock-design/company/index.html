@@ -370,6 +370,14 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 /* ゲストでも領域タイトルは押して開閉できる。開くとぼかしグリッドが出る（2026-12-13） */
 .fl-more-inner h2.sec{pointer-events:auto}
 @media (max-width:640px){.fl-more.guest .fl-more-veil{padding-top:20px}}
+/* 企業一覧グリッド右端切れ修正（2026-12-13）: 列の下限を0にして3列を画面幅に収める（トップと同作法） */
+.mapgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.mapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.mapgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mapcell{min-width:0;overflow:hidden}
+.mapcell .mn{overflow-wrap:anywhere}
+.mapcell .tf{min-width:0;max-width:100%}
+.mapcell .tf .mf{min-width:0}
 </style>
 <script>
 (function(){
