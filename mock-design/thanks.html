@@ -24,23 +24,23 @@
 
 :root{--ink:#17242f;--sub:#5a7185;--line:#dfe8ef;--blue:#0a4d8c;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--err:#b3261e}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:13px;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
-.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.top .in{display:flex;align-items:center;gap:12px;padding:14px 28px;max-width:1240px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:16px;color:var(--ink);text-decoration:none}
-.brand .mk{width:24px;height:24px;color:var(--blue)} .brand .mk svg{width:100%;height:100%;display:block}
-.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:15px;padding:14px 34px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;text-decoration:none}
+header.top .in{display:flex;align-items:center;gap:10px;padding:10px 20px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:14px;color:var(--ink);text-decoration:none}
+.brand .mk{width:20px;height:20px;color:var(--blue)} .brand .mk svg{width:100%;height:100%;display:block}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:13.5px;padding:9px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;text-decoration:none}
 .btn:disabled{background:#b9c9d6;cursor:not-allowed}
-.btn.big{font-size:15.5px;padding:16px 38px}
-.steps{display:flex;gap:0;margin:34px 0 6px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.steps span{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--sub);padding:8px 4px;background:var(--paper)}
+.btn.big{font-size:13.5px;padding:10px 24px}
+.steps{display:flex;gap:0;margin:20px 0 4px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.steps span{flex:1;text-align:center;font-size:11px;font-weight:800;color:var(--sub);padding:6px 4px;background:var(--paper)}
 .steps span.on{background:var(--blue);color:#fff}
-.done-mark{width:76px;height:76px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:30px auto 2px;box-shadow:0 8px 22px rgba(10,77,140,.25)}
-.done-mark svg{width:42px;height:42px;display:block}
-h1{font-family:'Shippori Mincho',serif;font-size:29px;font-weight:700;margin:18px 0 8px;color:var(--navy);text-align:center}
-.lead{font-size:14px;color:var(--sub);line-height:1.95}
+.done-mark{width:52px;height:52px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:18px auto 0;box-shadow:0 6px 16px rgba(10,77,140,.25)}
+.done-mark svg{width:28px;height:28px;display:block}
+h1{font-family:'Shippori Mincho',serif;font-size:23px;font-weight:700;margin:12px 0 4px;color:var(--navy);text-align:center}
+.lead{font-size:12.5px;color:var(--sub);line-height:1.75}
 form{margin-top:26px}
 .fld{margin-bottom:22px}
 .fld label{display:block;font-weight:900;font-size:14.5px;margin-bottom:3px}
@@ -48,7 +48,7 @@ form{margin-top:26px}
 .fld input,.fld select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:11px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
 .fld input:focus,.fld select:focus{outline:none;border-color:var(--blue)}
 [data-fl-error]{color:var(--err);font-size:13.5px;font-weight:700;min-height:1.6em;margin:6px 0}
-.note{font-size:12.5px;color:var(--sub);line-height:1.9;margin-top:18px}
+.note{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:22px}
 th,td{border:1px solid var(--line);padding:12px 15px;text-align:left;vertical-align:top;line-height:1.85}
 th{background:var(--paper);width:150px;font-weight:800;color:var(--ink);white-space:nowrap}
@@ -57,29 +57,29 @@ td{color:#33506b}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.85;margin-top:14px;cursor:pointer}
 .agree input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:var(--blue)}
 .backlink{display:inline-block;margin-top:20px;font-size:13.5px;font-weight:700}
-section.blk{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 18px;margin-top:22px}
-section.blk h2{font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;color:var(--navy);margin:0 0 12px}
-section.blk p{font-size:14px;line-height:1.95;color:#33506b}
-section.blk ol{margin:12px 0 0 20px;font-size:14px;line-height:2;color:#33506b}
-.hello{font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;letter-spacing:.06em;color:var(--navy);margin-top:8px;text-align:center}
-[data-fl-invite]{margin:16px 0}
-[data-fl-invite] p{font-size:12.5px;color:var(--sub);margin-top:10px}
-footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
-footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
+section.blk{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 12px;margin-top:14px}
+section.blk h2{font-family:'Shippori Mincho',serif;font-size:16.5px;font-weight:700;color:var(--navy);margin:0 0 8px}
+section.blk p{font-size:12.5px;line-height:1.75;color:#33506b}
+section.blk ol{margin:8px 0 0 18px;font-size:12.5px;line-height:1.8;color:#33506b}
+.hello{font-family:'Shippori Mincho',serif;font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--navy);margin-top:2px;text-align:center}
+[data-fl-invite]{margin:10px 0}
+[data-fl-invite] p{font-size:11.5px;color:var(--sub);margin-top:8px}
+footer.site{border-top:1px solid var(--line);padding:16px 0 24px;margin-top:32px}
+footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:12px;color:var(--sub)}
 footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
 @media(max-width:620px){
-.wrap{padding:0 18px}
+.wrap{padding:0 14px}
 table,tbody,tr,th,td{display:block;width:auto}
 th{white-space:normal;border-bottom:none;padding-bottom:3px}
 td{border-top:none;padding-top:3px;padding-bottom:13px}
 tr{margin-bottom:10px}
 .steps span{font-size:11px;padding:8px 2px}
-section.blk{padding:20px 16px 14px}
-.done-mark{width:64px;height:64px}
-.done-mark svg{width:36px;height:36px}
+section.blk{padding:12px 12px 10px}
+.done-mark{width:46px;height:46px}
+.done-mark svg{width:25px;height:25px}
 }
 </style>
-<link rel="stylesheet" href="../fl-features.css"></head><body>
+<link rel="stylesheet" href="../fl-features.css"><style>.fl-checklist{margin-top:6px}.fl-checklist li{gap:10px;padding:8px 2px;font-size:13px;line-height:1.6}.fl-checklist .fl-sub{font-size:11.5px;line-height:1.55}.fl-checklist input[type="checkbox"]{width:18px;height:18px;margin-top:2px}@media(max-width:620px){h1{font-size:20px}.hello{font-size:14.5px}section.blk h2{font-size:15.5px}}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a></div></header>
 <div class="wrap">
 <div class="steps"><span class="">1. 入力</span><span class="">2. 確認</span><span class="">3. 決済</span><span class="on">4. 完了</span></div>
@@ -101,15 +101,15 @@ section.blk{padding:20px 16px 14px}
 <section class="blk">
 <h2>興味のある分野</h2>
 <p>3つまで選んでください。</p>
-<div id="fl-survey" style="display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:12px;font-size:14.5px">
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ai" style="width:18px;height:18px;accent-color:var(--blue)"> AI半導体</label>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="quantum" style="width:18px;height:18px;accent-color:var(--blue)"> 量子</label>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="robot" style="width:18px;height:18px;accent-color:var(--blue)"> ロボット</label>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="space" style="width:18px;height:18px;accent-color:var(--blue)"> 宇宙</label>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="fintech" style="width:18px;height:18px;accent-color:var(--blue)"> フィンテック</label>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ev" style="width:18px;height:18px;accent-color:var(--blue)"> EV・自動運転</label>
+<div id="fl-survey" style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:13px">
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ai" style="width:15px;height:15px;accent-color:var(--blue)"> AI半導体</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="quantum" style="width:15px;height:15px;accent-color:var(--blue)"> 量子</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="robot" style="width:15px;height:15px;accent-color:var(--blue)"> ロボット</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="space" style="width:15px;height:15px;accent-color:var(--blue)"> 宇宙</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="fintech" style="width:15px;height:15px;accent-color:var(--blue)"> フィンテック</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="ev" style="width:15px;height:15px;accent-color:var(--blue)"> EV・自動運転</label>
 </div>
-<p style="margin-top:16px"><button class="btn" type="button" id="fl-survey-btn">回答を送信する</button></p>
+<p style="margin-top:10px"><button class="btn" type="button" id="fl-survey-btn">回答を送信する</button></p>
 <div id="fl-survey-result" style="margin-top:8px"></div>
 </section>
 <script>
@@ -144,7 +144,7 @@ section.blk{padding:20px 16px 14px}
   btn.addEventListener('click', function () {
     var vals = save();
     if (!vals.length) { out.innerHTML = '<p class="note">興味のある分野を1つ以上選んでください。</p>'; return; }
-    out.innerHTML = '<p style="font-size:14px;font-weight:800;color:var(--navy)">ありがとうございました。回答を受け付けました。</p>';
+    out.innerHTML = '<p style="font-size:12.5px;font-weight:800;color:var(--navy)">ありがとうございました。回答を受け付けました。</p>';
   });
 })();
 </script>
@@ -164,14 +164,14 @@ section.blk{padding:20px 16px 14px}
 <section class="blk">
 <h2>会員サイトを開く</h2>
 <p>会員サイトのすべてのページと動画を開けます。</p>
-<p style="margin-top:10px">会員サイトの歩き方は<a href="guide.html">活用ガイド</a>にまとめています。</p>
-<p style="margin-top:14px"><a class="btn" href="../index.html" data-event="thanks_member_click">会員サイトへ</a></p>
+<p style="margin-top:6px">会員サイトの歩き方は<a href="guide.html">活用ガイド</a>にまとめています。</p>
+<p style="margin-top:10px"><a class="btn" href="../index.html" data-event="thanks_member_click">会員サイトへ</a></p>
 </section>
 
 <section class="blk">
 <h2>契約の確認と解約</h2>
 <p>次回更新日の前日23時59分（日本時間）までに、契約の管理ページから手続きできます。無料期間中に入会した方の初回請求は2027年2月1日です。</p>
-<p style="margin-top:10px"><a data-fl-portal href="#" data-event="thanks_portal_click">契約の管理ページ</a></p>
+<p style="margin-top:6px"><a data-fl-portal href="#" data-event="thanks_portal_click">契約の管理ページ</a></p>
 </section>
 </div>
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
