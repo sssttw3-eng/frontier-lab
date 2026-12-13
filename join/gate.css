@@ -18,8 +18,21 @@ html.fl-guest body{position:relative!important;overflow:hidden!important}
 .fl-card{position:relative;z-index:1;max-width:520px;width:100%;background:#fff;border-radius:14px;padding:28px 26px;text-align:center;box-shadow:0 10px 40px rgba(13,34,54,.14);color:#0d2236}
 .fl-card h2{font-size:22px;line-height:1.5;margin:0 0 10px;color:#0d2236}
 .fl-card p{font-size:14px;line-height:1.9;margin:0 0 18px;color:#3d5266}
-.fl-btn{display:inline-block;background:#0a4d8c;color:#fff;border-radius:999px;padding:13px 32px;font-weight:700;font-size:15px;text-decoration:none}
+.fl-btn{display:inline-block;background:#0a4d8c;color:#fff;border-radius:999px;padding:13px 32px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;box-sizing:border-box;max-width:100%}
 .fl-btn:hover{background:#083e72}
+/* スマホ：カード内幅が狭く「フロンティアラボに参加する」の最後の1文字だけ改行していたため、
+   文字と左右余白を詰めて1行に収める（企業一覧・トップ・企業ページ共通） */
+@media (max-width:640px){
+  .fl-card{padding:24px 20px}
+  .fl-btn{font-size:14px;padding:12px 24px}
+}
+@media (max-width:380px){
+  .fl-card{padding:22px 16px}
+  .fl-btn{font-size:13px;padding:11px 18px}
+}
+@media (max-width:340px){
+  .fl-btn{font-size:12.5px;padding:10px 14px}
+}
 .fl-sub{display:block;margin-top:14px;font-size:13px;color:#3d5266}
 .fl-locked{position:relative;filter:blur(3px) grayscale(.2);pointer-events:none}
 .fl-locked-wrap{position:relative;display:inline-block}
