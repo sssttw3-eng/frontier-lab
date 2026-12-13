@@ -277,6 +277,15 @@ h2.sec{font-size:19px;margin:24px 0 4px}
 .vgrid.dense .vcard{border-radius:8px}
 .vgrid.dense .vcard .bd{display:none}
 }
+
+/* 資料保管庫スマホ表示の領域タイル高さ半分化（2026-12-13）：アイコン・余白を詰め、領域名は1行表示にしてタイル高さを約半分にする。PCは現行維持 */
+@media(max-width:560px){
+.areas{gap:6px}
+.areas .area{padding:6px 2px 5px;border-radius:10px}
+.areas .area-icon svg{width:17px;height:17px}
+.areas .area .an{min-height:0;margin-top:3px;font-size:10px;line-height:1.3;white-space:nowrap}
+.areas .area .ac{margin-top:1px;font-size:9.5px;line-height:1.3}
+}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 </head><body>
