@@ -273,10 +273,7 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
 <ul class="mplist" id="fl-later-list"></ul>
 <p id="fl-later-empty" class="fl-empty" style="display:none"><b>あとで読むはまだ空です。</b><br>気になる論点や見解で「あとで読む」を押すと、ここに残ります。</p>
 <div class="mpadd">
-<label class="mpadd-label" for="fl-later-q">企業の見解を探して追加</label>
-<input type="text" id="fl-later-q" placeholder="例：Palantir" autocomplete="off">
-<div class="mpresults" id="fl-later-results"></div>
-<label class="mpadd-label" for="fl-later-theme" style="margin-top:10px">今週の論点から追加</label>
+<label class="mpadd-label" for="fl-later-theme">今週の論点から追加</label>
 <div class="mptheme"><select id="fl-later-theme"></select><button type="button" class="mpbtn" id="fl-later-theme-add">追加</button></div>
 </div>
 </div>
@@ -382,8 +379,6 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
   // あとで読む（保存形式は各ページの「あとで読む」と同じ fl-later = {id,title,url} の配列）
   var ll=document.getElementById('fl-later-list');
   var llEmpty=document.getElementById('fl-later-empty');
-  var llQ=document.getElementById('fl-later-q');
-  var llRes=document.getElementById('fl-later-results');
   var llTheme=document.getElementById('fl-later-theme');
   function themeEntry(t){
     var file=String(t.url||'').split('/').pop();
@@ -400,28 +395,10 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
       var db=delBtn(it.title);
       db.addEventListener('click',function(){
         var l=read('fl-later',[]); l.splice(idx,1); store('fl-later',l);
-        renderLater(); renderLaterResults(); renderThemeOptions();
+        renderLater(); renderThemeOptions();
       });
       li.appendChild(grow); li.appendChild(db); ll.appendChild(li);
     });
-  }
-  function renderLaterResults(){
-    var later=read('fl-later',[]);
-    var exclude={};
-    later.forEach(function(it){var m=/^company-(.+)$/.exec(it.id||''); if(m) exclude[m[1]]=1;});
-    var list=matchCompanies(llQ.value,exclude).filter(function(c){return c.hasView;});
-    renderResults(llRes,list,function(c){
-      return '<span class="nm">'+esc(c.name)+'の見解</span><span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+'</span>';
-    },function(c){
-      var l=read('fl-later',[]);
-      var id='company-'+c.slug;
-      if(!l.some(function(x){return x.id===id;})){
-        l.push({id:id,title:c.name+'の見解',url:'company/'+c.slug+'.html'});
-        store('fl-later',l);
-      }
-      llQ.value=''; renderLater(); renderLaterResults();
-    });
-    if(llQ.value.trim()&&!list.length){llRes.innerHTML='<p class="none">見つかりませんでした（見解のある企業だけ追加できます）。</p>';}
   }
   function renderThemeOptions(){
     var later=read('fl-later',[]);
@@ -438,7 +415,6 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
     if(!any){var o=document.createElement('option'); o.value=''; o.textContent='追加できる論点はありません'; llTheme.appendChild(o);}
     document.getElementById('fl-later-theme-add').disabled=!any;
   }
-  llQ.addEventListener('input',renderLaterResults);
   document.getElementById('fl-later-theme-add').addEventListener('click',function(){
     var id=llTheme.value; if(!id) return;
     var t=null;
