@@ -425,8 +425,7 @@ html.fl-acc-js #map:not(.fl-acc-open)>:not(.blkhead),
 html.fl-acc-js #calendar:not(.fl-acc-open)>.wrap>:not(.blkhead):not(script){display:none}
 /* 運営者はアコーディオン対象外で常時表示（2026-12-12） */
 /* 閉じたセクションのロックカードが他のコンテンツに被らないよう、ベール自体も描画しない（2026-12-12） */
-html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-more-veil,
-html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-cal-veil{display:none!important}
+html.fl-acc-js section.fl-acc:not(.fl-acc-open) .fl-more-veil{display:none!important}
 .fl-acc-head{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fl-acc-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:center;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--blue);cursor:pointer}
 .fl-acc-btn svg{width:20px;height:20px;transition:transform .3s ease}
@@ -896,82 +895,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
 })();
 </script>
-<style>
-/* 決算カレンダー：非会員は全日程をぼかし＋ロックカードで全面ロック（月を切り替えても日程は見えない。企業グリッドのゲートと同じ見せ方） */
-.fl-cal-gwrap{position:relative}
-.fl-cal-locked{filter:blur(5px);-webkit-filter:blur(5px);pointer-events:none;-webkit-user-select:none;user-select:none}
-.fl-cal-veil{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:64px 16px 24px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94) 140px);box-sizing:border-box;overflow:hidden}
-.fl-cal-gwrap.fl-guest-lock{min-height:400px}
-@media (max-width:640px){.fl-cal-veil{padding-top:40px}}
-/* スマホのゲスト表示: ロックカード下の白余白を無くすため、ぼかしグリッドを畳んでベールを通常フローに置く（2026-12-12） */
-@media (max-width:820px){.fl-cal-gwrap.fl-guest-lock{min-height:0}.fl-cal-gwrap.fl-guest-lock .calg-grid{display:none}.fl-cal-gwrap.fl-guest-lock .fl-cal-veil{position:relative;top:auto!important;padding:24px 16px}}
-@media print{.fl-cal-veil{display:none}.fl-cal-locked{filter:none;-webkit-filter:none}}
-</style>
-<script>
-(function(){
-  var VISIBLE=0; // 非会員には日程を一切見せない（全セルをロックする全面ロック）
-  var grid=document.getElementById('calGrid');
-  if(!grid)return;
-  var gwrap=document.createElement('div');gwrap.className='fl-cal-gwrap';
-  grid.parentNode.insertBefore(gwrap,grid);gwrap.appendChild(grid);
-  // 会員ゲート：判定は gate.js が data-fl-state に出す（state-only）。未判定の間は非会員扱い。
-  var C=window.FL_JOIN||{};
-  var state=null,veil=null;
-  function isOpen(s){return s==='member'||s==='free';}
-  function buildCard(){
-    var v=document.createElement('div');v.className='fl-cal-veil';
-    var c=document.createElement('div');c.className='fl-card';
-    var h=document.createElement('h2');h.textContent='この先は会員の方だけが読めます';c.appendChild(h);
-    var a=document.createElement('a');a.className='fl-btn';a.href=C.JOIN_URL||'#';a.textContent='フロンティアラボに参加する';
-    var s=document.createElement('span');s.className='fl-sub';
-    s.textContent=(C.FREE_NOTE&&(!C.FREE_DEADLINE||Date.now()<Date.parse(C.FREE_DEADLINE)))?C.FREE_NOTE:'';
-    c.appendChild(a);c.appendChild(s);v.appendChild(c);
-    return v;
-  }
-  function placeVeil(){
-    if(!veil)return;
-    var cs=grid.querySelectorAll('.calg-cell');
-    if(cs.length>VISIBLE){
-      var top=cs[VISIBLE].getBoundingClientRect().top-gwrap.getBoundingClientRect().top;
-      veil.style.top=Math.max(0,Math.min(Math.round(top),Math.max(0,gwrap.offsetHeight-40)))+'px';
-      veil.style.display='flex';
-    }else{
-      veil.style.display='none';
-    }
-  }
-  function applyLock(){
-    var open=isOpen(state);
-    var cs=grid.querySelectorAll('.calg-cell');
-    Array.prototype.forEach.call(cs,function(cell,i){
-      var locked=!open&&i>=VISIBLE;
-      cell.classList.toggle('fl-cal-locked',locked);
-      if(locked)cell.setAttribute('aria-hidden','true');else cell.removeAttribute('aria-hidden');
-      Array.prototype.forEach.call(cell.querySelectorAll('a'),function(a){
-        if(locked)a.setAttribute('tabindex','-1');else a.removeAttribute('tabindex');
-      });
-    });
-    gwrap.classList.toggle('fl-guest-lock',!open);
-    if(open){
-      if(veil){veil.remove();veil=null;}
-    }else{
-      if(!veil||!veil.isConnected){gwrap.querySelectorAll(':scope > .fl-cal-veil').forEach(function(v){v.remove();});veil=buildCard();gwrap.appendChild(veil);}
-      placeVeil();
-    }
-  }
-  function applyState(s){state=s;applyLock();}
-  // 月切替でセルが描き直されるたびに、ロックをかけ直す
-  if(typeof window.renderCal==='function'){
-    var orig=window.renderCal;
-    window.renderCal=function(){orig();applyLock();};
-  }
-  new MutationObserver(function(){applyLock();}).observe(grid,{childList:true});
-  window.addEventListener('resize',function(){placeVeil();});
-  window.addEventListener('load',function(){placeVeil();});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placeVeil();});
-  applyState(document.documentElement.getAttribute('data-fl-state'));
-  new MutationObserver(function(){applyState(document.documentElement.getAttribute('data-fl-state'));}).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-state']});
-})();
-</script>
+
 
 <script>
 /* 目次ナビ：現在位置の強調（資料保管庫と同作法、2026-12-12） */
