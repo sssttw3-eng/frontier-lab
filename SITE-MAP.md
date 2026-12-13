@@ -10,7 +10,6 @@
 |---|---|---|
 | サイトTOP（本番入口） | / （ルートの index.html） | 論点・6社資料への入口・99社マップ・決算カレンダー・理念 |
 | 会員募集ページ | /mock-design/join.html | 料金（月額2,980円・1月31日までの入会は2月1日まで無料）と申込への導線 |
-| Palantir資料 | /mock-design/j7.html | **1本だけ全文を無料公開**（32スライド）。他の資料の見本 |
 | 法務ページ | /mock-design/legal.html | 特商法・利用規約・プライバシー・免責 |
 | 活用ガイド | /mock-design/guide.html | 入会した人が最初に開くページ（毎週の流れ5つ） |
 | 上場予定ページ | /ipo.html | 本編側の既存ページ |
@@ -18,7 +17,7 @@
 ### 冒頭だけ見られるページ（ロックされた見せ方）
 | ページ | URL | 状態 |
 |---|---|---|
-| 他5社の資料 | /mock-design/deck-n.html（NVIDIA）・deck-s（SoFi）・deck-i（IonQ）・deck-a（AMD）・deck-t（Tesla） | カバーだけ鮮明、以降はぼかし＋会員案内。各13スライド＋論点スライド |
+| 他4社の資料 | /mock-design/deck-s.html（SoFi）・deck-i（IonQ）・deck-a（AMD）・deck-t（Tesla） | カバーだけ鮮明、以降はぼかし＋会員案内。各13スライド＋論点スライド |
 | 資料保管庫の各回 | /mock-design/archive-<動画ID>.html | 動画と最初の2ページ分は表示、以降はぼかし。現在はPalantir 3Qの回のみ |
 | 見解ページ | /mock-design/view.html?c=<会社> | 95社分のひな形。日付と「見る数字」は表示、見解本文は決算後に会員向けに公開 |
 
