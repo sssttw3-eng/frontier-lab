@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcomの決算で見えた、専用チップへ移る理由 ─ FRONTIER LAB 今週の論点</title>
+<meta name="description" content="Broadcomの12月9日の決算で、売上は354億ドル（日本円で約5兆5,900億円）と前年から97%増えました。ホック・タンCEOは「モデルを作る会社は遅かれ早かれ自前のチップを持つ」と話しています。汎用のGPUは0">
+<link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-13-02.html">
+<meta property="og:site_name" content="FRONTIER LAB">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Broadcomの決算で見えた、専用チップへ移る理由 ─ FRONTIER LAB 今週の論点">
+<meta property="og:description" content="Broadcomの12月9日の決算で、売上は354億ドル（日本円で約5兆5,900億円）と前年から97%増えました。ホック・タンCEOは「モデルを作る会社は遅かれ早かれ自前のチップを持つ」と話しています。汎用のGPUは0">
+<meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-13-02.html">
+<meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1213-broadcom.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Broadcomの決算で見えた、専用チップへ移る理由 ─ FRONTIER LAB 今週の論点">
+<meta name="twitter:description" content="Broadcomの12月9日の決算で、売上は354億ドル（日本円で約5兆5,900億円）と前年から97%増えました。ホック・タンCEOは「モデルを作る会社は遅かれ早かれ自前のチップを持つ」と話しています。汎用のGPUは0">
+<meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1213-broadcom.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
+.num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0a4d8c;--cy:#2f7fc4;--navy:#0d2236;--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;font-feature-settings:'palt';line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topbar{background:var(--navy);color:#fff;padding:17px 34px;display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.topbar svg{width:22px;height:22px}
+.topbar a.brand{color:#fff;text-decoration:none;display:flex;align-items:center;gap:11px}
+.topbar nav{margin-left:auto;display:flex;gap:28px;font-size:12.5px;letter-spacing:.06em}
+.topbar nav a{color:#dcebf7;text-decoration:none}
+.art{max-width:780px;margin:0 auto;padding:52px 30px 70px}
+.art .tn{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.22em}
+.art h1{font-family:'Shippori Mincho',serif;font-size:29px;line-height:1.55;color:var(--navy);margin-top:12px;font-weight:700}
+.art .meta{font-size:12px;color:var(--faint);margin-top:12px}
+.art .hero{margin-top:26px}
+.art .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.art p{font-size:15px;line-height:2.0;margin-top:20px}
+.art h3{font-family:'Shippori Mincho',serif;font-size:19px;color:var(--navy);margin-top:38px;font-weight:700}
+.seebox{background:#f2f7fb;border-radius:12px;padding:18px 22px;margin-top:34px}
+.seebox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--blue)}
+.seebox p{font-size:14px;margin-top:8px;line-height:1.95}
+.weakbox{border-left:3px solid #dfe8ef;background:#f7fafc;border-radius:0 12px 12px 0;padding:18px 22px;margin-top:16px}
+.weakbox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:#8a6a1f}
+.weakbox p{font-size:14px;margin-top:8px;line-height:1.95}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:30px}
+.chip{font-size:11.5px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--blue);background:#fbfdff}
+a.chip{text-decoration:none}
+.backlinks{display:flex;gap:22px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:13px;font-weight:800}
+.backlinks a{color:var(--blue);text-decoration:none;padding:10px 4px}
+.arc{max-width:900px;margin:0 auto;padding:52px 30px 70px}
+.arc h1{font-family:'Shippori Mincho',serif;font-size:29px;color:var(--navy);font-weight:700}
+.arc .wk{margin-top:40px}
+.arc .wk h2{font-family:'Shippori Mincho',serif;font-size:16px;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:9px}
+.arc .wk h2 span{font-size:12px;color:var(--sub);margin-left:12px;font-weight:700}
+.arc a.row{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-top:none;padding:15px 20px;text-decoration:none}
+.arc a.row img.thumb{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:#0d2236}
+.arc a.row img.thumb.logo{object-fit:contain;padding:8px}
+.arc a.row:hover{background:#fbfdff}
+.arc .no{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.16em;flex:none}
+.arc .ti{font-weight:900;font-size:15px;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:22px 30px 30px;text-align:center;font-size:11.5px;color:var(--sub)}
+</style>
+<style>
+.art ul.agenda{list-style:none;margin-top:14px;padding:0}
+.art ul.agenda li{font-size:14.5px;line-height:2;color:var(--navy);font-weight:700}
+.art blockquote{margin:22px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--cy)}
+.art blockquote p{margin-top:0;font-family:'Shippori Mincho',serif;font-size:16.5px;line-height:1.9;color:var(--navy)}
+.art blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:6px}
+.art .srcs{margin-top:34px;font-size:12px;color:var(--sub);line-height:1.9}
+.art .srcs ol{padding-left:1.3em;margin-top:6px}
+</style>
+<link rel="stylesheet" href="../fl-features.css">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 11.5 L28.5 20 L20 28.5 L11.5 20 Z" fill="#fff"/></svg>FRONTIER <span style="color:#a9cbe8">LAB</span></a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div>
+<article class="art">
+<div class="tn">THEME 02 ─ 今週の論点</div>
+<h1>Broadcomの決算で見えた、専用チップへ移る理由</h1>
+<div class="meta">2026年12月（2026-12-13）─ FRONTIER LAB</div>
+<figure class="hero"><img src="../assets/theme-1213-broadcom.jpg" alt="" style="object-position:50% 50%"></figure>
+<p>こんにちは、迅です。今朝の動画のBroadcomの章を、決算説明会の原文まで戻って整理します。</p><!-- qa:ok 冒頭の挨拶は柏原の定型 -->
+<ul class="agenda"><li>→ 決算の数字</li><li>→ ホック・タンの説明</li><li>→ 汎用のGPUが損をしている2つの場面</li><li>→ 1社が何種類もチップを作る</li></ul>
+<h3>決算の数字</h3>
+<p>Broadcomは12月9日に決算を発表しました。売上は354億ドル（日本円で約5兆5,900億円）でした。前年から97%増え、LSEGがまとめた予想の348.8億ドル（日本円で約5兆5,100億円）を上回っています。</p>
+<p>伸びの中心は半導体で、前年から140%増えました。半導体が売れると一緒に使われるソフトウェアも、28%伸びています。</p>
+<h3>ホック・タンの説明</h3>
+<blockquote><p>「モデルを作る会社は遅かれ早かれ自前のAIチップを持つ。計算の運命を自分で握りたいからだ」</p><cite>── ホック・タン　Broadcom CEO（12月9日 決算説明会。原文 sooner or later, want to have your own AI compute accelerator / control your destiny）</cite></blockquote>
+<p>NVIDIAに頼り切りたくない、という各社の動機をそのまま言葉にしています。なぜ汎用のGPUより専用チップが選ばれるのか。ホック・タンは説明会で2つの場面を挙げました。</p>
+<h3>汎用のGPUが損をしている2つの場面</h3>
+<p>1つ目は0の計算です。AIの計算には答えが0と決まっている掛け算がたくさん出ます。いくつもの専門家モデルを切り替えて使う作りでは特に多くなります。GPUは0を飛ばす処理をソフトで書くので、時間も電気もかかります。専用チップなら0を飛ばす仕組みを回路に入れられるので、速く、電気も少なく済みます。</p>
+<p>2つ目はメモリです。AIが会話の途中経過を覚えておく場所をKVキャッシュと呼びます。ここに要るメモリの量はモデルごとに違います。GPUは誰が使っても同じ作りなので、少なくて済むモデルではメモリが余り、多く要るモデルでは入りきりません。</p>
+<blockquote><p>「GPUでは一つの大きさで全員に合わせることはできない」</p><cite>── ホック・タン　Broadcom CEO（12月9日 決算説明会。原文 you can not do one-size-fits-all in GPU）</cite></blockquote>
+<p>専用チップなら、そのモデルに要る量のメモリをちょうど積めます。電気とお金が足りない今、この2つの差がそのまま費用の差になります。</p>
+<h3>1社が何種類もチップを作る</h3>
+<p>ホック・タンは専用チップが用途ごとに分かれていくとも話しました。今は1世代に1種類のチップでも、次は学習用と推論用に分かれます。その先は推論の中でも工程ごとに分かれていきます。</p>
+<p>客の数が増えるうえに、1社あたりの種類も増える。Broadcomの仕事の量はこの掛け算で増えていきます。GoogleのTPUのように、モデルを作る会社が自社のチップを持つ流れはここから太くなる可能性があります。</p>
+<div class="weakbox"><div class="lb">弱いところ</div><p>調整後の粗利率は2025年2〜4月の約79%がピークでした。2026年8〜10月は約73%まで下がっています（決算発表文から計算、会社の発表は73%）。客ごとに作り込む専用チップは利益率が落ちやすい商売です。ホック・タンは「新しいチップの性能は2〜3倍になる。技術をただでは渡さない」と話し、値段を取りにいく姿勢を見せています。下げ止まるかはまだ数字に出ていません。</p></div>
+<div class="seebox"><div class="lb">次に見るところ</div><p>次の決算で、粗利率が73%から下げ止まるかを見ます。モデルを作る会社の決算説明会で、自社チップの話がどこまで具体的になるかも合わせて追います。</p></div>
+<div class="srcs">出典<ol><li>Broadcomの決算発表文 12/9（investors.broadcom.com）</li><li>CNBC 12/9・決算説明会の書き起こし（Motley Fool 12/10）</li><li>粗利率：Broadcomの決算発表（SEC 8-K）から計算</li></ol></div>
+<div class="chips"><a class="chip" href="company/broadcom.html">Broadcom</a><a class="chip" href="company/alphabet.html">Alphabet</a><a class="chip" href="company/nvidia.html">NVIDIA</a></div>
+<div class="backlinks"><a href="../index.html">← トップへ戻る</a><a href="themes-archive.html">今週の論点 →</a></div>
+</article>
+<footer>FRONTIER LAB ─ 未来に好奇心を。知性で楽観を。</footer>
+<script src="../fl-features.js" defer></script>
+</body></html>

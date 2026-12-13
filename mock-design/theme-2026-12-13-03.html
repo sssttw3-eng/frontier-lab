@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マスクが欲しいのは大規模な計算資源。テスラとの合併の話もそこに繋がる ─ FRONTIER LAB 今週の論点</title>
+<meta name="description" content="SpaceXとテスラの合併の話は評価額の差が埋まらず止まりました。それでもマスクが一番欲しがっているのは計算資源で、しかも大規模なものです。高速の通信網で繋がった大きなGPU群の貸し値は大きく上がり、5,000基に満たな">
+<link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-13-03.html">
+<meta property="og:site_name" content="FRONTIER LAB">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="マスクが欲しいのは大規模な計算資源。テスラとの合併の話もそこに繋がる ─ FRONTIER LAB 今週の論点">
+<meta property="og:description" content="SpaceXとテスラの合併の話は評価額の差が埋まらず止まりました。それでもマスクが一番欲しがっているのは計算資源で、しかも大規模なものです。高速の通信網で繋がった大きなGPU群の貸し値は大きく上がり、5,000基に満たな">
+<meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-13-03.html">
+<meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1213-musk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="マスクが欲しいのは大規模な計算資源。テスラとの合併の話もそこに繋がる ─ FRONTIER LAB 今週の論点">
+<meta name="twitter:description" content="SpaceXとテスラの合併の話は評価額の差が埋まらず止まりました。それでもマスクが一番欲しがっているのは計算資源で、しかも大規模なものです。高速の通信網で繋がった大きなGPU群の貸し値は大きく上がり、5,000基に満たな">
+<meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1213-musk.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
+.num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0a4d8c;--cy:#2f7fc4;--navy:#0d2236;--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;font-feature-settings:'palt';line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topbar{background:var(--navy);color:#fff;padding:17px 34px;display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.topbar svg{width:22px;height:22px}
+.topbar a.brand{color:#fff;text-decoration:none;display:flex;align-items:center;gap:11px}
+.topbar nav{margin-left:auto;display:flex;gap:28px;font-size:12.5px;letter-spacing:.06em}
+.topbar nav a{color:#dcebf7;text-decoration:none}
+.art{max-width:780px;margin:0 auto;padding:52px 30px 70px}
+.art .tn{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.22em}
+.art h1{font-family:'Shippori Mincho',serif;font-size:29px;line-height:1.55;color:var(--navy);margin-top:12px;font-weight:700}
+.art .meta{font-size:12px;color:var(--faint);margin-top:12px}
+.art .hero{margin-top:26px}
+.art .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.art p{font-size:15px;line-height:2.0;margin-top:20px}
+.art h3{font-family:'Shippori Mincho',serif;font-size:19px;color:var(--navy);margin-top:38px;font-weight:700}
+.seebox{background:#f2f7fb;border-radius:12px;padding:18px 22px;margin-top:34px}
+.seebox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--blue)}
+.seebox p{font-size:14px;margin-top:8px;line-height:1.95}
+.weakbox{border-left:3px solid #dfe8ef;background:#f7fafc;border-radius:0 12px 12px 0;padding:18px 22px;margin-top:16px}
+.weakbox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:#8a6a1f}
+.weakbox p{font-size:14px;margin-top:8px;line-height:1.95}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:30px}
+.chip{font-size:11.5px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--blue);background:#fbfdff}
+a.chip{text-decoration:none}
+.backlinks{display:flex;gap:22px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:13px;font-weight:800}
+.backlinks a{color:var(--blue);text-decoration:none;padding:10px 4px}
+.arc{max-width:900px;margin:0 auto;padding:52px 30px 70px}
+.arc h1{font-family:'Shippori Mincho',serif;font-size:29px;color:var(--navy);font-weight:700}
+.arc .wk{margin-top:40px}
+.arc .wk h2{font-family:'Shippori Mincho',serif;font-size:16px;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:9px}
+.arc .wk h2 span{font-size:12px;color:var(--sub);margin-left:12px;font-weight:700}
+.arc a.row{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-top:none;padding:15px 20px;text-decoration:none}
+.arc a.row img.thumb{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:#0d2236}
+.arc a.row img.thumb.logo{object-fit:contain;padding:8px}
+.arc a.row:hover{background:#fbfdff}
+.arc .no{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.16em;flex:none}
+.arc .ti{font-weight:900;font-size:15px;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:22px 30px 30px;text-align:center;font-size:11.5px;color:var(--sub)}
+</style>
+<style>
+.art ul.agenda{list-style:none;margin-top:14px;padding:0}
+.art ul.agenda li{font-size:14.5px;line-height:2;color:var(--navy);font-weight:700}
+.art blockquote{margin:22px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--cy)}
+.art blockquote p{margin-top:0;font-family:'Shippori Mincho',serif;font-size:16.5px;line-height:1.9;color:var(--navy)}
+.art blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:6px}
+.art .srcs{margin-top:34px;font-size:12px;color:var(--sub);line-height:1.9}
+.art .srcs ol{padding-left:1.3em;margin-top:6px}
+</style>
+<link rel="stylesheet" href="../fl-features.css">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 11.5 L28.5 20 L20 28.5 L11.5 20 Z" fill="#fff"/></svg>FRONTIER <span style="color:#a9cbe8">LAB</span></a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div>
+<article class="art">
+<div class="tn">THEME 03 ─ 今週の論点</div>
+<h1>マスクが欲しいのは大規模な計算資源。テスラとの合併の話もそこに繋がる</h1>
+<div class="meta">2026年12月（2026-12-13）─ FRONTIER LAB</div>
+<figure class="hero"><img src="../assets/theme-1213-musk.jpg" alt="" style="object-position:50% 35%"></figure>
+<p>こんにちは、迅です。今朝の動画で話したSpaceXとテスラの件を、計算資源の大きさという切り口から整理します。</p><!-- qa:ok 冒頭の挨拶は柏原の定型 -->
+<ul class="agenda"><li>→ 合併が止まった理由</li><li>→ 合併しなくても続く3つの協力</li><li>→ マスクが欲しいのは大規模な計算資源</li><li>→ 学習は大規模、推論は小さな設備でも回る</li><li>→ テスラとの合併の話との繋がり</li></ul>
+<h3>合併が止まった理由</h3>
+<p>両社の特別委員会が評価額などの条件で合意できず、合併の話は止まりました。テスラ側は自社の株を高く評価してほしい。SpaceX側は上乗せを払いたくない。テスラ株を1株475〜480ドル（日本円で約7万5,000円）以上で評価する必要があり、SpaceXはそこまで払いませんでした。</p>
+<blockquote><p>「2社は評価額の差を埋められなかった」</p><cite>── ブレット・ジョンセン　SpaceX CFO（12月8日 ウェルズ・ファーゴの投資家会議）</cite></blockquote>
+<p>見方も割れています。Wedbushのダン・アイブスは成立の見込みを80〜90%から下げました。今の見立ては25〜30%です（Bloomberg、12月8日）。一方でSpaceXの株主でもある投資家のダグ・クリントンは来年中に成立する確率を90%と見ています。</p>
+<h3>合併しなくても続く3つの協力</h3>
+<p>ジョンセンは同じ場で、協力は続くと話しました。挙げたのはStarlinkをサイバーキャブに、メガパックをデータセンターに、そしてチップ工場のTerafabの3つです。</p>
+<blockquote><p>「結婚が見られなくても、対等な取引を続けることが両社を良くする」</p><cite>── ブレット・ジョンセン　SpaceX CFO（12月8日 ウェルズ・ファーゴの投資家会議）</cite></blockquote>
+<h3>マスクが欲しいのは大規模な計算資源</h3>
+<blockquote><p>「高速の通信網で繋がった大規模なGPU群の貸し出し価格は大きく上がっている」</p><cite>── イーロン・マスク（12月5日 X投稿。原文 SpaceX is seeing GPU rental prices increase significantly for large blocks of GPUs with high-quality networking.）</cite></blockquote>
+<p>きっかけはB300やGB300の貸し値が11月に10%下がったのはなぜか、という質問でした。下がっているのは5,000基に満たない小さな設備の方です。GPUの値段が全部上がっているのでなく、設備の大きさで二つに分かれています。</p>
+<h3>学習は大規模、推論は小さな設備でも回る</h3>
+<p>AIモデルの学習には何万ものGPUを高速の通信網でつないだ大きな設備が要ります。推論、つまりユーザーの質問に答える処理は小さな設備でも回ります。</p>
+<p>マスク自身もこの分け方で動いています。</p>
+<blockquote><p>「Grokの推論に使う計算資源を切実に借りたい。そうすれば貸していないColossus 2を全部、学習に回せる」</p><cite>── イーロン・マスク（12月5日 X投稿）</cite></blockquote>
+<p>外へ巨大な設備を貸している会社が、推論のために別の設備を外から借りようとしています。Anthropicも同じ形です。Altimeter Capitalのブラッド・ガースナーが上場書類から計算したところ、2026年1〜9月の計算資源の費用のうち、サービスの提供に使ったのは約26%でした。残りの約74%は学習や研究に回っています。</p>
+<p>そのAnthropicはSpaceXのColossus 1を丸ごと使っています。300MWを超え、NVIDIAのGPUで22万個を超える設備です（Anthropic、5月6日）。</p>
+<h3>テスラとの合併の話との繋がり</h3>
+<p>大規模な計算資源を持つにはチップと電気と建てる速さが要ります。テスラのメガパックが電気を、Terafabがチップを担います。合併の話が止まっても協力が続くのは2社とも同じ大規模な計算資源を取りにいっているからです。2027年に合併の話がまた動くとすれば、その理由もここにあると見ています。</p>
+<div class="weakbox"><div class="lb">弱いところ</div><p>マスクの発言には売り込みの面もあります。小さなネオクラウドが減れば、計算資源を借りたい会社はSpaceXに頼むことになるからです。AnthropicとSpaceXのAI部門の契約は最大1,205億ドル（日本円で約19兆円）です。最初の固定の期間が2027年1月と3月に終わると、90日前の通知で解約できます（AnthropicのS-1）。</p></div>
+<div class="seebox"><div class="lb">次に見るところ</div><p>SpaceXの上場から180日がたった12月8日以降、ほかの株主の最大約8億株が売れるようになっています。マスク本人の株は2027年6月まで売れません。次の答え合わせは2027年1〜3月にAnthropicがSpaceXの設備を使い続けるかと、合併の話が戻るかです。</p></div>
+<div class="srcs">出典<ol><li>Bloomberg 12/8：合併協議の終了、ダン・アイブスの見方</li><li>SpaceX CFO ブレット・ジョンセン（12/8 ウェルズ・ファーゴの会議）</li><li>イーロン・マスクのX投稿 12/5</li><li>OfficeChai 11/18：ブラッド・ガースナーの計算（AnthropicのS-1/A）</li><li>Anthropic 5/6：SpaceXとの計算資源の契約</li><li>AnthropicのS-1（SEC EDGAR）</li><li>SpaceXの上場の書類 424B4</li></ol></div>
+<div class="chips"><a class="chip" href="company/tesla.html">Tesla</a><a class="chip" href="company/spacex.html">SpaceX</a><span class="chip">Anthropic</span></div>
+<div class="backlinks"><a href="../index.html">← トップへ戻る</a><a href="themes-archive.html">今週の論点 →</a></div>
+</article>
+<footer>FRONTIER LAB ─ 未来に好奇心を。知性で楽観を。</footer>
+<script src="../fl-features.js" defer></script>
+</body></html>
