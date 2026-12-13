@@ -728,24 +728,35 @@
       $all('button', dots).forEach(function (d, n) { d.classList.toggle('on', n === i); });
     }
     var selfScroll = false, selfTimer = null;
+    var pos = 0;
+    /* 表示領域に複数枚収まる場合（PCは2枚）は、スクロールできる位置までを
+       1周とする。最後の位置では残りのカードがまとめて見える。 */
+    function maxIndex() {
+      var max = grid.scrollWidth - grid.clientWidth;
+      if (max <= 0) return 0;
+      var w = cards[0].offsetWidth + 16;
+      return Math.max(0, Math.min(cards.length - 1, Math.round(max / w)));
+    }
     function go(i) {
       i = Math.max(0, Math.min(cards.length - 1, i));
+      pos = Math.min(i, maxIndex());
       selfScroll = true;
       grid.scrollTo({ left: i * (cards[0].offsetWidth + 16), behavior: 'smooth' });
       setTimeout(paint, 350);
       if (selfTimer) clearTimeout(selfTimer);
-      selfTimer = setTimeout(function () { selfScroll = false; }, 900);
+      selfTimer = setTimeout(function () { selfScroll = false; }, 1400);
     }
     /* ---- 自動回転：5秒ごとに次のカードへ進み、最後の次は先頭に戻る。
-       ホバー・タッチ・手動操作のあとは止まり、しばらくすると再開する。
+       マウスが乗っていても回し続ける（止まって見えないように）。
+       タッチ・手動操作のあとは少し止まり、しばらくすると再開する。
        画面の外にある間、タブが裏の間、カードを開いている間と、
        prefers-reduced-motion のときは回さない ---- */
-    var AUTO_MS = 5000, RESUME_MS = 8000;
+    var AUTO_MS = 5000, RESUME_MS = 5000;
     var autoTimer = null, resumeTimer = null;
-    var hovering = false, touching = false, inView = true;
+    var touching = false, inView = true;
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function autoWanted() {
-      return !reduced && inView && !hovering && !touching && !document.hidden &&
+      return !reduced && inView && !touching && !document.hidden &&
         !sec.querySelector('.theme.open');
     }
     function stopAuto() {
@@ -756,8 +767,7 @@
       if (!autoWanted()) return;
       autoTimer = setInterval(function () {
         if (!autoWanted()) return;
-        var n = current() + 1;
-        go(n >= cards.length ? 0 : n);
+        go(pos >= maxIndex() ? 0 : pos + 1);
       }, AUTO_MS);
     }
     function pauseAuto() {
@@ -769,7 +779,7 @@
     ctl.querySelector('.fl-spot-next').addEventListener('click', function () { go(current() + 1); pauseAuto(); });
     grid.addEventListener('scroll', function () {
       paint();
-      if (!selfScroll) pauseAuto();
+      if (!selfScroll) { pos = Math.min(current(), maxIndex()); pauseAuto(); }
     }, { passive: true });
     grid.setAttribute('tabindex', '0');
     grid.addEventListener('keydown', function (e) {
@@ -777,8 +787,6 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); pauseAuto(); }
     });
     grid.addEventListener('click', function () { pauseAuto(); });
-    sec.addEventListener('mouseenter', function () { hovering = true; stopAuto(); });
-    sec.addEventListener('mouseleave', function () { hovering = false; startAuto(); });
     grid.addEventListener('touchstart', function () { touching = true; stopAuto(); }, { passive: true });
     grid.addEventListener('touchend', function () { touching = false; pauseAuto(); }, { passive: true });
     grid.addEventListener('touchcancel', function () { touching = false; pauseAuto(); }, { passive: true });
@@ -788,7 +796,7 @@
           inView = x.isIntersecting;
           if (inView) startAuto(); else stopAuto();
         });
-      }, { threshold: 0.2 }).observe(sec);
+      }, { threshold: 0.05 }).observe(sec);
     }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stopAuto(); else startAuto();
