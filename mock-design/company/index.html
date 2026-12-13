@@ -241,13 +241,7 @@ a.fl6-card:hover{background:rgba(255,255,255,.11);border-color:rgba(212,162,74,.
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
 <script id="fl-mode-js">
 (function(){
-var KEY='fl-mode',mode='browse';
-try{mode=localStorage.getItem(KEY)||'browse'}catch(e){}
-if(/[?&]mode=shoot/.test(location.search))mode='shoot';
-if(/[?&]mode=browse/.test(location.search))mode='browse';
-var bar=document.createElement('div');bar.className='modebar';bar.setAttribute('role','group');bar.setAttribute('aria-label','表示モード');
-bar.innerHTML='<button type="button" data-m="browse">閲覧モード</button><button type="button" data-m="shoot">撮影モード</button>';
-document.body.appendChild(bar);
+var mode='browse';
 var CARDSEL='.card,.ncard,.tcard,.xcard,.layer,.frow,.theme,.prow';
 function setup(){
   document.querySelectorAll(CARDSEL).forEach(function(c){
@@ -275,11 +269,8 @@ function setup(){
 function apply(){
   document.body.classList.toggle('shoot',mode==='shoot');
   document.body.classList.toggle('browse',mode==='browse');
-  bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode)});
-  try{localStorage.setItem(KEY,mode)}catch(e){}
   setup();
 }
-bar.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;apply()})});
 apply();
 })();
 </script>
