@@ -188,7 +188,44 @@
       }
     });
   }
+  // gate.js を読み込んでいないページ（資料保管庫・今週の論点・My Page・検索・
+  // 活用ガイド等）では data-fl-state が確定せず、バッジが出なかった。
+  // 判定専用モード（fl-gate-mode=state：ロック表示はしない）で gate.js を
+  // 後から読み込み、全ページでログイン状態を表示できるようにする（2026-12-13）。
+  var loginStateRequested = false;
+  function ensureLoginState() {
+    if (loginStateRequested) return;
+    if (!document.querySelector('.fl-login-status')) return;
+    if (document.documentElement.getAttribute('data-fl-state')) return;
+    var hasGate = $all('script[src]').some(function (sc) { return /join\/gate\.js(?:[?#]|$)/.test(sc.getAttribute('src') || ''); });
+    if (hasGate) return;
+    loginStateRequested = true;
+    if (!document.querySelector('meta[name="fl-gate-mode"]')) {
+      var meta = document.createElement('meta');
+      meta.name = 'fl-gate-mode'; meta.content = 'state';
+      document.head.appendChild(meta);
+    }
+    var loadGate = function () {
+      var g = document.createElement('script');
+      g.src = abs('join/gate.js');
+      g.onerror = function () {
+        // 読み込めない場合は、gate.js が未接続時に行うのと同じ
+        // localStorage のトークン有無だけで表示を確定させる
+        var tok = null;
+        try { tok = localStorage.getItem('fl_member'); } catch (e) {}
+        document.documentElement.setAttribute('data-fl-state', tok ? 'member' : 'guest');
+      };
+      document.head.appendChild(g);
+    };
+    var hasConfig = $all('script[src]').some(function (sc) { return /join\/config\.js(?:[?#]|$)/.test(sc.getAttribute('src') || ''); }) || window.FL_JOIN;
+    if (hasConfig) { loadGate(); return; }
+    var c = document.createElement('script');
+    c.src = abs('join/config.js');
+    c.onload = loadGate; c.onerror = loadGate;
+    document.head.appendChild(c);
+  }
   function watchLoginStatus() {
+    ensureLoginState();
     paintLoginStatus();
     if (loginStatusObserver || !window.MutationObserver) return;
     loginStatusObserver = new MutationObserver(function () { paintLoginStatus(); });
