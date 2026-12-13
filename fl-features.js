@@ -738,15 +738,15 @@
     /* ---- 自動回転：5秒ごとに次のカードへ進み、最後の次は先頭に戻る。
        マウスが乗っていても回し続ける（止まって見えないように）。
        タッチ・手動操作のあとは少し止まり、しばらくすると再開する。
-       画面の外にある間、タブが裏の間、カードを開いている間と、
-       prefers-reduced-motion のときは回さない ---- */
-    var AUTO_MS = 5000, RESUME_MS = 5000;
+       画面の外にある間、タブが裏の間と、
+       prefers-reduced-motion のときは回さない。カードをクリックして
+       本文を開いても止めない（開いたまま止まり続けるため、2026-12-13） ---- */
+    var AUTO_MS = 5000, RESUME_MS = 2500;
     var autoTimer = null, resumeTimer = null;
     var touching = false, inView = true;
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function autoWanted() {
-      return !reduced && inView && !touching && !document.hidden &&
-        !sec.querySelector('.theme.open');
+      return !reduced && inView && !touching && !document.hidden;
     }
     function stopAuto() {
       if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
@@ -775,7 +775,6 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); pauseAuto(); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); pauseAuto(); }
     });
-    grid.addEventListener('click', function () { pauseAuto(); });
     grid.addEventListener('touchstart', function () { touching = true; stopAuto(); }, { passive: true });
     grid.addEventListener('touchend', function () { touching = false; pauseAuto(); }, { passive: true });
     grid.addEventListener('touchcancel', function () { touching = false; pauseAuto(); }, { passive: true });
