@@ -209,6 +209,9 @@ h2.sec.mplist-sec{font-size:17px}
 .card.mplist-card{padding:14px 16px}
 .fl-facts th{color:var(--sub);font-weight:800}
 footer.site{margin-top:44px;background:#fff}
+.mp-sec-ic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:#eef5fa;color:#0067b9;flex:none;transform:translateY(3px)}
+.mp-sec-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:720px){.mp-sec-ic{width:26px;height:26px;border-radius:8px}.mp-sec-ic svg{width:15px;height:15px}}
 @media(max-width:720px){
 .wrap{padding:0 16px}.mp-head{padding-top:24px}h1{font-size:23px}
 .invlist{grid-template-columns:1fr}.invlist .irow:nth-child(2){border-top:1px solid #edf2f6}
@@ -254,9 +257,9 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
 </div>
 </div>
 
-<div class="mp-two"><div><h2 class="sec mplist-sec">深掘り企業</h2>
+<div class="mp-two"><div><h2 class="sec mplist-sec"><span class="mp-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>深掘り企業</h2>
 <div class="card mplist-card">
-<p>「深掘りに追加」で登録した会社が並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
+<p><b>継続して追う会社</b>の一覧です。「深掘りに追加」で登録した会社が並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
 <ul class="mplist" id="fl-follow-list"></ul>
 <p id="fl-follow-empty" class="fl-empty" style="display:none"><b>まだ深掘り企業がありません。</b><br><a href="company/index.html">企業一覧</a>から、気になる会社を1社選んでください。</p>
 <div class="mpadd">
@@ -266,9 +269,9 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
 </div>
 </div>
 
-</div><div><h2 class="sec mplist-sec">あとで読む</h2>
+</div><div><h2 class="sec mplist-sec"><span class="mp-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span>あとで読む</h2>
 <div class="card mplist-card">
-<p>「あとで読む」で保存したものが並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
+<p><b>一度読む見解・論点</b>の保存先です。「あとで読む」で保存したものが並びます（このブラウザに保存）。ここから追加・削除もできます。</p>
 <ul class="mplist" id="fl-later-list"></ul>
 <p id="fl-later-empty" class="fl-empty" style="display:none"><b>あとで読むはまだ空です。</b><br>気になる論点や見解で「あとで読む」を押すと、ここに残ります。</p>
 <div class="mpadd">
