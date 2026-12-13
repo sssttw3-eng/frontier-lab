@@ -447,7 +447,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     var href=c.getAttribute('href')||'';
     var slug=href.replace(/\.html$/,'');
     if(DEEP6.indexOf(slug)>=0){
-      var t=document.createElement('span');t.className='fl-star-badge';t.title='6社特集';t.setAttribute('aria-label','6社特集');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';c.appendChild(t);
+      var t=document.createElement('span');t.className='fl-star-badge';t.title='6社特集';t.setAttribute('aria-label','6社特集');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';c.classList.add('fl-has-star');c.appendChild(t);
     }
   });
   var q=document.getElementById('fl-company-q');
