@@ -270,6 +270,13 @@ h2.sec{font-size:19px;margin:24px 0 4px}
 .fl-vmore-btn:hover{background:#0a4d8c}
 @media (max-width:820px){.fl-vmore-btn{padding:11px 24px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.fl-vmore-clip,.fl-vmore .vcard.fl-vmore-extra,.fl-vmore-veil,.fl-vmore-btn{transition:none}}
+
+/* 資料保管庫スマホ表示の動画サムネイルのみ表示（2026-12-13）：タイトル・日付・企業タグは出さず、サムネイルだけのグリッドにする。PCは現行維持 */
+@media(max-width:820px){
+.vgrid.dense{gap:8px}
+.vgrid.dense .vcard{border-radius:10px}
+.vgrid.dense .vcard .bd{display:none}
+}
 </style>
 <link rel="stylesheet" href="../fl-features.css">
 </head><body>
