@@ -375,7 +375,7 @@
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 
-  /* ============ お知らせ：YouTube（videos.json）・X（x-posts.json）・今週の論点の更新を日付順に統合し、最新3件を1行ずつ表示 ============ */
+  /* ============ お知らせ：YouTube（videos.json）・X（x-posts.json）・更新情報（updates.json：今週の論点／企業ページの論点更新）を日付順に統合し、最新3件を1行ずつ表示 ============ */
   function noticeList() {
     var list = $('[data-fl-news-list]');
     var track = $('.flab-track');
@@ -384,7 +384,7 @@
     function getJson(name) {
       return fetch(abs(name)).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }).catch(function () { return null; });
     }
-    Promise.all([getJson('videos.json'), getJson('x-posts.json')]).then(function (res) {
+    Promise.all([getJson('videos.json'), getJson('x-posts.json'), getJson('updates.json')]).then(function (res) {
       var vids = (res[0] && res[0].items) || [];
       var xposts = (res[1] && res[1].items) || [];
       var items = [];
@@ -403,7 +403,24 @@
       });
       var themeEl = $('[data-fl-new]');
       var themeDate = themeEl ? themeEl.getAttribute('data-fl-new') : '';
-      if (themeDate) items.push({ date: themeDate, kind: '今週の論点', text: '今週の論点と決算カレンダーを更新しました', href: 'mock-design/themes-archive.html', ext: false });
+      // updates.json：1件追加すればお知らせに日付順で混ざる。
+      //   今週の論点: {date, type:'theme', text?, href?}
+      //   企業ページの論点更新: {date, type:'company', company:'NVIDIA', href:'mock-design/company/nvidia.html'}
+      //   その他: {date, kind:'お知らせ', text:'…', href:'…'}
+      var updates = (res[2] && res[2].items) || [];
+      var hasThemeUpdate = false;
+      updates.forEach(function (it) {
+        if (!it || !it.date) return;
+        if (it.type === 'company' && it.company) {
+          items.push({ date: it.date, kind: '論点更新', text: it.text || (it.company + 'の論点を更新しました'), href: it.href || 'mock-design/company/', ext: false });
+        } else if (it.type === 'theme') {
+          hasThemeUpdate = true;
+          items.push({ date: it.date, kind: '今週の論点', text: it.text || '今週の論点を更新しました', href: it.href || 'mock-design/themes-archive.html', ext: false });
+        } else if (it.text) {
+          items.push({ date: it.date, kind: it.kind || 'お知らせ', text: it.text, href: it.href || '#news', ext: !!it.ext });
+        }
+      });
+      if (themeDate && !hasThemeUpdate) items.push({ date: themeDate, kind: '今週の論点', text: '今週の論点を更新しました', href: 'mock-design/themes-archive.html', ext: false });
       items.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
       if (list && items.length) {
         list.innerHTML = items.slice(0, 3).map(function (it) {
@@ -425,6 +442,7 @@
       // フッターの最終更新は、論点の更新日と最新動画日の新しい方に合わせる
       if (fmeta && uniq.length) {
         var latest = uniq[0].date > themeDate ? uniq[0].date : themeDate;
+        updates.forEach(function (it) { if (it && it.date && it.date > latest) latest = it.date; });
         var lm = /^(\d{4})-(\d{2})-(\d{2})/.exec(latest || '');
         if (lm) fmeta.textContent = fmeta.textContent.replace(/最終更新：\d{4}年\d{1,2}月\d{1,2}日/, '最終更新：' + lm[1] + '年' + (+lm[2]) + '月' + (+lm[3]) + '日');
       }

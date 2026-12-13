@@ -1,0 +1,11 @@
+{
+ "description": "トップのお知らせ欄に出す更新情報。itemsに1件追加すると、日付順に混ざって最新3件に表示されます。今週の論点: {date, type: theme, text(任意), href(任意)}／企業ページの論点更新: {date, type: company, company: 会社名, href: 企業ページのURL}（「〇〇の論点を更新しました」と表示）／その他: {date, kind, text, href}",
+ "items": [
+  {
+   "date": "2026-12-13",
+   "type": "theme",
+   "text": "今週の論点を更新しました",
+   "href": "mock-design/themes-archive.html"
+  }
+ ]
+}
