@@ -350,6 +350,38 @@
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+
+  /* ============ X投稿お知らせ：x-posts.json の最新投稿に日付・抜粋・リンク・画像を合わせる ============ */
+  function xNotice() {
+    var box = $('.fl-xnotice');
+    if (!box) return;
+    fetch(abs('x-posts.json')).then(function (r) {
+      if (!r.ok) throw new Error('x-posts');
+      return r.json();
+    }).then(function (d) {
+      var items = (d && d.items) || [];
+      var best = null;
+      items.forEach(function (it) {
+        if (!it || !it.date || !it.id) return;
+        if (!best || it.date > best.date) best = it;
+      });
+      if (!best) return;
+      var url = 'https://x.com/' + ((d && d.account) || 'web700marketing') + '/status/' + best.id;
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(best.date);
+      var dateEl = box.querySelector('[data-fl-x-date]');
+      if (dateEl && m) dateEl.textContent = m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日';
+      var exEl = box.querySelector('[data-fl-x-excerpt]');
+      if (exEl && best.text) exEl.textContent = best.text;
+      var linkEl = box.querySelector('[data-fl-x-link]');
+      if (linkEl) linkEl.href = url;
+      var thumbEl = box.querySelector('[data-fl-x-thumb]');
+      if (thumbEl) {
+        thumbEl.href = url;
+        if (best.image) thumbEl.innerHTML = '<img loading="lazy" src="' + escapeHtml(best.image) + '" alt="">';
+      }
+    }).catch(function () { /* 取れないときはHTMLの初期表示のまま */ });
+  }
+
   /* ============ YouTube更新お知らせ：videos.json の最新動画に日付とリンクを合わせる ============ */
   function ytNotice() {
     var box = $('.fl-ytnotice');
@@ -963,6 +995,7 @@
   function init() {
     unifyNav();
     ytNotice();
+    xNotice();
     watchLoginStatus();
     brandOnlyMobile();
     tabbar();
