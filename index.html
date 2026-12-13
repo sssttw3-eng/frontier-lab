@@ -271,7 +271,12 @@ section.blk{padding-top:36px}
 .ctaband .btnwhite{font-size:13px;padding:11px 22px}
 .ctaband .lplink{font-size:12.5px}
 @media(max-width:620px){.pricebox{padding:14px;gap:10px}.pricebox .pr{font-size:20px}.ctaband .in{padding:28px 18px;gap:14px}.ctaband h2{font-size:20px}.ctaband .pr{font-size:20px}}
-</style></head>
+</style><style>/* 注目企業カード高さ統一（2026-12-13）: 全行を同じ高さにし、分野タグ折り返し有無で高さが変わらないようにする */
+.mapgrid{grid-auto-rows:1fr}
+.mapcell{min-height:88px;box-sizing:border-box;align-content:center}
+@media(max-width:820px){.mapcell{min-height:62px}}
+</style>
+</head>
 <body>
 <div class="hero">
 <img class="bg" src="https://images-assets.nasa.gov/image/iss074e0494675/iss074e0494675~orig.jpg" alt="">
