@@ -106,10 +106,14 @@ a.fl-login-status.is-guest:hover{ border-color:var(--fl-blue); color:var(--fl-bl
   background:var(--fl-sky); border:1px solid var(--fl-line); border-radius:999px; padding:2px 10px;
   margin-left:8px; vertical-align:middle; white-space:nowrap;
 }
-.fl-badge-soon{
-  display:inline-block; font-size:11px; font-weight:900; color:#7a5b12;
-  background:#fdf6e3; border:1px solid var(--fl-gold); border-radius:999px; padding:2px 9px;
-  margin-left:8px; vertical-align:middle; white-space:nowrap;
+/* 6社特集の星マーク（2026-12-13）: 黄色い「6社特集」バッジを星SVGに置換 */
+.fl-star-badge{
+  display:inline-flex; align-items:center; margin-left:6px; vertical-align:middle; flex:none;
+}
+.fl-star-badge svg{ width:15px; height:15px; fill:#e3a008; display:block; }
+@media (max-width:820px){
+  .fl-star-badge{ margin-left:4px; }
+  .fl-star-badge svg{ width:13px; height:13px; }
 }
 .fl-stale-note{ font-size:12.5px; color:var(--fl-sub); margin-top:6px; }
 a.fl-is-read, .fl-is-read{ opacity:.62; }
