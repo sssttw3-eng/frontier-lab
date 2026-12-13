@@ -741,7 +741,7 @@
        画面の外にある間、タブが裏の間と、
        prefers-reduced-motion のときは回さない。カードをクリックして
        本文を開いても止めない（開いたまま止まり続けるため、2026-12-13） ---- */
-    var AUTO_MS = 5000, RESUME_MS = 2500;
+    var AUTO_MS = 3800, RESUME_MS = 2500;
     var autoTimer = null, resumeTimer = null;
     var touching = false, inView = true;
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
