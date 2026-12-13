@@ -453,3 +453,21 @@ body.fl-coacc-on .fl-coacc-panel > .ecorow:last-of-type{ border-bottom:1px solid
 
 /* 見解ありバッジは廃止。キャッシュされた旧HTMLが生成しても表示しない */
 .fl-badge-view{display:none!important}
+
+/* ---- スマホ文字サイズ統一（2026-12-13）----
+   My Pageスマホ表示（h1 23px／セクション見出し17px／本文12.5px）の水準に揃える。
+   デッキのスライド内（.slide）は対象外。PC表示は変更なし。 */
+@media(max-width:820px){
+  body{font-size:13px!important}
+  p:not(.slide p),li:not(.slide li){font-size:12.5px;line-height:1.75}
+  h1:not(.slide h1){font-size:23px!important;line-height:1.45}
+  h2:not(.slide h2){font-size:17px!important;line-height:1.5}
+  h3:not(.slide h3){font-size:15px!important;line-height:1.55}
+  /* トップのファーストビュー・タイトルを小さく */
+  .hero h1{font-size:25px!important;line-height:1.55}
+  .hero .lead{font-size:13px!important;line-height:1.9;margin-top:16px}
+  .hero .kick{font-size:11px;margin-bottom:10px}
+  .hero .cta{margin-top:22px;gap:10px}
+  .hero .btn1,.hero .btn2{font-size:13.5px;padding:12px 22px}
+  .hero .hin{padding:28px 20px 32px}
+}
