@@ -64,11 +64,6 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 }.ceowrap{display:flex;gap:26px;margin-top:14px;align-items:flex-start}.ceoquote{font-family:'Shippori Mincho',serif;font-size:19px;font-weight:700;line-height:1.75;color:#0d2236;margin:14px 0 0}.ceoquote.en{font-family:'Zen Kaku Gothic New',sans-serif;font-size:13.5px;font-weight:500;font-style:italic;color:#5a7185;line-height:1.8;margin-top:8px}.ceoqsrc{font-size:12.5px;line-height:1.8;color:#5a7185;margin:8px 0 10px}.ceoqsrc a{color:#0a4d8c}.ceophoto{flex:0 0 200px}.ceowrap>div:last-child{min-width:0;flex:1}.ceophoto img{width:200px;height:200px;object-fit:cover;border-radius:16px;display:block}.ceoname{font-family:'Shippori Mincho',serif;font-size:22px;font-weight:700;color:var(--navy,#0d2236);margin:6px 0 4px}.ceotitle{font-size:14.5px;color:#3d5468;margin:0 0 10px}.ceosrc{font-size:12.5px;line-height:1.8;color:#5a7185;margin:0}.ceosrc a{color:#0a4d8c}@media(max-width:620px){.ceowrap{flex-direction:column;gap:14px}.ceophoto{flex:none}}</style>
 <style id="fl-mode">
 /* --- mode switch (M7) --- */
-.modebar{position:fixed;left:14px;bottom:14px;z-index:300;display:flex;gap:4px;background:rgba(13,34,54,.92);border-radius:999px;padding:4px;box-shadow:0 10px 30px rgba(13,34,54,.28)}
-.modebar button{border:0;background:transparent;color:#cfe3f2;font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.08em;padding:12px 16px;min-height:44px;border-radius:999px;cursor:pointer}
-.modebar button.on{background:#fff;color:#0d2236}
-body.shoot .modebar{opacity:.45}
-body.shoot .modebar:hover{opacity:1}
 body.browse .flx{cursor:pointer}
 .flx .flxp.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .flx.open{box-shadow:0 0 0 2px #2f7fc4,0 14px 34px rgba(11,48,84,.13)}
@@ -82,7 +77,7 @@ body.shoot .src span:last-child{visibility:hidden}
 body.shoot .hero .hin{padding-bottom:25vh}
 body.shoot .hero .credit{display:none}
 @media(min-width:900px){body.shoot .hero .hin{max-width:920px}}
-@media print{.modebar{display:none}.flx .flxp.clamped{display:block;-webkit-line-clamp:unset;overflow:visible}.flx .flxhint{display:none}}
+@media print{.flx .flxp.clamped{display:block;-webkit-line-clamp:unset;overflow:visible}.flx .flxhint{display:none}}
 </style>
 <style id="fl-pack">
 /* === FL PACK 2026-11-28: view presentation layer (staging proposal) === */
@@ -107,9 +102,7 @@ body.shoot .numcard .nv{font-size:31px}
 body.shoot .numcard .nn{font-size:16.5px;line-height:1.9}
 body.shoot ul.slist li{font-size:18.5px;line-height:2}
 body.shoot .weakbox{font-size:18.5px;line-height:2}
-body.shoot .modebar{opacity:0}
-body.shoot .modebar:hover{opacity:1}
-</style><link rel="stylesheet" href="../../fl-features.css">
+</style><link rel="stylesheet" href="../../fl-features.css?v=20261213-modebar">
 <style id="fl-phase2">
 /* === PHASE2 2026-12-11: new-format 4 points (numbers infographic / headings / strength-weakness / official link) === */
 h2.sec{font-family:'Shippori Mincho',serif}
@@ -151,13 +144,7 @@ body.shoot .nfig{width:92px}body.shoot ul.slist li{font-size:18.5px}
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
 <script id="fl-mode-js">
 (function(){
-var KEY='fl-mode',mode='browse';
-try{mode=localStorage.getItem(KEY)||'browse'}catch(e){}
-if(/[?&]mode=shoot/.test(location.search))mode='shoot';
-if(/[?&]mode=browse/.test(location.search))mode='browse';
-var bar=document.createElement('div');bar.className='modebar';bar.setAttribute('role','group');bar.setAttribute('aria-label','表示モード');
-bar.innerHTML='<button type="button" data-m="browse">閲覧モード</button><button type="button" data-m="shoot">撮影モード</button>';
-document.body.appendChild(bar);
+var mode='browse';
 var CARDSEL='.card,.ncard,.tcard,.xcard,.layer,.frow,.theme,.prow';
 function setup(){
   document.querySelectorAll(CARDSEL).forEach(function(c){
@@ -185,11 +172,8 @@ function setup(){
 function apply(){
   document.body.classList.toggle('shoot',mode==='shoot');
   document.body.classList.toggle('browse',mode==='browse');
-  bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode)});
-  try{localStorage.setItem(KEY,mode)}catch(e){}
   setup();
 }
-bar.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;apply()})});
 apply();
 })();
 </script>
@@ -231,5 +215,5 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
   }, true);
 })();
 </script>
-<script src="../../fl-features.js" defer></script>
+<script src="../../fl-features.js?v=20261213-modebar" defer></script>
 </body></html>
