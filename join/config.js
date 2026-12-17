@@ -9,6 +9,7 @@ window.FL_JOIN = {
   FREE_NOTE: '1月31日までに入会すると、2月1日まで無料です',
   PRICE_YEN: 2980, FREE_UNTIL: '2027年1月31日', FIRST_BILL: '2027年2月1日',
   NEXT_PRICE_YEN: 5000, NEXT_PRICE_FROM: '2027年4月以降',
+  SALES_START: '2026-12-25T00:00:00+09:00',   // 受付開始。WORKER_URL を入れるのはこの日以降
   // 動画など、会員以外にはロック表示にするリンク
   LOCK_LINKS: 'a[href*="youtube.com/watch"],a[href*="youtu.be/"],[data-fl-lock]'
 };
