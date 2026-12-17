@@ -58,7 +58,7 @@
   gtag('js',new Date());
   gtag('config',mid,{...attrs,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
   const track = (event, extra={}) => gtag('event',event,{...attrs,...extra});
-  track('page_view');
+  track('fl_page_attr');
   document.addEventListener('click',e=>{
     const a=e.target.closest('[data-event]');
     if (!a) return;
