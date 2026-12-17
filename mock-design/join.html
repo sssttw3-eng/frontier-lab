@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ja"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>会員募集 ─ FRONTIER LAB</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
 <meta name="description" content="FRONTIER LABは、米国株の個別企業を中心に数字と出典で読み解く会員制コミュニティです。">
@@ -394,45 +394,8 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 </div></div>
 
 <footer class="site"><div class="wrap"><div style="display:flex;gap:22px;flex-wrap:wrap;font-size:12px;margin-bottom:14px"><a href="legal.html">特定商取引法に基づく表記</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#terms">利用規約</a><a href="legal.html#disclaimer">免責事項</a><a href="archive.html">資料保管庫</a><a href="guide.html">活用ガイド</a><a href="../index.html">トップへ</a></div><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
-<script>if(location.search){document.querySelectorAll('a[href="apply.html"]').forEach(function(a){a.href='apply.html'+location.search;});}</script>
-<!-- fl-analytics: mode=prod page=join id=G-2F0RM27PMP -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
-(function(){
-  var PAGE_ID = 'join';
-  var MID = 'G-2F0RM27PMP';
-  function baseParams(extra){
-    var p = {page_id: PAGE_ID, page_path: location.pathname, page_location: location.href, page_title: document.title};
-    if (extra) for (var k in extra) p[k] = extra[k];
-    return p;
-  }
-  window.flTrack = function(eventName, params){
-    try { gtag('event', eventName, baseParams(params || {})); } catch(e) {}
-  };
-  // page_view
-  window.flTrack('page_view', {});
-  // click: data-event を持つ要素（委譲で動的要素にも対応）
-  document.addEventListener('click', function(e){
-    var el = e.target && e.target.closest ? e.target.closest('[data-event]') : null;
-    if (!el) return;
-    var name = el.getAttribute('data-event');
-    if (!name) return;
-    var params = {};
-    for (var i = 0; i < el.attributes.length; i++) {
-      var a = el.attributes[i];
-      if (a.name.indexOf('data-event-') === 0) params[a.name.slice(11).replace(/-/g, '_')] = a.value;
-    }
-    if (el.getAttribute('href')) params.link_url = el.getAttribute('href');
-    var txt = (el.textContent || '').trim().slice(0, 80);
-    if (txt) params.link_text = txt;
-    window.flTrack(name, params);
-  }, true);
-})();
-</script>
+
+<script src="../join/attribution.js"></script>
 <script>(function(){var links={};document.querySelectorAll('.toc a[data-toc]').forEach(function(a){links[a.getAttribute('data-toc')]=a;});
 function setCurrent(id){Object.keys(links).forEach(function(k){links[k].classList.toggle('current',k===id);});
 var a=links[id];if(a&&window.innerWidth<=1023){a.scrollIntoView({block:'nearest',inline:'center'});}}

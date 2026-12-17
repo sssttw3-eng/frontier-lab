@@ -18,10 +18,10 @@
   // 入力
   var f = $('form[data-fl-apply]');
   if (f) {
-    var s = get(), ref = q.get('src') || s.ref || '';
+    var s = get(), ref = window.labSource ? (window.labSource.campaign || window.labSource.survey(q.get('src'))) : '';
     ['nickname', 'email', 'source'].forEach(function (k) { if (s[k] && f[k]) f[k].value = s[k]; });
     if (s.email && f.email2) f.email2.value = s.email;
-    if (ref && f.source && !f.source.value) f.source.value = ref;
+    if (ref && window.labSource.survey(ref) && f.source && !f.source.value) f.source.value = ref;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var n = f.nickname.value.trim(), m = f.email.value.trim();
@@ -52,7 +52,7 @@
       if (!api) { err('決済の受付準備が整っていないため、まだお申し込みいただけません。受付を開始したら、このページでご案内します。'); return; }
       var label = pay.textContent; pay.disabled = true; pay.textContent = '決済画面を準備しています';
       fetch(api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nickname: a.nickname, email: a.email, source: a.source || a.ref || '', agreed: true }) })
+        body: JSON.stringify({ nickname: a.nickname, email: a.email, source: window.labSource ? (window.labSource.video(a.ref) || window.labSource.survey(a.source) || window.labSource.survey(a.ref)) : '', survey_source: window.labSource ? window.labSource.survey(a.source) : '', agreed: true }) })
         .then(function (r) { return r.json(); })
         .then(function (d) { if (!d.url) throw 0; location.href = d.url; })
         .catch(function () { err('決済画面を開けませんでした。少し時間をおいて、もう一度お試しください。'); pay.textContent = label; upd(); });
