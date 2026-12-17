@@ -2,8 +2,8 @@
 window.FL_JOIN = {
   WORKER_URL: '',                       // 決済worker（Cloudflare Workers）の接続先。実装とデプロイ手順は workspace/frontier-lab-growth/payments/ の設計書。未設定の間、確認画面は「受付準備中」を表示し、決済には進まない
   JOIN_URL: '/frontier-lab/mock-design/join.html',   // ゲートの「参加する」ボタンの行き先
-  PAYMENT_LINK: '',                     // 未使用。初回請求日を2027年2月1日に固定する条件は決済リンクでは実現できないため、worker経由のCheckoutに統一した（2026-11-28）
-  FREE_DEADLINE: '2027-01-31T23:59:59+09:00',   // これを過ぎるとゲートの「無料です」の文が消える
+  PAYMENT_LINK: '',                     // 未使用。決済はworker経由のCheckoutに統一
+  FREE_DEADLINE: '',                    // 無料期間は廃止（2026-12-17決定）
   CONTACT_CONFIRMED: false,      // frontierlab.jp@gmail.com の受信を柏原が確かめたら true
   PORTAL_LOGIN_CONFIRMED: false, // Stripe契約管理のログインリンクを有効にしたら true
   FREE_NOTE: '',                 // 無料期間は廃止（2026-12-17 柏原決定：入会日に即時課金）
