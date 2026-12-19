@@ -100,8 +100,8 @@ table{font-size:12.5px}th,td{padding:9px 12px}
 <div id="view-input">
 <div class="steps"><span class="on">1. 入力</span><span>2. 確認</span><span>3. 完了</span></div>
 <h1>法人プランのお問い合わせ</h1>
-<p class="lead">法人プランのご相談・お申込みを受け付けるフォームです。内容を確認のうえ、担当からご連絡します。法人プランの料金は、利用人数やご希望の内容に応じて個別にご案内します。このフォームの送信だけで料金が発生することはありません。</p>
-<p class="prep">現在、フォームの受付準備中です。お問い合わせは<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>へメールでお願いします。</p>
+<p class="lead">法人プランのご相談は、現在メールで受け付けています。料金は利用人数やご希望の内容に応じて個別にご案内します。</p>
+<p class="prep">フォームの受付は準備中です。下の入力欄は使えません。<a href="mailto:frontierlab.jp@gmail.com?subject=%E3%80%90FRONTIER%20LAB%E3%80%91%E6%B3%95%E4%BA%BA%E3%83%97%E3%83%A9%E3%83%B3%E3%81%AE%E7%9B%B8%E8%AB%87">frontierlab.jp@gmail.com へメールで相談する</a>（会社名・担当者名・利用人数の目安を書いてください）。</p>
 <form id="corp-form" novalidate>
 <div class="fld"><label for="company">会社名</label><input id="company" name="company" type="text" autocomplete="organization"></div>
 <div class="fld"><label for="person">担当者名</label><input id="person" name="person" type="text" autocomplete="name"></div>
@@ -142,24 +142,15 @@ table{font-size:12.5px}th,td{padding:9px 12px}
 <p class="note">法人プランの料金は、ご相談内容を確認して個別にご案内します。この時点では契約や請求は発生しません。</p>
 </div>
 
-<div id="view-done" hidden>
-<div class="steps"><span>1. 入力</span><span>2. 確認</span><span class="on">3. 完了</span></div>
-<div class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h1>受付が完了しました</h1>
-<p class="hello">お問い合わせありがとうございます。</p>
-<p class="lead" style="text-align:center">担当から、<span id="d-email"></span>へご連絡します。内容によっては、返信まで数日いただく場合があります。</p>
-<p class="note" style="text-align:center">しばらくたっても連絡がない場合は、お手数ですが<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>までご連絡ください。</p>
-<p style="text-align:center;margin-top:26px"><a class="btn sub" href="join.html">参加ページへ戻る</a></p>
-</div>
-
 </div>
 <footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
 <script>
 (function(){
   var form = document.getElementById('corp-form');
   var err = document.getElementById('corp-error');
-  var vIn = document.getElementById('view-input'), vCf = document.getElementById('view-confirm'), vDn = document.getElementById('view-done');
-  function show(v){ [vIn, vCf, vDn].forEach(function(x){ x.hidden = x !== v; }); window.scrollTo(0, 0); }
+  var vIn = document.getElementById('view-input'), vCf = document.getElementById('view-confirm');
+  function show(v){ [vIn, vCf].forEach(function(x){ x.hidden = x !== v; }); window.scrollTo(0, 0); }
+  form.querySelectorAll('input,select,textarea,button').forEach(function(el){ el.disabled = true; });
   function val(id){ return document.getElementById(id).value.trim(); }
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -174,7 +165,6 @@ table{font-size:12.5px}th,td{padding:9px 12px}
     document.getElementById('c-email').textContent = email;
     document.getElementById('c-size').textContent = val('size') || '（未選択）';
     document.getElementById('c-message').textContent = val('message') || '（なし）';
-    document.getElementById('d-email').textContent = email;
     show(vCf);
   });
   document.getElementById('corp-back').addEventListener('click', function(){ show(vIn); });

@@ -1,7 +1,8 @@
-// gate.js：会員以外には最初の画面だけ見せ、下はぼかして参加ボタンを出す
-//   ・Workerの後ろでは <html data-fl-state="guest|free|member"> をWorkerが付ける（こちらが本番の守り）
-//   ・GitHub Pagesだけのとき、この中で判定する（見た目のロック。12〜1月の無料期間用）
-//   ・記事ページは <meta name="fl-article" content="pltr"> を付ける。ゲストが最初に開いた1本だけ全文で読める
+// gate.js：会員判定はWorkerの /me だけを正とする（表示上のロック。本文自体の保護ではない）
+//   ・状態は guest（未登録）/ free（無料会員）/ member（有料会員）。/me の plan: free|paid に対応
+//   ・WORKER_URL未設定・トークンなし・/me失敗・plan不明はすべて guest へ倒す（任意トークンで会員表示にしない）
+//   ・論点ページは <meta name="fl-theme" content="1〜4">。論点1は全員、論点2〜4は有料会員だけ
+//   ・記事ページ <meta name="fl-article"> の試し読み1本は trial として扱い、無料会員とは混ぜない
 // 使い方：各ページの <head> に
 //   <script src="/frontier-lab/join/config.js"></script><link rel="stylesheet" href="/frontier-lab/join/gate.css"><script src="/frontier-lab/join/gate.js" defer></script>
 //   ・ロックカードの文言はページ側の <meta name="fl-lock-title|fl-lock-body|fl-lock-btn|fl-lock-note"> で差し替えできる
@@ -9,36 +10,43 @@
   var C = window.FL_JOIN || {}, root = document.documentElement;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-  // 運営用：URLの ?flswitch=member / ?flswitch=guest で表示状態を切り替え、パラメータは履歴に残さない（画面には何も出さない）
+  // 旧・運営用 ?flswitch= は無効化済み。パラメータは消すだけで、表示状態は変えない
   (function () {
     try {
-      var q = new URLSearchParams(window.location.search), sw = q.get('flswitch');
-      if (sw !== 'member' && sw !== 'guest') return;
-      if (sw === 'member') ls('fl_member', 'flswitch');
-      else try { localStorage.removeItem('fl_member'); } catch (e) {}
+      var q = new URLSearchParams(window.location.search);
+      if (ls('fl_member') === 'flswitch') { try { localStorage.removeItem('fl_member'); } catch (e) {} }
+      if (!q.has('flswitch')) return;
       q.delete('flswitch');
       var rest = q.toString();
       window.history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
     } catch (e) {}
   })();
 
-  function decide(cb) {
-    var s = root.getAttribute('data-fl-state');
-    if (s) return cb(s);
-    var tok = ls('fl_member');
-    if (tok && C.WORKER_URL) {
-      fetch(C.WORKER_URL.replace(/\/$/, '') + '/me?token=' + encodeURIComponent(tok)).then(function (r) { return r.json(); })
-        .then(function (d) { cb(d.member ? 'member' : guestOrFree()); }).catch(function () { cb('member'); });
-      return;
-    }
-    cb(tok ? 'member' : guestOrFree());
+  function themeNo() {
+    var m = document.querySelector('meta[name="fl-theme"]');
+    var n = m ? parseInt(m.getAttribute('content'), 10) : 0;
+    return (n >= 1 && n <= 4) ? n : 0;
   }
-  function guestOrFree() {
+  function guestOrTrial() {
+    if (themeNo()) return 'guest';
     var m = document.querySelector('meta[name="fl-article"]');
     if (!m) return 'guest';
     var id = m.getAttribute('content'), first = ls('fl_free_article');
-    if (!first) { ls('fl_free_article', id); return 'free'; }
-    return first === id ? 'free' : 'guest';
+    if (!first) { ls('fl_free_article', id); return 'trial'; }
+    return first === id ? 'trial' : 'guest';
+  }
+  function decide(cb) {
+    var tok = ls('fl_member');
+    if (!tok || !C.WORKER_URL) return cb(guestOrTrial());
+    fetch(C.WORKER_URL.replace(/\/$/, '') + '/me?token=' + encodeURIComponent(tok))
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        if (d && d.member && d.plan === 'paid') return cb('member');
+        if (d && d.member && d.plan === 'free') return cb('free');
+        try { localStorage.removeItem('fl_member'); } catch (e) {}
+        cb(guestOrTrial());
+      })
+      .catch(function () { cb(guestOrTrial()); });
   }
 
   function lockMeta(name) { var m = document.querySelector('meta[name="' + name + '"]'); return m ? m.getAttribute('content') : null; }
@@ -52,7 +60,13 @@
     var a = document.createElement('a'); a.className = 'fl-btn'; a.href = C.JOIN_URL || '#'; a.textContent = opt.btn || 'フロンティアラボに参加する';
     var s = document.createElement('span'); s.className = 'fl-sub';
     s.textContent = (opt.note !== undefined) ? opt.note : ((C.FREE_NOTE && (!C.FREE_DEADLINE || Date.now() < Date.parse(C.FREE_DEADLINE))) ? C.FREE_NOTE : '');
-    c.append(a, s); return c;
+    c.append(a, s);
+    if (opt.free && C.FREE_URL) {
+      var f = document.createElement('a'); f.className = 'fl-sub'; f.href = C.FREE_URL;
+      f.textContent = '無料登録で論点1を読む'; f.style.display = 'block'; f.style.marginTop = '10px';
+      c.appendChild(f);
+    }
+    return c;
   }
 
   function lockPage() {
@@ -67,7 +81,10 @@
     var opt = {}, lbtn = lockMeta('fl-lock-btn'), lnote = lockMeta('fl-lock-note');
     if (lbtn) opt.btn = lbtn;
     if (lnote !== null) opt.note = lnote;
-    v.appendChild(cta(lockMeta('fl-lock-title') || 'この先は会員の方だけが読めます', lockMeta('fl-lock-body') || undefined, opt));
+    var th = themeNo();
+    if (th >= 2) opt.free = true;
+    v.appendChild(cta(lockMeta('fl-lock-title') || (th >= 2 ? '論点' + th + 'は有料会員の方だけが読めます' : 'この先は会員の方だけが読めます'),
+      lockMeta('fl-lock-body') || (th >= 2 ? '無料登録では論点1まで読めます。論点2〜4は有料会員向けです。' : undefined), opt));
     document.body.appendChild(v);
   }
 
@@ -87,21 +104,25 @@
     });
   }
 
-  function freeNote() {
+  function freeNote(msg) {
     var n = document.createElement('div'); n.className = 'fl-free-note';
-    n.textContent = 'この記事は会員でなくても最後まで読めます（1本だけ）';
+    n.textContent = msg || 'この記事は会員でなくても最後まで読めます（1本だけ）';
     var a = document.createElement('a'); a.href = C.JOIN_URL || '#'; a.textContent = '参加する'; n.appendChild(a);
     document.body.appendChild(n);
   }
 
   function apply(state) {
     root.setAttribute('data-fl-state', state);
-    if (state === 'member') return;
-    // 判定専用ページ（企業一覧など）：結果を data-fl-state に出すだけで、ロック表示はページ側が行う
     if (document.querySelector('meta[name="fl-gate-mode"][content="state"]')) return;
+    var th = themeNo();
+    if (th === 1) {
+      if (state !== 'member') freeNote('論点1は無料で最後まで読めます。論点2〜4は有料会員向けです。');
+      return;
+    }
+    if (state === 'member') return;
     lockLinks();
     new MutationObserver(lockLinks).observe(document.body, { childList: true, subtree: true });
-    if (state === 'free') freeNote(); else lockPage();
+    if (state === 'trial') freeNote(); else lockPage();
   }
   function start() { decide(apply); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

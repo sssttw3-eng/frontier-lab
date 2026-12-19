@@ -1,19 +1,19 @@
 <!DOCTYPE html><html lang="ja"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>申込みが完了しました ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
+<title>申込みの確認 ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
 <meta name="description" content="FRONTIER LABへの申込み完了ページ。会員サイトと契約の管理ページへの案内です。">
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/thanks.html">
 <meta property="og:site_name" content="FRONTIER LAB">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
-<meta property="og:title" content="申込みが完了しました ─ FRONTIER LAB">
+<meta property="og:title" content="申込みの確認 ─ FRONTIER LAB">
 <meta property="og:description" content="FRONTIER LABへの申込み完了ページ。会員サイトと契約の管理ページへの案内です。">
 <meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/thanks.html">
 <meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="申込みが完了しました ─ FRONTIER LAB">
+<meta name="twitter:title" content="申込みの確認 ─ FRONTIER LAB">
 <meta name="twitter:description" content="FRONTIER LABへの申込み完了ページ。会員サイトと契約の管理ページへの案内です。">
 <meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,21 +181,23 @@ section.blk h2{font-size:16px}
 <div class="wrap">
 <div class="steps"><span class="">1. 入力</span><span class="">2. 確認</span><span class="">3. 決済</span><span class="on">4. 完了</span></div>
 <div class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h1>フロンティアラボへようこそ</h1>
-<p class="hello" data-fl-hello>申込みが完了しました。</p>
+<h1 data-fl-done-title>申込みの確認</h1>
+<p class="hello" data-fl-hello>決済の確認をしています。</p>
+<div data-fl-invite></div>
+<style>body:not(.fl-verified) .fl-after,body:not(.fl-verified) .done-mark{display:none!important}</style>
 
-<section class="blk">
+<section class="blk fl-after">
 <h2>まずは、ここから</h2>
 <ul class="fl-checklist">
 <li><input type="checkbox" data-fl-thanks-step="t1"><span><a href="../index.html#themes">今週の論点を読む</a><span class="fl-sub">今週の論点 4本</span></span></li>
-<li><input type="checkbox" data-fl-thanks-step="t2"><span><a href="company/index.html">気になる企業を1社見る</a><span class="fl-sub">FRONTIER LAB 6社特集・114社から選ぶ</span></span></li>
-<li><input type="checkbox" data-fl-thanks-step="t3"><span><a href="#mail">週刊メルマガを確認する</a><span class="fl-sub">質問は下のフォームから</span></span></li>
+<li><input type="checkbox" data-fl-thanks-step="t2"><span><a href="company/index.html">気になる企業を1社見る</a><span class="fl-sub">FRONTIER LAB 6社特集・115社から選ぶ</span></span></li>
+<li><input type="checkbox" data-fl-thanks-step="t3"><span><a href="#mail">週刊AIニュースを確認する</a><span class="fl-sub">質問は下のフォームから</span></span></li>
 </ul>
 <p class="note">チェックはこの端末に保存されます。</p>
 </section>
 
 
-<section class="blk">
+<section class="blk fl-after">
 <h2>興味のある分野</h2>
 <p>3つまで選んでください。</p>
 <div id="fl-survey" style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:13px">
@@ -219,7 +221,7 @@ section.blk h2{font-size:16px}
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="space" style="width:15px;height:15px;accent-color:var(--blue)"> 宇宙</label>
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" value="other" style="width:15px;height:15px;accent-color:var(--blue)"> その他</label>
 </div>
-<p style="margin-top:10px"><button class="btn" type="button" id="fl-survey-btn">回答を送信する</button></p>
+<p style="margin-top:10px"><button class="btn" type="button" id="fl-survey-btn">この端末に保存する</button><p class="note">このアンケートはこの端末の中だけに保存され、運営には送信されません。</p></p>
 <div id="fl-survey-result" style="margin-top:8px"></div>
 </section>
 <script>
@@ -227,8 +229,8 @@ section.blk h2{font-size:16px}
   var MAP = {
     bigtech: 'ビッグテック',
     semiconductor: '半導体',
-    ai-cloud: 'AIクラウド',
-    ai-software: 'AI・ソフト',
+    'ai-cloud': 'AIクラウド',
+    'ai-software': 'AI・ソフト',
     optical: '光通信',
     datacenter: 'データセンター',
     quantum: '量子',
@@ -267,14 +269,14 @@ section.blk h2{font-size:16px}
   btn.addEventListener('click', function () {
     var vals = save();
     if (!vals.length) { out.innerHTML = '<p class="note">興味のある分野を1つ以上選んでください。</p>'; return; }
-    out.innerHTML = '<p style="font-size:12.5px;font-weight:800;color:var(--navy)">ありがとうございました。回答を受け付けました。</p>';
+    out.innerHTML = '<p style="font-size:12.5px;font-weight:800;color:var(--navy)">この端末に保存しました（運営には送信されていません）。</p>';
   });
 })();
 </script>
 
-<section class="blk" id="mail">
-<h2>週刊メルマガと質問について</h2>
-<p>その週の論点4つを、週刊メルマガでお届けします。質問がありましたら、下のフォームからお送りください。メルマガへの返信でも受け付けます。毎週のライブの中で答えます。</p>
+<section class="blk fl-after" id="mail">
+<h2>週刊AIニュースと質問について</h2>
+<p>その週の論点4つを、週刊AIニュースでお届けします。質問は週刊AIニュースへの返信で受け付け、毎週のライブの中で答えます。下のフォームは、メールアプリを開いて送る方式です（このサイトから直接送信はされません）。</p>
 <form class="fl-qform" id="fl-question-form" novalidate>
 <div class="row2">
 <div class="fld"><label for="fl-q-name">お名前・ニックネーム<span class="opt">任意</span></label><input id="fl-q-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="例：柏原"></div>
@@ -288,13 +290,12 @@ section.blk h2{font-size:16px}
 <div class="fl-q-state" id="fl-q-opened" aria-live="polite">
 <h3>メールアプリを開きました</h3>
 <p>開いたメールを確認して、送信してください。送信が終わったら、下の「送信しました」を押してください。</p>
-<div class="fl-q-actions"><button class="btn" type="button" id="fl-q-sent">送信しました</button><button class="btn fl-q-sub" type="button" id="fl-q-reopen">もう一度メールを開く</button></div>
+<div class="fl-q-actions"><button class="btn" type="button" id="fl-q-sent">メールを送信済みとして閉じる</button><button class="btn fl-q-sub" type="button" id="fl-q-reopen">もう一度メールを開く</button></div>
 </div>
 <div class="fl-q-done" id="fl-q-done" aria-live="polite">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h3>質問ありがとうございました</h3>
-<p>いただいた質問は、毎週のライブの中で答えます。質問の数が多い週は、すべての質問に答えられない場合があります。個別に返信が必要な内容は、メールでご連絡します。</p>
-<p style="margin-top:8px">受付の自動返信メールが届く仕組みは、登録まわりの接続後に有効になります。それまでは、この画面が送信後の確認表示です。</p>
+<h3>メール送信の確認ありがとうございました</h3>
+<p>この画面では、メールの送信そのものは確認できません。実際に送信が終わっていれば、いただいた質問は毎週のライブの中で答えます。質問の数が多い週は、すべての質問に答えられない場合があります。</p>
 <div class="fl-q-actions"><button class="btn fl-q-sub" type="button" id="fl-q-again">別の質問を送る</button></div>
 </div>
 <p class="note">メールが届かない場合は、申込みのメールアドレスを添えて frontierlab.jp@gmail.com までご連絡ください。</p>
@@ -343,14 +344,14 @@ section.blk h2{font-size:16px}
 })();
 </script>
 
-<section class="blk">
+<section class="blk fl-after">
 <h2>会員サイトを開く</h2>
 <p>会員サイトのすべてのページと動画を開けます。</p>
 <p style="margin-top:6px">会員サイトの歩き方は<a href="guide.html">活用ガイド</a>にまとめています。</p>
 <p style="margin-top:10px"><a class="btn" href="../index.html" data-event="thanks_member_click">会員サイトへ</a></p>
 </section>
 
-<section class="blk">
+<section class="blk fl-after">
 <h2>契約の確認と解約</h2>
 <p>次回更新日の前日23時59分（日本時間）までに、契約の管理ページから手続きできます。無料期間中に入会した方の初回請求は2027年2月1日です。</p>
 <p style="margin-top:6px"><a data-fl-portal href="#" data-event="thanks_portal_click">契約の管理ページ</a></p>

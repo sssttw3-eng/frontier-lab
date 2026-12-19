@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ログインの確認 ─ FRONTIER LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:#17242f;background:#f7fafc;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 48px}
+header.top{background:#0d2236;color:#fff}
+header.top .in{padding:14px 18px;max-width:680px;margin:0 auto}
+.brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.14em;font-size:15px}
+.card{background:#fff;border:1px solid #dfe8ef;border-radius:14px;padding:22px;margin-top:22px}
+h1{font-family:'Shippori Mincho',serif;font-size:22px;color:#0d2236;line-height:1.5;margin-bottom:8px}
+p{font-size:14px}.note{font-size:12.5px;color:#5a7185;margin-top:10px}
+.btn{display:inline-block;background:#0a4d8c;color:#fff;font-weight:800;font-size:14px;padding:11px 24px;border-radius:999px;text-decoration:none;margin:14px 8px 0 0}
+.btn.sub{background:#fff;color:#0067b9;border:1.5px solid #0067b9}
+a{color:#0067b9}
+</style></head><body>
+<header class="top"><div class="in"><a class="brand" href="../index.html">FRONTIER LAB</a></div></header>
+<div class="wrap"><section class="card">
+<h1 id="fl-welcome-title">ログインの確認をしています</h1>
+<p id="fl-welcome-body">少しお待ちください。</p>
+<p><a class="btn" href="../index.html">トップへ</a><a class="btn sub" href="mypage.html">My Pageへ</a></p>
+<p class="note">うまく入れない場合は、<a href="free.html#login">ログイン用リンクをもう一度受け取る</a>か、frontierlab.jp@gmail.com までご連絡ください。</p>
+</section></div>
+<script src="../join/config.js"></script>
+<script>
+(function () {
+  var title = document.getElementById('fl-welcome-title');
+  var body = document.getElementById('fl-welcome-body');
+  var q = new URLSearchParams(location.search);
+  var ft = q.get('ft');
+  if (ft) {
+    try { localStorage.setItem('fl_member', ft); } catch (e) {}
+    q.delete('ft');
+    var rest = q.toString();
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  }
+  var tok = '';
+  try { tok = localStorage.getItem('fl_member') || ''; } catch (e) {}
+  var api = ((window.FL_JOIN || {}).WORKER_URL || '').replace(/\/$/, '');
+  if (!tok) {
+    title.textContent = 'ログインできませんでした';
+    body.textContent = 'ログイン用の情報が見つかりませんでした。メール内のリンクから開き直すか、ログイン用リンクをもう一度受け取ってください。';
+    return;
+  }
+  if (!api) {
+    title.textContent = 'ログイン情報を受け取りました';
+    body.textContent = 'この端末にログイン情報を保存しました。会員判定の接続が終わるまでは、会員向けの表示にならない場合があります。';
+    return;
+  }
+  fetch(api + '/me?token=' + encodeURIComponent(tok))
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      if (d && d.member && d.plan === 'paid') {
+        title.textContent = 'ログインしました';
+        body.textContent = '有料会員としてログインしています。論点1〜4、編集版動画、注目企業データベース115社をご利用いただけます。';
+      } else if (d && d.member && d.plan === 'free') {
+        title.textContent = '無料登録が完了しました';
+        body.textContent = '無料会員としてログインしています。論点1と週刊AIニュースの論点1が読めます。論点2〜4は有料会員向けです。';
+      } else {
+        try { localStorage.removeItem('fl_member'); } catch (e) {}
+        title.textContent = 'ログインできませんでした';
+        body.textContent = 'リンクの有効期限が切れているか、登録が確認できませんでした。ログイン用リンクをもう一度受け取ってください。';
+      }
+    })
+    .catch(function () {
+      title.textContent = 'ログインの確認ができませんでした';
+      body.textContent = '通信状態を確かめて、このページを再読み込みしてください。';
+    });
+})();
+</script>
+</body></html>

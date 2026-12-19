@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無料登録・ログイン ─ FRONTIER LAB</title>
+<meta name="description" content="FRONTIER LABの無料登録と、会員向けログイン用リンクの入口です。無料登録では論点1と週刊AIニュースの論点1が読めます。">
+<link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/free.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:#17242f;background:#f7fafc;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 48px}
+header.top{background:#0d2236;color:#fff}
+header.top .in{display:flex;align-items:center;padding:14px 18px;max-width:680px;margin:0 auto}
+.brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.14em;font-size:15px}
+.card{background:#fff;border:1px solid #dfe8ef;border-radius:14px;padding:22px;margin-top:22px}
+h1{font-family:'Shippori Mincho',serif;font-size:24px;color:#0d2236;line-height:1.5}
+h2{font-family:'Shippori Mincho',serif;font-size:19px;color:#0d2236;margin-bottom:8px}
+p{font-size:14px}.note{font-size:12.5px;color:#5a7185;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th,td{border:1px solid #dfe8ef;padding:9px 12px;text-align:left}
+th{background:#f2f8fd;color:#0d2236}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input[type=email]{width:100%;padding:12px;border:1px solid #c9d8e6;border-radius:9px;font-size:16px;font-family:inherit}
+.agree{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px}
+.agree input{margin-top:6px;width:16px;height:16px}
+.btn{display:inline-block;background:#0a4d8c;color:#fff;border:none;font-weight:800;font-size:14px;padding:12px 26px;border-radius:999px;cursor:pointer;font-family:inherit;margin-top:16px}
+.btn:disabled{background:#9db8cc;cursor:not-allowed}
+[data-fl-result]{font-size:13.5px;font-weight:700;color:#0a4d8c;margin-top:12px;min-height:1.6em}
+a{color:#0067b9}
+</style></head><body>
+<header class="top"><div class="in"><a class="brand" href="../index.html">FRONTIER LAB</a></div></header>
+<div class="wrap">
+<section class="card">
+<h1>無料登録</h1>
+<p>メールアドレスを登録すると、今週の論点1と、週刊AIニュースの論点1が読めます。論点2〜4、毎週のライブの編集版動画、注目企業データベース115社は有料会員向けです。</p>
+<table>
+<tr><th></th><th>無料登録</th><th>有料会員</th></tr>
+<tr><th>今週の論点</th><td>論点1</td><td>論点1〜4</td></tr>
+<tr><th>週刊AIニュース</th><td>論点1</td><td>論点4つの全文</td></tr>
+<tr><th>毎週のライブ</th><td>公開収録のみ</td><td>編集版動画</td></tr>
+<tr><th>注目企業データベース</th><td>—</td><td>115社</td></tr>
+</table>
+<p class="note">有料会員は月額2,980円（税込）。2027年1月31日までの申込みは初回請求が2027年2月1日で、2027年4月以降に月額5,000円への改定を予定しています。詳しくは<a href="join.html">会員募集ページ</a>をご覧ください。</p>
+<form data-fl-free novalidate>
+<label for="free-email">メールアドレス</label>
+<input id="free-email" name="email" type="email" autocomplete="email" placeholder="example@mail.com">
+<label class="agree"><input type="checkbox" data-fl-agree><span><a href="legal.html">利用規約とプライバシーポリシー</a>に同意し、週刊AIニュースの配信を受け取ります。</span></label>
+<button class="btn" type="submit">確認メールを送る</button>
+<p data-fl-result role="status" aria-live="polite"></p>
+</form>
+<p class="note">確認メール内のリンクを開くと登録が完了します。リンクを開くまでは登録されません。</p>
+</section>
+
+<section class="card" id="login">
+<h2>ログイン用リンクを受け取る</h2>
+<p>無料会員・有料会員の方は、登録したメールアドレスへログイン用リンクを送ります。パスワードはありません。別の端末で入り直すときも、こちらから受け取ってください。</p>
+<form data-fl-login novalidate>
+<label for="login-email">登録したメールアドレス</label>
+<input id="login-email" name="email" type="email" autocomplete="email" placeholder="example@mail.com">
+<button class="btn" type="submit">ログイン用リンクを送る</button>
+<p data-fl-result role="status" aria-live="polite"></p>
+</form>
+<p class="note">メールが届かない場合は、迷惑メールを確認してください。それでも入けない場合は frontierlab.jp@gmail.com までご連絡ください。</p>
+</section>
+</div>
+<script src="../join/config.js"></script><script src="../join/flow.js" defer></script>
+</body></html>
