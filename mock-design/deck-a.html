@@ -408,8 +408,8 @@ body.shoot .chartbox svg text{font-size:15px}
 <div><svg style="width:48px;height:48px"><use href="#flmark"/></svg>
 <div class="kick" style="margin-top:16px">FRONTIER LAB</div>
 <h2 style="font-size:clamp(26px,3.6vw,42px)">AMDの検証は次の決算で続く</h2>
-<p class="lead">論点の判定タグに書いた数字を、次の決算で答え合わせする。対象6社の資料の更新と、決算から48時間以内の反映は会員向けに続きます。</p>
-<a class="cta" href="join.html">Discordの会員コミュニティへ</a><a class="cta sub" href="../index.html">サイトのトップへ</a>
+<p class="lead">論点の判定タグに書いた数字を、次の決算で答え合わせする。対象6社の資料の更新と、決算後の見直しは会員向けに続きます。</p>
+<a class="cta" href="join.html">会員コミュニティの案内へ</a><a class="cta sub" href="../index.html">サイトのトップへ</a>
 <div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a href="deck-t.html" style="border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:800;font-size:13.5px;text-decoration:none">Teslaの資料</a><a href="deck-i.html" style="border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:800;font-size:13.5px;text-decoration:none">IonQの資料</a><a href="deck-s.html" style="border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:800;font-size:13.5px;text-decoration:none">SoFiの資料</a></div>
 <div class="colophon">数字の出典 ─ 各社の決算資料・公式発表と、本サイトの調査データ（2026年11月8日時点）による。<br>この資料 ─ AMD（AMD）／作成：FRONTIER LAB／版：2026年11月12日時点</div></div>
 <div class="src">出典：FRONTIER LAB ─ 会員向け企業理解</div></section>
@@ -476,43 +476,7 @@ document.addEventListener('click',function(e){ if(e.target.closest&&e.target.clo
 sched();
 })();
 </script>
-<!-- fl-analytics: mode=prod page=deck-a id=G-2F0RM27PMP -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
-(function(){
-  var PAGE_ID = 'deck-a';
-  var MID = 'G-2F0RM27PMP';
-  function baseParams(extra){
-    var p = {page_id: PAGE_ID, page_path: location.pathname, page_location: location.href, page_title: document.title};
-    if (extra) for (var k in extra) p[k] = extra[k];
-    return p;
-  }
-  window.flTrack = function(eventName, params){
-    try { gtag('event', eventName, baseParams(params || {})); } catch(e) {}
-  };
-  // page_view
-  window.flTrack('page_view', {});
-  // click: data-event を持つ要素（委譲で動的要素にも対応）
-  document.addEventListener('click', function(e){
-    var el = e.target && e.target.closest ? e.target.closest('[data-event]') : null;
-    if (!el) return;
-    var name = el.getAttribute('data-event');
-    if (!name) return;
-    var params = {};
-    for (var i = 0; i < el.attributes.length; i++) {
-      var a = el.attributes[i];
-      if (a.name.indexOf('data-event-') === 0) params[a.name.slice(11).replace(/-/g, '_')] = a.value;
-    }
-    if (el.getAttribute('href')) params.link_url = el.getAttribute('href');
-    var txt = (el.textContent || '').trim().slice(0, 80);
-    if (txt) params.link_text = txt;
-    window.flTrack(name, params);
-  }, true);
-})();
-</script>
+
 <script src="../fl-features.js?v=20261213-modebar" defer></script>
+<script src="../join/fl-analytics.js" data-fl-page="deck" defer></script>
 </body></html>
