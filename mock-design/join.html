@@ -296,6 +296,17 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 #diff .fl-cmp thead .is-lab{color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
 #diff .fl-cmp .yes{color:var(--blue);font-weight:800;font-size:15px}
 #diff .fl-cmp .no{color:#b7c4cf}
+#diff .fl-cmp thead th{white-space:normal}
+#diff .fl-cmp thead .grp{font-size:15px;padding:12px 6px 6px}
+#diff .fl-cmp thead .grp-lab{background:var(--sky);color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
+#diff .fl-cmp thead .sub{font-size:12.5px;padding:6px 4px 10px;color:var(--sub)}
+#diff .fl-cmp thead .sub.is-lab{color:var(--blue);background:var(--sky)}
+@media(max-width:600px){#diff .fl-cmp thead .grp{font-size:13px}#diff .fl-cmp thead .sub{font-size:11px;padding:5px 2px 8px}}
+#diff .fl-cmp th,#diff .fl-cmp td{border-right:1px solid var(--line)}
+#diff .fl-cmp .is-lab{border-left:2px solid #7fb3d9;border-right:2px solid #7fb3d9;box-shadow:none}
+#diff .fl-cmp thead .sub.is-lab{box-shadow:none}
+#diff .fl-cmp tbody tr:last-child .is-lab{border-bottom:2px solid #7fb3d9;box-shadow:none}
+
 @media(max-width:600px){#diff .fl-cmp{font-size:12px}#diff .fl-cmp th,#diff .fl-cmp td{padding:8px 4px}#diff .fl-cmp thead th{font-size:11px;padding:10px 2px 8px}#diff .fl-cmp tbody th{width:26%;font-size:11.5px}}
 @media(max-width:900px){#gets .fl-ben3,#gets .fl-diff3{grid-template-columns:1fr}#gets .fl-ben-sub{grid-template-columns:1fr}}
 </style>
@@ -329,14 +340,13 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 #diff .fl-cmp thead .is-lab{box-shadow:inset 0 3px 0 var(--blue)}
 #diff .fl-cmp tbody tr:last-child .is-lab{border-bottom:2px solid #7fb3d9;box-shadow:none}
 </style>
-<table class="fl-cmp"><colgroup><col style="width:26%"><col style="width:24%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th></th><th>YouTube</th><th>メンバーシップ</th><th class="is-lab">フロンティアラボ</th></tr></thead><tbody>
-<tr><th>区分</th><td>無料</td><td>有料</td><td class="is-lab">有料</td></tr>
-<tr><th>料金</th><td>無料</td><td>月額490円<br>または980円</td><td class="is-lab"><b>月額2,980円</b><br><small>創設メンバー累計10名まで<br>11人目以降は月額4,980円</small></td></tr>
-<tr><th>取り上げ方</th><td>テーマを広く紹介</td><td>ラボの動画から1本</td><td class="is-lab">注目企業を追い続ける</td></tr>
-<tr><th>毎週のライブ</th><td>○</td><td>○</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
-<tr><th>注目企業データベース</th><td class="no">×</td><td class="no">×</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
-<tr><th>週刊AIニュース全文</th><td class="no">×</td><td class="no">×</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
-<tr><th>質問への回答</th><td class="no">×</td><td class="no">×</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
+<table class="fl-cmp"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th rowspan="2"></th><th class="grp" colspan="2">YouTube</th><th class="grp grp-lab" colspan="2">フロンティアラボ</th></tr><tr><th class="sub">無料（通常）</th><th class="sub">メンバーシップ</th><th class="sub">無料</th><th class="sub is-lab">有料</th></tr></thead><tbody>
+<tr><th>料金</th><td>無料</td><td>月額490円<br>または980円</td><td>無料</td><td class="is-lab"><b>月額2,980円</b><br><small>創設メンバー累計10名まで<br>11人目以降は月額4,980円</small></td></tr>
+<tr><th>取り上げ方</th><td>テーマを広く紹介</td><td>ラボの動画から1本</td><td>論点1のみ</td><td class="is-lab">注目企業を追い続ける</td></tr>
+<tr><th>毎週のライブ</th><td>○</td><td>○</td><td>○</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
+<tr><th>注目企業データベース</th><td class="no">×</td><td class="no">×</td><td class="no">×</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
+<tr><th>週刊AIニュース全文</th><td class="no">×</td><td class="no">×</td><td>論点1のみ</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
+<tr><th>質問への回答</th><td class="no">×</td><td class="no">×</td><td class="no">×</td><td class="is-lab yes" style="font-size:17px">◎</td></tr>
 </tbody></table></div></div></section>
 
 
