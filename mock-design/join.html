@@ -289,7 +289,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 #diff .fl-diff h3{font-family:'Shippori Mincho',serif;font-size:17px;color:var(--navy);margin:0 0 10px;letter-spacing:.03em}
 #diff .fl-cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px;table-layout:fixed}
 #diff .fl-cmp th,#diff .fl-cmp td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line);line-height:1.55;color:var(--ink)}
-#diff .fl-cmp tr:last-child th,#diff .fl-cmp tr:last-child td{border-bottom:0}
+#diff .fl-cmp tbody tr:last-child th,#diff .fl-cmp tbody tr:last-child td{border-bottom:0}
 #diff .fl-cmp thead th{font-weight:800;font-size:14px;color:var(--navy);padding:12px 6px 10px;white-space:nowrap;letter-spacing:0}
 #diff .fl-cmp tbody th{text-align:left;font-weight:700;color:var(--sub);width:26%}
 #diff .fl-cmp .is-lab{background:var(--sky)}
@@ -339,15 +339,15 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
 #diff .fl-cmp thead .is-lab,#diff .fl-cmp tbody .is-lab{border-left:2px solid #7fb3d9;border-right:2px solid #7fb3d9;box-shadow:none}
 #diff .fl-cmp thead .is-lab{box-shadow:inset 0 3px 0 var(--blue)}
 #diff .fl-cmp tbody tr:last-child .is-lab{border-bottom:2px solid #7fb3d9;box-shadow:none}
-#diff .fl-cmp .grp-lab{background:#fff}
-#diff .fl-cmp tbody .is-lab{background:var(--sky)}
-#diff .fl-cmp thead th{border-bottom:1px solid var(--line)}
+#diff .fl-cmp .grp-lab,#diff .fl-cmp .is-lab{background:#fff}
 #diff .fl-cmp thead .grp-lab{color:var(--navy);border-top:2px solid #7fb3d9;border-left:2px solid #7fb3d9;border-right:2px solid #7fb3d9;box-shadow:none}
 #diff .fl-cmp tbody .lab-free{border-left:2px solid #7fb3d9}
 #diff .fl-cmp tbody .is-lab{border-left:1px solid var(--line);border-right:2px solid #7fb3d9}
 #diff .fl-cmp tbody tr:last-child .lab-free,#diff .fl-cmp tbody tr:last-child .is-lab{border-bottom:2px solid #7fb3d9}
 #diff .fl-cmp .price-note{display:block;font-size:11px;line-height:1.45;margin-top:2px}
 @media(max-width:600px){#diff .fl-cmp .price-note{font-size:10px}}
+#diff .fl-cmp tbody .is-lab{background:#e8f3fb}
+#diff .fl-cmp thead tr:last-child th{border-bottom:1px solid var(--line)}
 </style>
 <table class="fl-cmp"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th></th><th class="grp" colspan="2">YouTube</th><th class="grp grp-lab" colspan="2">フロンティアラボ</th></tr></thead><tbody>
 <tr><th>料金</th><td>無料</td><td><b>メンバーシップ</b><span class="price-note">月額490円<br>または980円</span></td><td class="lab-free">無料</td><td class="is-lab"><b>月額2,980円</b><span class="price-note">創設メンバー累計10名まで<br>11人目以降は月額4,980円</span></td></tr>
