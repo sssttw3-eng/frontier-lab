@@ -1093,5 +1093,12 @@ footer{padding-bottom:24px}
  .sns svg{width:15px;height:15px;flex:0 0 15px}
 }
 </style>
+<style id="fl-top-fullwidth">
+/* 目次なし・横フルページ（2026-12-20）：幅の上限を外し画面幅いっぱいに（左右の余白のみ残す） */
+.top-shell,.top-main,.wrap,.hero .hin,.philo .in,.ctaband .in,.fin{max-width:none!important}
+.top-shell{width:100%;padding-left:32px;padding-right:32px}
+.hero .hin{width:100%}
+@media(max-width:1023px){.top-shell{padding-left:18px;padding-right:18px}}
+</style>
 <script src="join/fl-analytics.js" data-fl-page="top" defer></script>
 </body></html>
