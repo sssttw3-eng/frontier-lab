@@ -1101,11 +1101,13 @@ footer{padding-bottom:24px}
 @media(max-width:1023px){.top-shell{padding-left:18px;padding-right:18px}}
 </style>
 <style id="fl-vision-fullwidth">
-/* VISION以降もファーストビューと同じく全画面幅（2026-12-20） */
-body{overflow-x:hidden}
-.philo,.ctaband,#operator{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
-#operator .wrap{padding-left:32px;padding-right:32px}
-@media(max-width:1023px){#operator .wrap{padding-left:18px;padding-right:18px}}
+/* VISION以降をファーストビューとまったく同じ幅・左右余白に（2026-12-20）
+   VISION・紺色ケース・運営者・フッターはbody直下で、ヒーローと同じく画面幅いっぱい。
+   100vwはスクロールバー分ヒーローより広くなるため使わない。
+   中の左右余白はヒーロー本文（.hero .hin）と同じ PC32px／スマホ20px。 */
+.philo,.ctaband,#operator,footer{width:auto;margin-left:0;margin-right:0}
+.philo .in,.ctaband .in,#operator .wrap,footer .fin{max-width:none;margin-left:0;margin-right:0;padding-left:32px;padding-right:32px}
+@media(max-width:820px){.philo .in,.ctaband .in,#operator .wrap,footer .fin{padding-left:20px;padding-right:20px}}
 </style>
 <script src="join/fl-analytics.js" data-fl-page="top" defer></script>
 </body></html>
