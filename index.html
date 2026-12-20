@@ -1094,12 +1094,12 @@ footer{padding-bottom:24px}
 }
 </style>
 <style id="fl-top-fullwidth">
-/* 幅の調整（2026-12-20）：VISION以降とファーストビューはフルページ、それ以外は他ページと同じ1120px幅 */
-.hero .hin,.philo .in,.ctaband .in,.fin{max-width:none!important}
+/* 幅の調整（2026-12-20）：VISION以降はフルページ、本文とヒーロー文言は他ページと同じ1120px幅で左端を揃える */
+.philo .in,.ctaband .in,.fin{max-width:none!important}
 .top-shell{width:100%;padding-left:0;padding-right:0}
 .top-main .wrap{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
-.hero .hin{width:100%}
-@media(max-width:820px){.top-main .wrap{padding-left:18px;padding-right:18px}}
+.hero .hin{width:100%;max-width:1120px!important;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
+@media(max-width:820px){.top-main .wrap{padding-left:18px;padding-right:18px}.hero .hin{padding-left:18px;padding-right:18px}}
 </style>
 <style id="fl-vision-fullwidth">
 /* VISION以降をファーストビューとまったく同じ幅・左右余白に（2026-12-20）
