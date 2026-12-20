@@ -287,33 +287,37 @@ h2.sec{font-size:19px;margin:24px 0 4px}
 .areas .area .ac{margin-top:1px;font-size:9.5px;line-height:1.3}
 }
 
-/* 資料保管庫 領域解説タイル小型化（2026-12-20）：左アイコン＋右2行（領域名・本数／代表企業）、四角い角 */
-.areas{grid-template-columns:repeat(3,1fr);gap:10px}
-.areas .area{flex-direction:row;align-items:center;gap:12px;aspect-ratio:auto;min-height:64px;padding:10px 14px;border-radius:0}
+/* 資料保管庫 領域解説タイル小型化（2026-12-20）：左アイコン＋右2行（領域名・本数／代表企業）、四角い角。19件をPC約4行に */
+.areas{grid-template-columns:repeat(5,1fr);gap:8px}
+.areas .area{flex-direction:row;align-items:center;gap:8px;aspect-ratio:auto;min-height:52px;padding:7px 10px;border-radius:0}
 .areas .area:hover{transform:none}
-.areas .area-icon{flex:0 0 40px;width:40px;height:40px;align-self:center;justify-content:center;border-radius:0}
-.areas .area-icon svg{width:30px;height:30px}
-.areas .area-main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;width:100%}
-.areas .area .an{grid-column:1;grid-row:1;min-width:0;margin-top:0;font-size:14.5px;line-height:1.4;white-space:nowrap}
-.areas .area .ac{grid-column:2;grid-row:1;justify-content:flex-end;margin-top:0;font-size:12px;line-height:1.4;white-space:nowrap}
-.areas .area .am{grid-column:1/-1;grid-row:2;min-width:0;margin-top:1px;font-size:11.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.areas .area-icon{flex:0 0 26px;width:26px;height:26px;align-self:center;justify-content:center;border-radius:0}
+.areas .area-icon svg{width:22px;height:22px}
+.areas .area-main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5px;align-items:center;width:100%}
+.areas .area .an{grid-column:1;grid-row:1;min-width:0;margin-top:0;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.areas .area .ac{grid-column:2;grid-row:1;justify-content:flex-end;margin-top:0;font-size:11px;line-height:1.35;white-space:nowrap}
+.areas .area .am{grid-column:1/-1;grid-row:2;min-width:0;margin-top:1px;font-size:10.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1024px){
+.areas{grid-template-columns:repeat(4,1fr)}
+}
 @media(max-width:820px){
-.areas{grid-template-columns:repeat(2,1fr);gap:8px}
-.areas .area{gap:10px;min-height:60px;padding:9px 12px;border-radius:0}
-.areas .area-icon{flex-basis:36px;width:36px;height:36px}
-.areas .area-icon svg{width:27px;height:27px}
-.areas .area .an{display:block;min-height:0;font-size:13.5px}
-.areas .area .am{display:block;font-size:11px}
-.areas .area .ac{font-size:11.5px}
+.areas{grid-template-columns:repeat(3,1fr);gap:7px}
+.areas .area{gap:7px;min-height:50px;padding:7px 9px;border-radius:0}
+.areas .area-icon{flex-basis:24px;width:24px;height:24px}
+.areas .area-icon svg{width:20px;height:20px}
+.areas .area .an{display:block;min-height:0;font-size:12px}
+.areas .area .am{display:block;font-size:10px}
+.areas .area .ac{font-size:10.5px}
 }
 @media(max-width:560px){
-.areas{grid-template-columns:repeat(2,1fr);gap:8px}
-.areas .area{gap:8px;min-height:56px;padding:8px 10px;border-radius:0;text-align:left}
-.areas .area-icon{flex:0 0 28px;width:28px;height:28px}
-.areas .area-icon svg{width:24px;height:24px}
-.areas .area .an{font-size:12.5px}
-.areas .area .am{font-size:10px}
-.areas .area .ac{font-size:11px}
+.areas{grid-template-columns:repeat(3,1fr);gap:6px}
+.areas .area{gap:5px;min-height:48px;padding:6px 7px;border-radius:0;text-align:left}
+.areas .area-icon{flex:0 0 19px;width:19px;height:19px}
+.areas .area-icon svg{width:17px;height:17px}
+.areas .area-main{grid-template-columns:minmax(0,1fr) auto;column-gap:3px}
+.areas .area .an{grid-column:1/-1;grid-row:1;font-size:11px}
+.areas .area .am{grid-column:1;grid-row:2;font-size:9.5px}
+.areas .area .ac{grid-column:2;grid-row:2;font-size:9.5px}
 .areas .area-arrow{display:none}
 }
 </style>
