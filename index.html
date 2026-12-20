@@ -1101,12 +1101,12 @@ footer{padding-bottom:24px}
 @media(max-width:820px){.top-main .wrap{padding-left:18px;padding-right:18px}.hero .hin{padding-left:18px;padding-right:18px}}
 </style>
 <style id="fl-vision-fullwidth">
-/* VISION以降の背景を画面幅いっぱいに（2026-12-20）
-   外側の入れ物（.top-shell）の1360px上限を外し、VISIONと紺色ケースの紺色背景を端まで広げる。
-   文字の位置は今のまま：中身は1360px中央寄せ＋左右余白 PC32px／スマホ20px。 */
-.philo,.ctaband,#operator,footer{width:auto;margin-left:0;margin-right:0}
-.philo .in,.ctaband .in,#operator .wrap,footer .fin{max-width:1360px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
-@media(max-width:820px){.philo .in,.ctaband .in,#operator .wrap,footer .fin{padding-left:20px;padding-right:20px}}
+/* 幅の統一（2026-12-20）：VISIONと紺色ケースの紺色背景は画面幅いっぱい（左右の白余白なし）。
+   中の文字・運営者カード・フッターは本文と同じ1120px中央寄せ＋左右余白 PC32px／スマホ18pxで、
+   左端・右端を本文ラインと揃える。 */
+.philo,.ctaband,#operator,footer{width:100%;margin-left:0;margin-right:0}
+.philo .in,.ctaband .in,#operator .wrap,footer .fin,footer .fmeta,footer .flinks{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
+@media(max-width:820px){.philo .in,.ctaband .in,#operator .wrap,footer .fin,footer .fmeta,footer .flinks{padding-left:18px;padding-right:18px}}
 </style>
 <script src="join/fl-analytics.js" data-fl-page="top" defer></script>
 </body></html>
