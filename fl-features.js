@@ -175,11 +175,11 @@
       el.classList.toggle('is-member', !guest);
       el.classList.toggle('is-guest', guest);
       el.setAttribute('data-state', state);
-      el.textContent = guest ? '未ログイン' : 'ログイン中';
-      el.setAttribute('aria-label', guest ? 'ログイン状態：未ログイン' : 'ログイン状態：ログイン中');
+      el.textContent = guest ? 'ログイン' : 'ログイン中';
+      el.setAttribute('aria-label', guest ? 'ログイン用リンクを受け取る' : 'ログイン状態：ログイン中');
       if (guest) {
-        el.href = navHref({ href: 'mock-design/join.html' });
-        el.title = '参加ページへ';
+        el.href = navHref({ href: 'mock-design/free.html#login' });
+        el.title = 'ログイン用リンクを受け取る';
       } else {
         el.removeAttribute('href');
         el.removeAttribute('title');

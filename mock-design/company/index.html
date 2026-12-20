@@ -486,6 +486,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
 <script>
 (function(){
   var DEEP6=['palantir','nvidia','spacex','ionq','sofi','amd'];
+var ALIASES={palantir:'パランティア PLTR',nvidia:'エヌビディア NVDA',spacex:'スペースX スペースエックス',ionq:'イオンキュー アイオンキュー IONQ',sofi:'ソーファイ SOFI',amd:'エーエムディー AMD'};
   var cells=Array.prototype.slice.call(document.querySelectorAll('.mapcell'));
   cells.forEach(function(c){
     var href=c.getAttribute('href')||'';
@@ -522,7 +523,7 @@ gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
     var term=norm(q.value).replace(/\s+/g,' ').trim();
     var shown=0;
     cells.forEach(function(c){
-      var hay=norm(c.getAttribute('data-name')||'')+' '+norm(c.getAttribute('data-tag')||'')+' '+norm(c.textContent);
+      var slug=(c.getAttribute('href')||'').split('/').pop().replace(/\.html$/,'');var hay=norm(c.getAttribute('data-name')||'')+' '+norm(c.getAttribute('data-tag')||'')+' '+norm(c.textContent)+' '+norm(ALIASES[slug]||'');
       var ok=(!term||hay.indexOf(term)>=0)&&(!tagParam||(c.getAttribute('data-tag')||'')===tagParam);
       c.style.display=ok?'':'none';
       if(ok)shown++;
