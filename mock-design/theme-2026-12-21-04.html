@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracleの決算から見る建設スピードの価値　電力から売上まで35日未満 ─ FRONTIER LAB 今週の論点</title>
+<meta name="fl-theme" content="4">
+<meta name="description" content="Oracleはデータセンターに電力が来てから売上が立つまでを平均35日未満に縮めました。7か国77件の能力増強を進め、渡したGPUのほとんどは計画より6週間以上早く引き渡しています。クラウドインフラの売上は前年の2.5倍">
+<link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-21-04.html">
+<meta property="og:site_name" content="FRONTIER LAB">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Oracleの決算から見る建設スピードの価値　電力から売上まで35日未満 ─ FRONTIER LAB 今週の論点">
+<meta property="og:description" content="Oracleはデータセンターに電力が来てから売上が立つまでを平均35日未満に縮めました。7か国77件の能力増強を進め、渡したGPUのほとんどは計画より6週間以上早く引き渡しています。クラウドインフラの売上は前年の2.5倍">
+<meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-21-04.html">
+<meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1221-oracle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oracleの決算から見る建設スピードの価値　電力から売上まで35日未満 ─ FRONTIER LAB 今週の論点">
+<meta name="twitter:description" content="Oracleはデータセンターに電力が来てから売上が立つまでを平均35日未満に縮めました。7か国77件の能力増強を進め、渡したGPUのほとんどは計画より6週間以上早く引き渡しています。クラウドインフラの売上は前年の2.5倍">
+<meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1221-oracle.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
+.num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0a4d8c;--cy:#2f7fc4;--navy:#0d2236;--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;font-feature-settings:'palt';line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topbar{background:var(--navy);color:#fff;padding:17px 34px;display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.topbar svg{width:22px;height:22px}
+.topbar a.brand{color:#fff;text-decoration:none;display:flex;align-items:center;gap:11px}
+.topbar nav{margin-left:auto;display:flex;gap:28px;font-size:12.5px;letter-spacing:.06em}
+.topbar nav a{color:#dcebf7;text-decoration:none}
+.art{max-width:780px;margin:0 auto;padding:52px 30px 70px}
+.art .tn{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.22em}
+.art h1{font-family:'Shippori Mincho',serif;font-size:29px;line-height:1.55;color:var(--navy);margin-top:12px;font-weight:700}
+.art .meta{font-size:12px;color:var(--faint);margin-top:12px}
+.art .hero{margin-top:26px}
+.art .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.art p{font-size:15px;line-height:2.0;margin-top:20px}
+.art h3{font-family:'Shippori Mincho',serif;font-size:19px;color:var(--navy);margin-top:38px;font-weight:700}
+.seebox{background:#f2f7fb;border-radius:12px;padding:18px 22px;margin-top:34px}
+.seebox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--blue)}
+.seebox p{font-size:14px;margin-top:8px;line-height:1.95}
+.weakbox{border-left:3px solid #dfe8ef;background:#f7fafc;border-radius:0 12px 12px 0;padding:18px 22px;margin-top:16px}
+.weakbox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:#8a6a1f}
+.weakbox p{font-size:14px;margin-top:8px;line-height:1.95}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:30px}
+.chip{font-size:11.5px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--blue);background:#fbfdff}
+a.chip{text-decoration:none}
+.backlinks{display:flex;gap:22px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:13px;font-weight:800}
+.backlinks a{color:var(--blue);text-decoration:none;padding:10px 4px}
+.arc{max-width:900px;margin:0 auto;padding:52px 30px 70px}
+.arc h1{font-family:'Shippori Mincho',serif;font-size:29px;color:var(--navy);font-weight:700}
+.arc .wk{margin-top:40px}
+.arc .wk h2{font-family:'Shippori Mincho',serif;font-size:16px;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:9px}
+.arc .wk h2 span{font-size:12px;color:var(--sub);margin-left:12px;font-weight:700}
+.arc a.row{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-top:none;padding:15px 20px;text-decoration:none}
+.arc a.row img.thumb{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:#0d2236}
+.arc a.row img.thumb.logo{object-fit:contain;padding:8px}
+.arc a.row:hover{background:#fbfdff}
+.arc .no{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.16em;flex:none}
+.arc .ti{font-weight:900;font-size:15px;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:22px 30px 30px;text-align:center;font-size:11.5px;color:var(--sub)}
+</style>
+<style>
+.art ul.agenda{list-style:none;margin-top:14px;padding:0}
+.art ul.agenda li{font-size:14.5px;line-height:2;color:var(--navy);font-weight:700}
+.art blockquote{margin:22px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--cy)}
+.art blockquote p{margin-top:0;font-family:'Shippori Mincho',serif;font-size:16.5px;line-height:1.9;color:var(--navy)}
+.art blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:6px}
+.art .srcs{margin-top:34px;font-size:12px;color:var(--sub);line-height:1.9}
+.art .srcs ol{padding-left:1.3em;margin-top:6px}
+</style>
+<link rel="stylesheet" href="../fl-features.css?v=20261213-like1">
+<script src="../join/config.js"></script><link rel="stylesheet" href="../join/gate.css"><script src="../join/gate.js" defer></script></head>
+<body>
+<div class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 11.5 L28.5 20 L20 28.5 L11.5 20 Z" fill="#fff"/></svg>FRONTIER <span style="color:#a9cbe8">LAB</span></a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div>
+<article class="art">
+<div class="tn">THEME 04 ─ 今週の論点</div>
+<h1>Oracleの決算から見る建設スピードの価値　電力から売上まで35日未満</h1>
+<div class="meta">2026年12月（2026-12-21）─ FRONTIER LAB</div>
+<figure class="hero"><img src="../assets/theme-1221-oracle.jpg" alt="" style="object-position:50% 50%"></figure>
+<p>こんにちは、迅です。12月20日に撮った動画で話した、Oracleの決算から見える建設スピードの価値を整理します。</p><!-- qa:ok 冒頭の挨拶は柏原の定型 -->
+<ul class="agenda"><li>→ 電力が来てから35日で売上に</li><li>→ 売上とクラウドの伸び</li><li>→ 減った契約の結び直し</li><li>→ 借りて建てる会社と、稼ぎで建てる会社</li></ul>
+<h3>電力が来てから35日で売上に</h3>
+<p>Oracleの12月の決算で一番目を引いたのが建設の速さです。</p>
+<blockquote><p>「データセンターに電力が来てから売上が立つまで、今は平均35日未満になった」</p><cite>── クレイ・マグアーク　Oracle 共同CEO（12月の決算説明会、Motley Fool 12月15日の書き起こし）</cite></blockquote>
+<p>決算資料によると、7か国で77件の能力増強を進めています。この3か月で渡したGPUのほとんどを計画より少なくとも6週間早く引き渡したと、マグアークが話しています。AIの計算資源が足りない今、建てて動かすまでの日数がそのまま売上の差になります。</p>
+<h3>売上とクラウドの伸び</h3>
+<p>9〜11月の売上は221億ドル（日本円で約3兆4,900億円）で、前年から38%増えました。クラウドインフラの売上は100億ドル（日本円で約1兆5,800億円）で146%の伸びです。</p>
+<p>受注残（まだ売上になっていない契約）は6,380億ドル（日本円で約100兆8,000億円）で、前年から1,150億ドル（日本円で約18兆2,000億円）増えました。3か月前の6,640億ドル（日本円で約104兆9,000億円）からは260億ドル（日本円で約4兆1,000億円）減っています。CFOのマクソンによると、米商務省が11月にGPUの遠隔利用を許可制にしたため一部の契約を外しました。</p>
+<h3>減った契約の結び直し</h3>
+<p>受注残の減少について、CFOのヒラリー・マクソンは外した契約の大半を同じか、それ以上の条件で結び直したと説明しました。残りも12月に埋めているといいます。</p>
+<p>200億ドル（日本円で約3兆1,600億円）の資金調達で、2027〜2030年度の投資のお金も手当て済みだとしています（借り換えは除く）。</p>
+<h3>借りて建てる会社と、稼ぎで建てる会社</h3>
+<p>同じデータセンターでも、建て方が二つに分かれています。OracleやCoreWeaveは借りたお金で建てる会社です。GoogleやMetaは本業で稼いだお金で建てられます。</p>
+<p>借りて建てる会社にとって、早く建てて早く売上にする力は利息の重さを軽くする武器になります。35日という数字が大事なのはこのためです。</p>
+<div class="weakbox"><div class="lb">弱いところ</div><p>Oracleの信用の不安を表すCDS（倒産に備える保険の値段）が、12月5日時点で過去最高の水準にあります。大口の客であるOpenAIへの依存も大きく、OpenAIの資金繰りがOracleの受注残に響きます。</p></div>
+<div class="seebox"><div class="lb">次に見るところ</div><p>3月の決算で受注残が3か月前の水準に戻るかを見ます。35日という日数がさらに縮むか、CDSが下がり始めるかも追います。</p></div>
+<div class="srcs">出典<ol><li>Oracle 2027年度第2四半期 決算資料（12/14）4頁・10頁：売上・クラウドインフラ・77件・35日未満</li><li>Motley Fool（12/15）：決算説明会の書き起こし（マグアーク共同CEO・マクソンCFO）</li><li>米商務省BIS（11/16公表・11/19発効）：GPUの遠隔利用の許可制</li><li>roic.ai（12/5）：OracleのCDS</li></ol></div>
+<div class="chips"><a class="chip" href="company/oracle.html">Oracle</a><a class="chip" href="company/coreweave.html">CoreWeave</a><a class="chip" href="company/alphabet.html">Alphabet</a><a class="chip" href="company/meta.html">Meta</a><span class="chip">OpenAI</span></div>
+<div class="backlinks"><a href="../index.html">← トップへ戻る</a><a href="themes-archive.html">今週の論点 →</a></div>
+</article>
+<footer>FRONTIER LAB ─ 未来に好奇心を。知性で楽観を。</footer>
+<script src="../fl-features.js?v=20261213-like1" defer></script>
+</body></html>

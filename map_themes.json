@@ -2,60 +2,79 @@
   "THEMES": [
     {
       "no": "01",
-      "title": "Nscaleの工事停止で、ネオクラウドの選別が始まった",
-      "body": "NscaleがAnthropic向けのデータセンターの工事を止めました。理由は需要でなくお金で、NVIDIAによる支払いの裏付けもまだ決まっていません。完成には少なくとも300億ドル（日本円で約4兆7,400億円）が要り、資金がまとまるのは2027年1〜3月の見込みです。利上げで借りにくくなる中、借りて建てる会社から選別が始まっています。",
+      "title": "AIモデルの開発競争、2027年は性能から価格の勝負に移る",
+      "body": "GoogleがOpenAIやAnthropicの同等品より25%安いGemini Heliumを出しました。開発者向けの仲介サービスOpenRouterの処理量の78%をオープンモデルが占めています。2026年に各社が競った性能の差が縮まり、2027年は大企業が安いモデルを大規模に入れる年になると見ています。",
       "chips": [
+        "Alphabet",
         "NVIDIA",
         "Anthropic",
-        "CoreWeave"
+        "OpenAI"
       ],
-      "url": "mock-design/theme-2026-12-13-01.html",
-      "img": "assets/theme-1213-nscale.jpg"
+      "url": "mock-design/theme-2026-12-21-01.html",
+      "img": "assets/theme-1221-price.jpg"
     },
     {
       "no": "02",
-      "title": "Broadcomの決算で見えた、専用チップへ移る理由",
-      "body": "Broadcomの12月9日の決算で、売上は354億ドル（日本円で約5兆5,900億円）と前年から97%増えました。ホック・タンCEOは「モデルを作る会社は遅かれ早かれ自前のチップを持つ」と話しています。汎用のGPUは0の計算や余るメモリに電気を使い、専用チップはそこを回路で省けます。弱いところは粗利率で、ピークの約79%から約73%に下がりました。",
+      "title": "2027年、価値はモデルだけでなくオントロジーと人へ移る",
+      "body": "PalantirのカープCEOによると、価値があるのはオントロジー（データと業務を繋ぐ土台）の中で調整したモデルです。建設会社マッカーシーの例で、自社用に鍛えたオープンモデルが最先端のモデルより安く、精度も上回っています。比べる単位がモデル同士から、モデルと土台と実装する人の組み合わせに変わり始めています。",
       "chips": [
-        "Broadcom",
-        "Alphabet",
-        "NVIDIA"
+        "Palantir",
+        "Anthropic",
+        "OpenAI"
       ],
-      "url": "mock-design/theme-2026-12-13-02.html",
-      "img": "assets/theme-1213-broadcom.jpg"
+      "url": "mock-design/theme-2026-12-21-02.html",
+      "img": "assets/theme-1221-ontology.jpg"
     },
     {
       "no": "03",
-      "title": "マスクが欲しいのは大規模な計算資源。テスラとの合併の話もそこに繋がる",
-      "body": "SpaceXとテスラの合併の話は評価額の差が埋まらず止まりました。それでもマスクが一番欲しがっているのは計算資源で、しかも大規模なものです。高速の通信網で繋がった大きなGPU群の貸し値は大きく上がり、5,000基に満たない小さな設備の貸し値は下がっています。学習には大規模な設備が要り、推論は小さな設備でも回るからです。",
+      "title": "Micronの最新決算から読む、2027年のメモリのトレンド",
+      "body": "Micronの9〜11月の売上は636億ドル（日本円で約10兆円）で、1年前の4.7倍になりました。顧客と結ぶ長期契約は29件に増え、前払いを中心に410億ドル（日本円で約6兆4,800億円）が約束されています。Appleまで85億ドル（日本円で約1兆3,400億円）を約束しました。2027〜28年の生産枠はほぼ押さえられたと見ています。カスタムのメモリで客との関係も深まっています。",
       "chips": [
-        "Tesla",
-        "SpaceX",
-        "Anthropic"
+        "Micron",
+        "Apple",
+        "NVIDIA",
+        "SK hynix"
       ],
-      "url": "mock-design/theme-2026-12-13-03.html",
-      "img": "assets/theme-1213-musk.jpg"
+      "url": "mock-design/theme-2026-12-21-03.html",
+      "img": "assets/theme-1221-micron.jpg"
     },
     {
       "no": "04",
-      "title": "AIモデルの開発競争で、Anthropic・Google・Meta・OpenAIの勝ち方が分かれた",
-      "body": "企業がAIモデルのAPIに払うお金の55%がAnthropicに集まり、Googleの取り分は9%まで下がりました。Googleは12月9日、法人向けのGeminiエージェントに力を入れると打ち出しています。MetaのMuseは1日のダウンロードが公開直後の約2倍になり、7日後も30%が使い続けています。OpenAIは売上が社内目標に届かないと報じられました。",
+      "title": "Oracleの決算から見る建設スピードの価値　電力から売上まで35日未満",
+      "body": "Oracleはデータセンターに電力が来てから売上が立つまでを平均35日未満に縮めました。7か国77件の能力増強を進め、渡したGPUのほとんどは計画より6週間以上早く引き渡しています。クラウドインフラの売上は前年の2.5倍近い100億ドル（日本円で約1兆5,800億円）です。一方でお金を借りて建てる会社なので、資金の手当てと信用の数字も並べて見ます。",
       "chips": [
-        "Anthropic",
+        "Oracle",
+        "CoreWeave",
         "Alphabet",
         "Meta",
         "OpenAI"
       ],
-      "url": "mock-design/theme-2026-12-13-04.html",
-      "img": "assets/theme-1213-models.jpg"
+      "url": "mock-design/theme-2026-12-21-04.html",
+      "img": "assets/theme-1221-oracle.jpg"
     }
   ],
   "THEMES_META": {
-    "updated": "2026-12-13",
+    "updated": "2026-12-21",
     "label": "2026年12月",
     "by": "Claude",
     "evidence": [
-      "12/13朝の動画（Nscale・Broadcom決算・マスクの計算資源・AIモデル競争）を一次情報（各社IR・決算説明会・CNBC/Bloomberg等）で裏取りして記事化"
+      "CNBC 12/18：Gemini Heliumの公開（25%安い・コーディング費用20〜30%減・OpenRouterでGoogleが1位）",
+      "OpenRouter「State of AI 2026」：処理量と支出に占めるオープンモデルの割合",
+      "NVIDIA 2027年度第3四半期 決算説明会（11/17）：コレット・クレスCFOの発言",
+      "Yahoo Finance「Deirdre Bosa Live」AIPCon（12/10）：アレックス・カープCEOの発言",
+      "Palantir 2026年第3四半期 決算説明会（11/2）",
+      "Palantir Q3 2026 Business Update 6頁：マッカーシーの例",
+      "Palantir IR（12/10）：Thinking Machinesとの提携",
+      "Micron 2027年度第1四半期 決算リリース（12/17、SEC 8-K 添付99.1）：売上・粗利率・見通し・売掛金",
+      "Micron 決算説明会原稿（Prepared Remarks）7頁：長期契約の件数・前払いの金額・残りの売上",
+      "Apple 公式発表（12/16）：Micronへの長期の約束",
+      "MacRumors（11/17）：Appleの部品の買い方",
+      "Micron 決算説明会原稿（2025/9/23・2026/9/30）：TSMCとの土台のチップ・NVIDIAとのNVHBM",
+      "サンジェイ・メロトラCEOの発言（12/1）",
+      "Oracle 2027年度第2四半期 決算資料（12/14）4頁・10頁：売上・クラウドインフラ・77件・35日未満",
+      "Motley Fool（12/15）：決算説明会の書き起こし（マグアーク共同CEO・マクソンCFO）",
+      "米商務省BIS（11/16公表・11/19発効）：GPUの遠隔利用の許可制",
+      "roic.ai（12/5）：OracleのCDS"
     ]
   }
 }

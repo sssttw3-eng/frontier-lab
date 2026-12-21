@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIモデルの開発競争、2027年は性能から価格の勝負に移る ─ FRONTIER LAB 今週の論点</title>
+<meta name="fl-theme" content="1">
+<meta name="description" content="GoogleがOpenAIやAnthropicの同等品より25%安いGemini Heliumを出しました。開発者向けの仲介サービスOpenRouterの処理量の78%をオープンモデルが占めています。2026年に各社が競">
+<link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-21-01.html">
+<meta property="og:site_name" content="FRONTIER LAB">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIモデルの開発競争、2027年は性能から価格の勝負に移る ─ FRONTIER LAB 今週の論点">
+<meta property="og:description" content="GoogleがOpenAIやAnthropicの同等品より25%安いGemini Heliumを出しました。開発者向けの仲介サービスOpenRouterの処理量の78%をオープンモデルが占めています。2026年に各社が競">
+<meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-21-01.html">
+<meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1221-price.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIモデルの開発競争、2027年は性能から価格の勝負に移る ─ FRONTIER LAB 今週の論点">
+<meta name="twitter:description" content="GoogleがOpenAIやAnthropicの同等品より25%安いGemini Heliumを出しました。開発者向けの仲介サービスOpenRouterの処理量の78%をオープンモデルが占めています。2026年に各社が競">
+<meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1221-price.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
+.num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0a4d8c;--cy:#2f7fc4;--navy:#0d2236;--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;font-feature-settings:'palt';line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topbar{background:var(--navy);color:#fff;padding:17px 34px;display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.topbar svg{width:22px;height:22px}
+.topbar a.brand{color:#fff;text-decoration:none;display:flex;align-items:center;gap:11px}
+.topbar nav{margin-left:auto;display:flex;gap:28px;font-size:12.5px;letter-spacing:.06em}
+.topbar nav a{color:#dcebf7;text-decoration:none}
+.art{max-width:780px;margin:0 auto;padding:52px 30px 70px}
+.art .tn{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.22em}
+.art h1{font-family:'Shippori Mincho',serif;font-size:29px;line-height:1.55;color:var(--navy);margin-top:12px;font-weight:700}
+.art .meta{font-size:12px;color:var(--faint);margin-top:12px}
+.art .hero{margin-top:26px}
+.art .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.art p{font-size:15px;line-height:2.0;margin-top:20px}
+.art h3{font-family:'Shippori Mincho',serif;font-size:19px;color:var(--navy);margin-top:38px;font-weight:700}
+.seebox{background:#f2f7fb;border-radius:12px;padding:18px 22px;margin-top:34px}
+.seebox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--blue)}
+.seebox p{font-size:14px;margin-top:8px;line-height:1.95}
+.weakbox{border-left:3px solid #dfe8ef;background:#f7fafc;border-radius:0 12px 12px 0;padding:18px 22px;margin-top:16px}
+.weakbox .lb{font-size:11px;font-weight:900;letter-spacing:.18em;color:#8a6a1f}
+.weakbox p{font-size:14px;margin-top:8px;line-height:1.95}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:30px}
+.chip{font-size:11.5px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--blue);background:#fbfdff}
+a.chip{text-decoration:none}
+.backlinks{display:flex;gap:22px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:13px;font-weight:800}
+.backlinks a{color:var(--blue);text-decoration:none;padding:10px 4px}
+.arc{max-width:900px;margin:0 auto;padding:52px 30px 70px}
+.arc h1{font-family:'Shippori Mincho',serif;font-size:29px;color:var(--navy);font-weight:700}
+.arc .wk{margin-top:40px}
+.arc .wk h2{font-family:'Shippori Mincho',serif;font-size:16px;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:9px}
+.arc .wk h2 span{font-size:12px;color:var(--sub);margin-left:12px;font-weight:700}
+.arc a.row{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-top:none;padding:15px 20px;text-decoration:none}
+.arc a.row img.thumb{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:#0d2236}
+.arc a.row img.thumb.logo{object-fit:contain;padding:8px}
+.arc a.row:hover{background:#fbfdff}
+.arc .no{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;color:var(--cy);letter-spacing:.16em;flex:none}
+.arc .ti{font-weight:900;font-size:15px;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:22px 30px 30px;text-align:center;font-size:11.5px;color:var(--sub)}
+</style>
+<style>
+.art ul.agenda{list-style:none;margin-top:14px;padding:0}
+.art ul.agenda li{font-size:14.5px;line-height:2;color:var(--navy);font-weight:700}
+.art blockquote{margin:22px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--cy)}
+.art blockquote p{margin-top:0;font-family:'Shippori Mincho',serif;font-size:16.5px;line-height:1.9;color:var(--navy)}
+.art blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:6px}
+.art .srcs{margin-top:34px;font-size:12px;color:var(--sub);line-height:1.9}
+.art .srcs ol{padding-left:1.3em;margin-top:6px}
+</style>
+<link rel="stylesheet" href="../fl-features.css?v=20261213-like1">
+<script src="../join/config.js"></script><link rel="stylesheet" href="../join/gate.css"><script src="../join/gate.js" defer></script></head>
+<body>
+<div class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 11.5 L28.5 20 L20 28.5 L11.5 20 Z" fill="#fff"/></svg>FRONTIER <span style="color:#a9cbe8">LAB</span></a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div>
+<article class="art">
+<div class="tn">THEME 01 ─ 今週の論点</div>
+<h1>AIモデルの開発競争、2027年は性能から価格の勝負に移る</h1>
+<div class="meta">2026年12月（2026-12-21）─ FRONTIER LAB</div>
+<figure class="hero"><img src="../assets/theme-1221-price.jpg" alt="" style="object-position:50% 50%"></figure>
+<p>こんにちは、迅です。12月20日に撮った動画で話した、AIモデルの開発競争が性能から価格の勝負に移る話を数字で整理します。</p><!-- qa:ok 冒頭の挨拶は柏原の定型 -->
+<ul class="agenda"><li>→ Googleが25%安いモデルを出した</li><li>→ 処理量の8割がオープンモデルへ</li><li>→ NVIDIAも値下がりを認めている</li><li>→ 2027年は大企業が安く大規模に入れる年</li></ul>
+<h3>Googleが25%安いモデルを出した</h3>
+<p>GoogleがGemini Heliumを公開しました。OpenAIやAnthropicの同等のモデルより25%安い値段です。Google社内の試験ではコーディングの費用が20〜30%下がり、速さも最大2倍になったといいます（CNBC 12月18日）。</p>
+<p>使い方にも特徴があります。大きなモデルが段取りを決め、複数のHeliumが同時に手を動かす形です。高いモデルは考える所だけに使い、作業は安いモデルに回す流れが値段の面から後押しされています。</p>
+<h3>処理量の8割がオープンモデルへ</h3>
+<p>OpenRouterの年次報告「State of AI 2026」によると、処理量に占めるオープンモデルの割合が1年で大きく変わりました。2025年12月第1週の31%から、2026年11月23日の週には78%まで増えています。</p>
+<p>11月末にはOpenRouterの1日の支出額でGoogleが今年初めて1位になりました。性能で一番のモデルより、値段と性能の釣り合いが良いモデルにお金が向かい始めています。</p>
+<h3>NVIDIAも値下がりを認めている</h3>
+<p>値段の下落はモデルを売る側だけの話ではありません。NVIDIAも決算説明会でオープンモデルの広がりに触れています。</p>
+<blockquote><p>「オープンモデルの普及が加速している。OpenRouterの週の処理量は前の年の35倍になり、トークンの値段は5月から約60%下がった」</p><cite>── コレット・クレス　NVIDIA CFO（11月17日 決算説明会）</cite></blockquote>
+<p>NVIDIAから見れば、値段が下がって使う量が増えるほど計算資源が売れます。</p>
+<h3>2027年は大企業が安く大規模に入れる年</h3>
+<p>2026年は各社がテストの点数で一番を取り合う年でした。その差が縮んだ今、大企業が見るのは同じ仕事を何円でこなせるかです。</p>
+<p>安くなれば試しで使っていた部署が全社に広げられます。2027年は性能の一番を決める競争より、大企業の中で使われる量を取り合う競争になると見ています。</p>
+<div class="weakbox"><div class="lb">弱いところ</div><p>OpenRouterは開発者向けの仲介サービスで、企業全体の支出をそのまま表すわけではありません。お金で見ると支出の70.6%はまだクローズドのモデルで、オープンモデルは29%です。Heliumの費用減もGoogle社内の試験の値です。</p></div>
+<div class="seebox"><div class="lb">次に見るところ</div><p>OpenAIとAnthropicが値下げで応じるかを見ます。OpenRouterの支出に占めるオープンモデルの割合が、3月までの約10%から今の29%を超えて伸び続けるかも追います。</p></div>
+<div class="srcs">出典<ol><li>CNBC 12/18：Gemini Heliumの公開（25%安い・コーディング費用20〜30%減・OpenRouterでGoogleが1位）</li><li>OpenRouter「State of AI 2026」：処理量と支出に占めるオープンモデルの割合</li><li>NVIDIA 2027年度第3四半期 決算説明会（11/17）：コレット・クレスCFOの発言</li></ol></div>
+<div class="chips"><a class="chip" href="company/alphabet.html">Alphabet</a><a class="chip" href="company/nvidia.html">NVIDIA</a><a class="chip" href="company/anthropic.html">Anthropic</a><span class="chip">OpenAI</span></div>
+<div class="backlinks"><a href="../index.html">← トップへ戻る</a><a href="themes-archive.html">今週の論点 →</a></div>
+</article>
+<footer>FRONTIER LAB ─ 未来に好奇心を。知性で楽観を。</footer>
+<script src="../fl-features.js?v=20261213-like1" defer></script>
+</body></html>
