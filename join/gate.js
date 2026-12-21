@@ -1,7 +1,7 @@
 // gate.js：会員判定はWorkerの /me だけを正とする（表示上のロック。本文自体の保護ではない）
 //   ・状態は guest（未登録）/ free（無料会員）/ member（有料会員）。/me の plan: free|paid に対応
 //   ・WORKER_URL未設定・トークンなし・/me失敗・plan不明はすべて guest へ倒す（任意トークンで会員表示にしない）
-//   ・論点ページは <meta name="fl-theme" content="1〜4">。論点1は全員、論点2〜4は有料会員だけ
+//   ・論点ページは <meta name="fl-theme" content="1〜4">。論点1〜4は全員読める（2026-12-21開放）。会員限定動画リンクだけロックする
 //   ・記事ページ <meta name="fl-article"> の試し読み1本は trial として扱い、無料会員とは混ぜない
 // 使い方：各ページの <head> に
 //   <script src="/frontier-lab/join/config.js"></script><link rel="stylesheet" href="/frontier-lab/join/gate.css"><script src="/frontier-lab/join/gate.js" defer></script>
@@ -81,10 +81,8 @@
     var opt = {}, lbtn = lockMeta('fl-lock-btn'), lnote = lockMeta('fl-lock-note');
     if (lbtn) opt.btn = lbtn;
     if (lnote !== null) opt.note = lnote;
-    var th = themeNo();
-    if (th >= 2) opt.free = true;
-    v.appendChild(cta(lockMeta('fl-lock-title') || (th >= 2 ? '論点' + th + 'は有料会員の方だけが読めます' : 'この先は会員の方だけが読めます'),
-      lockMeta('fl-lock-body') || (th >= 2 ? '無料登録では論点1まで読めます。論点2〜4は有料会員向けです。' : undefined), opt));
+    v.appendChild(cta(lockMeta('fl-lock-title') || 'この先は会員の方だけが読めます',
+      lockMeta('fl-lock-body') || undefined, opt));
     document.body.appendChild(v);
   }
 
@@ -115,8 +113,12 @@
     root.setAttribute('data-fl-state', state);
     if (document.querySelector('meta[name="fl-gate-mode"][content="state"]')) return;
     var th = themeNo();
-    if (th === 1) {
-      if (state !== 'member') freeNote('論点1は無料で最後まで読めます。論点2〜4は有料会員向けです。');
+    if (th >= 1) {
+      // 論点1〜4は本文を全員に開放。ページ内の会員限定動画リンクだけ従来どおりロックする
+      if (state !== 'member') {
+        lockLinks();
+        new MutationObserver(lockLinks).observe(document.body, { childList: true, subtree: true });
+      }
       return;
     }
     if (state === 'member') return;
