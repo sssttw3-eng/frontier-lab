@@ -313,8 +313,10 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
   var api=(window.FL_JOIN&&window.FL_JOIN.WORKER_URL)||'';
   document.querySelectorAll('[data-fl-portal-live]').forEach(function(el){el.style.display=api?'':'none';});
   document.querySelectorAll('[data-fl-portal-preparing]').forEach(function(el){el.style.display=api?'none':'';});
+  var adminShown=false;
   // プラン表示：金額は会員判定(/me)が返す実際のプランからだけ出す。分からなければ「プラン確認中」のまま（推測で2,980円等にしない）
   function showPlan(d){
+    if(adminShown) return;
     if(!d||!d.member||d.plan!=='paid') return;
     var amt=d.plan_amount_yen||d.amount_yen||d.price_yen||d.monthly_amount_yen||d.monthly_amount||null;
     if(typeof amt==='string') amt=parseInt(amt.replace(/[^0-9]/g,''),10);
@@ -332,8 +334,23 @@ h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
       if(cardName) cardName.textContent=name;
     }
   }
+  // 管理者プレビュー（gate.jsが data-fl-admin="preview" を出す）では実プランと誤認しない表示にする
+  function showAdminPlan(){
+    if(adminShown) return; adminShown=true;
+    var topVal=document.getElementById('fl-plan-top-val'),topSub=document.getElementById('fl-plan-top-sub');
+    var cardAmt=document.getElementById('fl-plan-amount'),cardName=document.getElementById('fl-plan-name');
+    if(topVal) topVal.textContent='月額2,980円プラン（管理者プレビュー）';
+    if(topSub) topSub.textContent='管理者プレビュー表示です。実際の契約プランではありません。解除は ?fladmin=off を付けたURLで開いてください';
+    if(cardAmt) cardAmt.innerHTML='月額2,980円 <small>（管理者プレビュー）</small>';
+    if(cardName) cardName.textContent='管理者プレビュー';
+  }
+  function checkAdmin(){
+    if(document.documentElement.getAttribute('data-fl-admin')==='preview') showAdminPlan();
+  }
+  checkAdmin();
+  new MutationObserver(checkAdmin).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-admin']});
   var tok=null; try{tok=localStorage.getItem('fl_member');}catch(e){}
-  if(api&&tok){
+  if(api&&tok&&!adminShown){
     fetch(api.replace(/\/$/,'')+'/me?token='+encodeURIComponent(tok))
       .then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(showPlan).catch(function(){});
