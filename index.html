@@ -341,7 +341,9 @@ footer .flinks a{white-space:nowrap}
 #themes .theme:first-child h3{font-size:26px;line-height:1.55}
 #themes .theme h3 a{color:inherit;text-decoration:none}
 #themes .theme h3 a:hover{text-decoration:underline}
-.fl-theme-note{background:#eef1f4;border-radius:8px;padding:8px 12px;font-size:11.5px;font-weight:400;line-height:1.7;color:#54687e;margin:14px 0 0}
+/* 注意書きの改行ルール: 文ごとに .fl-note-seg で囲み、文の途中では改行しない（改行は文と文の間だけ）。新しい論点を追加・文面を差し替える時も、1文=1つの .fl-note-seg を守ること */
+.fl-theme-note{background:#eef1f4;border-radius:8px;padding:8px 12px;font-size:clamp(10px,2.9vw,11.5px);font-weight:400;line-height:1.7;color:#54687e;margin:14px 0 0}
+.fl-theme-note .fl-note-seg{display:inline-block;white-space:nowrap;max-width:100%}
 .fl-theme-note a{color:var(--blue);font-weight:700}
 #value .fl-cmp th,#value .fl-cmp td{border-right:1px solid var(--line)}
 #value .fl-cmp .is-lab{border-left:2px solid #7fb3d9;border-right:2px solid #7fb3d9}
@@ -358,7 +360,7 @@ footer .flinks a{white-space:nowrap}
  #themes .theme:not(:first-child) .tin{padding:12px 14px}
  #themes .theme:not(:first-child) h3{font-size:13px;line-height:1.55}
  #themes .theme:first-child h3{font-size:20px}
- .fl-theme-note{font-size:11px}
+ .fl-theme-note{font-size:clamp(10px,2.9vw,11px)}
  .snsrow{grid-template-columns:repeat(7,1fr)!important;gap:4px}
  .sns{font-size:9px;padding:6px 1px}
 }
@@ -558,7 +560,7 @@ html.fl-acc-js #value .irow:not(.fl-ben-open) .note{display:none}
 <div class="theme"><a class="theme-photo" href="mock-design/theme-2026-12-21-04.html"><img src="assets/theme-1221-oracle.jpg" alt="Oracleの決算から見る建設スピードの価値　電力から売上まで35日未満" style="object-position:50% 50%"></a>
 <div class="tin"><div class="tn">THEME 04</div><h3><a href="mock-design/theme-2026-12-21-04.html">Oracleの決算から見る建設スピードの価値　電力から売上まで35日未満</a></h3><p>2026年のOracleは受注残が膨らんだ年でした。2027年に注目が集まるのはデータセンターを建てて売上に変えるまでの速さです。Oracleは電力が使えるようになってから売上が立つまでを平均35日未満に縮めました。借金で建てる会社ほど、この速さがそのまま信用になると見ています。</p>
 <div class="chips"><a class="chip" href="mock-design/company/oracle.html">Oracle</a><a class="chip" href="mock-design/company/coreweave.html">CoreWeave</a><a class="chip" href="mock-design/company/alphabet.html">Alphabet</a><a class="chip" href="mock-design/company/meta.html">Meta</a><span class="chip">OpenAI</span></div></div></div>
-<p class="fl-theme-note">論点2以降は有料会員向けです。無料会員登録で論点1と週刊AIニュースの論点1が読めます。全て読むなら<a href="mock-design/join.html">有料会員登録</a>、会員の方は<a href="mock-design/free.html#login">ログイン</a>。無料登録は<a href="mock-design/free.html">こちら</a>。</p>
+<p class="fl-theme-note"><span class="fl-note-seg">論点2以降は有料会員向けです。</span><span class="fl-note-seg">無料会員登録で論点1と週刊AIニュースの論点1が読めます。</span><span class="fl-note-seg">全て読むなら<a href="mock-design/join.html">有料会員登録</a>、会員の方は<a href="mock-design/free.html#login">ログイン</a>。</span><span class="fl-note-seg">無料登録は<a href="mock-design/free.html">こちら</a>。</span></p>
 </section>
 
 <section class="blk fl-acc-open" id="special">
