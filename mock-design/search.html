@@ -66,7 +66,8 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
   var empty=document.getElementById('fl-search-empty');
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function search(term){
-    term=term.toLowerCase();
+    term=term.normalize('NFKC').toLowerCase();
+    if (/^(nvda|エヌビディア|エヌヴィディア)$/.test(term)) term='nvidia';
     var hits=[];
     var D=window.FL_SEARCH||{companies:[],themes:[],decks:[]};
     D.companies.forEach(function(c){

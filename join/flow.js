@@ -34,11 +34,11 @@
   var f = $('form[data-fl-apply]');
   if (f && (beforeStart || !api)) {
     prepNotice(f, beforeStart
-      ? '申込みの受付は' + startLabel + 'からです。開始までは入力できません。料金は月額2,980円（税込）で、2027年1月31日までの申込みは初回請求が2027年2月1日です。'
+      ? '申込みの受付は' + startLabel + 'からです。開始までは入力できません。初回請求は申込み日です。適用料金は決済画面でご確認ください。'
       : '現在、入会受付の準備中です。まだお申し込みいただけません。');
     disableForm(f, beforeStart ? '受付開始は' + startLabel + 'です' : '現在、入会受付の準備中です');
   }
-  if (f) {
+  if (f && api && !beforeStart) {
     var s = get(), ref = window.labSource ? (window.labSource.campaign || window.labSource.survey(q.get('src'))) : '';
     ['nickname', 'email', 'source'].forEach(function (k) { if (s[k] && f[k]) f[k].value = s[k]; });
     if (s.email && f.email2) f.email2.value = s.email;
@@ -49,9 +49,11 @@
       if (!n) return err('ニックネームを入力してください。');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return err('メールアドレスの形をご確認ください。');
       if (f.email2 && f.email2.value.trim() !== m) return err('確認用のメールアドレスが一致しません。');
-      sessionStorage.setItem('fl_apply', JSON.stringify({ nickname: n, email: m, source: f.source ? f.source.value : '', ref: ref }));
+      try { sessionStorage.setItem('fl_apply', JSON.stringify({ nickname: n, email: m, source: f.source ? f.source.value : '', ref: ref })); }
+      catch (error) { return err('入力内容を一時保存できません。ブラウザのサイトデータ保存を許可してから再度お試しください。'); }
       location.href = f.getAttribute('data-fl-next') || 'confirm.html';
     });
+    f.querySelector('button[type=submit]').disabled = false;
   }
 
   // 確認
@@ -61,7 +63,8 @@
     if (!a.email) { location.replace(pay.getAttribute('data-fl-back') || 'apply.html'); return; }
     document.querySelectorAll('[data-fl-show]').forEach(function (el) { el.textContent = a[el.getAttribute('data-fl-show')] || ''; });
     var boxes = document.querySelectorAll('input[data-fl-agree]');
-    var upd = function () { pay.disabled = !api || beforeStart || [].some.call(boxes, function (b) { return !b.checked; }); };
+    var pending = false;
+    var upd = function () { pay.disabled = pending || !api || beforeStart || boxes.length < 2 || [].some.call(boxes, function (b) { return !b.checked; }); };
     [].forEach.call(boxes, function (b) { b.addEventListener('change', upd); }); upd();
     if (beforeStart) {
       pay.textContent = '受付開始は' + startLabel + 'です';
@@ -73,12 +76,14 @@
     if (q.get('canceled')) err('決済は完了していません。内容を確かめて、もう一度お進みください。');
     pay.addEventListener('click', function () {
       if (beforeStart || !api) { err(beforeStart ? '申込みの受付は' + startLabel + 'からです。' : '決済の受付準備が整っていないため、まだお申し込みいただけません。受付を開始したら、このページでご案内します。'); return; }
+      if (pay.disabled || pending) return;
+      pending = true;
       var label = pay.textContent; pay.disabled = true; pay.textContent = '決済画面を準備しています';
       fetch(api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nickname: a.nickname, email: a.email, source: window.labSource ? (window.labSource.video(a.ref) || window.labSource.survey(a.source) || window.labSource.survey(a.ref)) : '', survey_source: window.labSource ? window.labSource.survey(a.source) : '', agreed: true }) })
-        .then(function (r) { return r.json(); })
+        .then(function (r) { if (!r.ok) throw Error(); return r.json(); })
         .then(function (d) { if (!d.url) throw 0; location.href = d.url; })
-        .catch(function () { err('決済画面を開けませんでした。少し時間をおいて、もう一度お試しください。'); pay.textContent = label; upd(); });
+        .catch(function () { err('決済画面を開けませんでした。少し時間をおいて、もう一度お試しください。'); pending = false; pay.textContent = label; upd(); });
     });
   }
 
@@ -139,8 +144,10 @@
       disableForm(form, beforeStart ? '受付開始は' + startLabel + 'です' : '現在、受付準備中です');
       return;
     }
+    var submit = form.querySelector('button[type=submit]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submit.disabled) return;
       var email = form.email ? form.email.value.trim() : '';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('メールアドレスの形をご確認ください。'); return; }
       var agree = form.querySelector('input[data-fl-agree]');
@@ -153,13 +160,23 @@
         .catch(function () { say('送信できませんでした。少し時間をおいて、もう一度お試しください。'); })
         .then(function () { if (b) b.disabled = false; });
     });
+    submit.disabled = false;
   });
   document.querySelectorAll('a[data-fl-portal]').forEach(function (p) {
     p.addEventListener('click', function (e) {
       e.preventDefault(); if (!api) return;
       var tok = ''; try { tok = localStorage.getItem('fl_member') || ''; } catch (x) {}
       var qs = q.get('session_id') ? 'session_id=' + encodeURIComponent(q.get('session_id')) : 'token=' + encodeURIComponent(tok);
-      fetch(api + '/portal?' + qs).then(function (r) { return r.json(); }).then(function (d) { if (d.url) location.href = d.url; });
+      fetch(api + '/portal?' + qs)
+        .then(function (r) { if (!r.ok) throw Error(); return r.json(); })
+        .then(function (d) { if (!d.url) throw Error(); location.href = d.url; })
+        .catch(function () {
+          var msg = document.getElementById('fl-portal-error') || document.createElement('p');
+          msg.id = 'fl-portal-error';
+          msg.setAttribute('role', 'alert');
+          msg.textContent = '契約の管理ページを開けませんでした。解約やお支払いのご相談は frontierlab.jp@gmail.com へご連絡ください。';
+          p.parentNode.insertBefore(msg, p.nextSibling);
+        });
     });
   });
 })();

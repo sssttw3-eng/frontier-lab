@@ -109,7 +109,9 @@
     c.append(a, s);
     if (opt.free && C.FREE_URL) {
       var f = document.createElement('a'); f.className = 'fl-sub'; f.href = C.FREE_URL;
-      f.textContent = '無料登録で論点1を読む'; f.style.display = 'block'; f.style.marginTop = '10px';
+      f.href = location.pathname.replace(/-0[234]\.html$/, '-01.html');
+      if (f.href === location.origin + location.pathname) f.href = C.FREE_URL;
+      f.textContent = f.getAttribute('href') === C.FREE_URL ? '無料版の案内を見る' : '同じ週の論点1を無料で読む'; f.style.display = 'block'; f.style.marginTop = '10px';
       c.appendChild(f);
     }
     return c;
@@ -130,7 +132,7 @@
     var th = themeNo();
     if (th >= 2) opt.free = true;
     v.appendChild(cta(lockMeta('fl-lock-title') || (th >= 2 ? '論点' + th + 'は有料会員の方だけが読めます' : 'この先は会員の方だけが読めます'),
-      lockMeta('fl-lock-body') || (th >= 2 ? '無料登録では論点1まで読めます。論点2〜4は有料会員向けです。' : undefined), opt));
+      lockMeta('fl-lock-body') || (th >= 2 ? '論点1は登録なしで読めます。論点2〜4は有料会員向けです。' : undefined), opt));
     document.body.appendChild(v);
   }
 
