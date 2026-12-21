@@ -14,7 +14,6 @@
     el.textContent = notice;
   });
   document.querySelectorAll('a[data-event="join_cta_click"]').forEach(function (el) {
-    el.href = 'apply.html';
     el.textContent = '申込条件を確認';
     el.removeAttribute('data-event');
   });

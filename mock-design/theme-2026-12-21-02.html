@@ -75,45 +75,11 @@ footer{border-top:1px solid var(--line);padding:22px 30px 30px;text-align:center
 <link rel="stylesheet" href="../fl-features.css?v=20261213-like1">
 <script src="../join/config.js"></script><link rel="stylesheet" href="../join/gate.css"><script src="../join/gate.js" defer></script></head>
 <body>
-<div class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 11.5 L28.5 20 L20 28.5 L11.5 20 Z" fill="#fff"/></svg>FRONTIER <span style="color:#a9cbe8">LAB</span></a><nav><a href="../index.html#themes">今週の論点</a><a href="../index.html#calendar">決算カレンダー</a><a href="../index.html#map">注目企業</a><a href="mypage.html">My Page</a></nav></div>
+<div class="topbar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 11.5 L28.5 20 L20 28.5 L11.5 20 Z" fill="#fff"/></svg>FRONTIER <span style="color:#a9cbe8">LAB</span></a><nav><a href="../index.html#themes">今週の論点</a><a href="company/index.html#calendar">決算カレンダー</a><a href="company/index.html">注目企業</a><a href="mypage.html">My Page</a></nav></div>
 <article class="art">
 <div class="tn">THEME 02 ─ 今週の論点</div>
 <h1>2027年、価値はモデルだけでなくオントロジーと人へ移る</h1>
-<div class="meta">2026年12月（2026-12-21）─ FRONTIER LAB</div>
-<figure class="hero"><img src="../assets/theme-1221-ontology.jpg" alt="" style="object-position:50% 50%"></figure>
-<p>こんにちは！迅です！今回はPalantir（パランティア）について話をしていきます。AIモデルがコモディティ化する中で、2027年により重要になってくるのがPalantirです。コモディティ化というのはどのモデルも性能が似てきて、差が付きにくくなることです。特にアレックス・カープCEOが、価値があるのはモデル単体ではなく、オントロジーの中で調整したモデルだと話していて、そこに実装する人も含めた見方が2027年にどういう潮流になるのかを、ご紹介していきます。</p>
-<ul class="agenda"><li>→ モデルの差がつかなくなり、価値はオントロジーと人へ移る</li><li>→ 建設会社マッカーシーの例に見る、小さなモデルを絞って使う流れ</li><li>→ 防衛・医療・化学・航空へ広がる、各社が自社のデータで調整する動き</li><li>→ Thinking Machinesとの提携に見る、モデルを作る側と使い方を作る側の分業</li><li>→ 米国の民間売上が政府向けを初めて上回り、費用は人の採用で増えた</li></ul>
-<h3>モデルの差がつかなくなり、価値はオントロジーと人へ移る</h3>
-<figure class="sec"><img src="../assets/theme-1221-02-s1.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：Palantir Q3 2026 Business Update 5頁（公式IR資料）</figcaption></figure>
-<p>まずは2027年の大きな流れから見ていきましょう。AIモデルはどの会社のものも性能が似てきていて、モデルだけでは差が付きにくくなっています。これがコモディティ化と呼ばれる動きです。PalantirのアレックスカープCEOがこれから価値が移る先として挙げているのが、オントロジーと人です。</p>
-<p>オントロジーというのは会社のデータと業務の流れを一つの地図のように結んで持っておく仕組みのことです。サプライチェーンであれば、どこに詰まりがあるのかを事前に見える化できます。モデルの性能で差が付かないとすると、現場でAIを実装する人のレベルの高さや、業務の知識が価値になってくるというのが非常に大きなポイントです。</p>
-<blockquote><p>「価値があるのはオントロジーの中で調整したモデルだ」</p><cite>── アレックス・カープ　Palantir CEO（12月10日 AIPCon、Yahoo Finance「Deirdre Bosa Live」）</cite></blockquote>
-<p>NVIDIAも同じ方向に進んでいて、オープンモデルとPalantirの土台で企業のAIを動かす考え方を示しています。Palantirはモデルを売る会社ではなく、モデルを会社のデータにつないで安全に使える環境を整える会社という立ち位置です。2027年はこの考え方がさらに強まると見ています。</p>
-<h3>建設会社マッカーシーの例に見る、小さなモデルを絞って使う流れ</h3>
-<figure class="sec"><img src="../assets/theme-1221-02-s2.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：Palantir Q3 2026 Business Update 6頁（公式IR資料）</figcaption></figure>
-<p>次に、建設会社マッカーシーの例を見ていきましょう。世界の流れがつかみやすい事例だと思っています。工事の途中でやり取りされる情報提供依頼書を、内容ごとに仕分けるという一つの仕事に絞って、NVIDIAの小さなオープンモデルを調整したものです。</p>
-<p>このモデルは40億パラメータと小さく、費用は100万トークンあたり約0.1ドル（日本円で約16円）です。それでもClaudeやGPTといった最先端のモデルより、安く、しかも正確に分類できたと資料には示されています。大きなモデルを何にでも使うのではなく、小さなモデルを一つの用途に絞って鍛えれば十分という見方が、ここから読み取れます。</p>
-<p>次に、なぜそうなるのかを考えてみます。企業の仕事には答えの形が決まっているものが多いからです。仕事ごとに絞って調整できるなら、費用を抑えながら精度も上げられます。だからこそ、モデルの名前で選ぶ時代から、仕事に合わせて調整する時代へ移っていくと見ています。年3万時間の削減は見込みの数字なので、実績とは分けて見ておく必要があります。</p>
-<h3>防衛・医療・化学・航空へ広がる、各社が自社のデータで調整する動き</h3>
-<figure class="sec"><img src="../assets/theme-1221-02-s3.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：Palantir Q3 2026 Business Update 8頁（公式IR資料）</figcaption></figure>
-<p>続いて、ほかの業種の例も見ていきましょう。防衛関連のL3Harrisでは自社向けに作ったモデルが最先端のモデルを上回り、暫定の結果で費用を95%減らしたとされています。タンパ総合病院も調整したオープンモデルで処理を速めました。化学メーカーのヘキシオンでは一つのオントロジーを軸に会社全体を作り直しています。</p>
-<p>FAA（米連邦航空局）も、バラバラだった安全管理のシステムをPalantirで束ねて、全国のリスクを一つの像として見られるようにしました。業種も業務もばらばらなんですけれども、共通しているのは各社が各社のデータと業務に合わせて作り込んでいる点です。</p>
-<p>オントロジーは一度作れば終わりではなく、業務ごとに誰かが作り込む必要があります。現場の定義を知っている人が担うので、価値が人にも移ると見ています。これらの数字はPalantirの資料に書かれたもので、第三者が確かめた値ではない点は押さえておきましょう。</p>
-<h3>Thinking Machinesとの提携に見る、モデルを作る側と使い方を作る側の分業</h3>
-<figure class="sec"><img src="../assets/theme-1221-02-s4.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：Palantir Q3 2026 Business Update 10頁（公式IR資料）</figcaption></figure>
-<p>もう一つ押さえておきたいのが、12月10日に発表されたThinking Machinesとの提携です。Thinking Machinesはモデルを自社用に調整するための道具を用意している会社です。それをPalantirの土台の上で使えるようになり、調整したモデルの重みとデータは顧客のものになります。</p><!-- qa:ok 社名Thinking Machines -->
-<p>モデルを作る側が調整の道具まで用意して、Palantirがそれを顧客の業務に結ぶという分業が見えてきています。AIP Evolveという機能も出ていて、業務の流れごとに、速度と費用と正確さのバランスが最も良いモデルを選べる仕組みです。モデルを一つに決め打ちせず、仕事ごとに入れ替える前提になっています。</p>
-<p>カープCEOによると、Palantirは良い技術を顧客の現場まで届ける市場を作る側だそうです。クローズドのモデルを売る会社と、会社ごとの使い方を作る会社とで、2027年の伸び方が分かれていくと見ています。</p>
-<h3>米国の民間売上が政府向けを初めて上回り、費用は人の採用で増えた</h3>
-<figure class="sec"><img src="../assets/theme-1221-02-s5.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：Palantir Q3 2026 Business Update 17頁（公式IR資料）</figcaption></figure>
-<p>最後に、ここまでの流れが数字にどう出ているのかを見ていきましょう。2026年7〜9月期の米国の民間向け売上は9.84億ドル（日本円で約1,550億円）で、政府向けの9.53億ドル（日本円で約1,510億円）を初めて上回りました。政府で培った技術が、民間の会社の現場に広がっているということです。</p>
-<p>一方で費用を見ると、調整後費用は前年から53%増えています。CFOによると、AIへの投資と、新卒を迎えた技術者の採用が主な理由です。モデルが安くなるほど、オントロジーを作り、業務に組み込む人への支出が増えていくというのが、2027年に向けた見方です。</p>
-<p>ただし不安視されている点も二つあります。一つ目に売上が大きく伸びているのに比べて新規契約の伸びが小さいことです。二つ目にクラウドの契約や採用で費用が重くなっていることです。それでも世界の流れとしてはオープンモデルとオントロジーと人の組み合わせに向かっていくと見ています。</p>
-<div class="weakbox"><div class="lb">弱いところ</div><p>マッカーシーの比較はPalantirの事業資料の図から読んだ内容です。年3万時間の削減は見込みで、L3Harrisの95%減も暫定の結果です。小型のオープンモデルが勝っているのは業務が絞られた場面で、幅広い仕事で最先端のモデルを上回ると言える材料はまだありません。人に価値が移るという話も、Palantirの資料と発言から組み立てた見方で、会社が数字で示した結論ではありません。</p></div>
-<div class="seebox"><div class="lb">次に見るところ</div><p>Palantirの次の決算で、米国の民間向け売上の伸びと新規契約の伸びが保たれるかを見ます。調整したオープンモデルの事例が、建設、防衛、医療、化学のほかの業種へ増えるかも確認する点です。Thinking Machinesとの提携で、顧客がモデルを鍛えて使い始めた例が社名つきで出てくるかにも注目しています。</p></div>
-<div class="srcs">出典<ol><li>Yahoo Finance「Deirdre Bosa Live」AIPCon（12/10）：アレックス・カープCEOの発言</li><li>Palantir 2026年第3四半期 決算説明会（11/2）：カープCEO・グレイザーCFOの発言（第三者の書き起こしで確認）</li><li>Palantir Q3 2026 Business Update 5・6・8・9・10・17・23・27頁：NVIDIA、マッカーシー、L3Harris、タンパ総合病院、ヘキシオン、FAA、AIP Evolve、米国売上、212件の案件、ネット・ドル・リテンション165%</li><li>Palantir IR（12/10）：Thinking Machinesとの提携</li><!-- qa:ok 社名Thinking Machines --><li>Thinking Machines Lab 公式サイト（Tinker）：基盤の説明とBridgewaterの事例</li><!-- qa:ok 社名Thinking Machines --><li>Palantir 2026年第3四半期 決算資料 20・34頁：調整後営業利益率62%、調整後費用8.87億ドル（前年比+53%）</li></ol></div>
-<div class="chips"><a class="chip" href="company/palantir.html">Palantir</a><a class="chip" href="company/anthropic.html">Anthropic</a><span class="chip">OpenAI</span></div>
-<div class="backlinks"><a href="../index.html">← トップへ戻る</a><a href="themes-archive.html">今週の論点 →</a></div>
+<div class="meta">2026年12月（2026-12-21）─ FRONTIER LAB</div><div data-fl-private="theme-2026-12-21-02" aria-live="polite">会員限定の内容です。</div><div class="backlinks"><a href="../index.html">← トップへ戻る</a><a href="themes-archive.html">今週の論点 →</a></div>
 </article>
 <footer>FRONTIER LAB ─ 未来に好奇心を。知性で楽観を。</footer>
 <script src="../fl-features.js?v=20261213-like1" defer></script>
