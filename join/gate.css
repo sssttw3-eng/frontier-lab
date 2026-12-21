@@ -44,3 +44,6 @@ html.fl-guest body{position:relative!important;overflow:hidden!important}
 @media (max-width:640px){
   .fl-free-note{bottom:76px;width:calc(100% - 32px);max-width:420px;text-align:center;border-radius:16px;line-height:1.6;box-sizing:border-box}
 }
+[data-fl-private]{display:block;max-width:680px;margin:28px auto;padding:18px;text-align:center;color:#172f4b;background:#f4f8fc;border-radius:12px;line-height:1.8}
+[data-fl-private] .fl-card{margin:0 auto 14px}
+[data-fl-private]>a{color:#13518c;text-decoration:underline}

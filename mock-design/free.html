@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>無料登録・ログイン ─ FRONTIER LAB</title>
-<meta name="description" content="FRONTIER LABの無料登録と、会員向けログイン用リンクの入口です。無料登録では論点1と週刊AIニュースの論点1が読めます。">
-<meta property="og:type" content="website"><meta property="og:site_name" content="FRONTIER LAB"><meta property="og:title" content="無料登録・ログイン ─ FRONTIER LAB"><meta property="og:description" content="FRONTIER LABの無料登録と、会員向けログイン用リンクの入口です。無料登録では論点1と週刊AIニュースの論点1が読めます。"><meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/free.html"><meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="FRONTIER LABの無料登録と、会員向けログイン用リンクの入口です。無料登録で週刊AIニュースの論点1が届きます。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FRONTIER LAB"><meta property="og:title" content="無料登録・ログイン ─ FRONTIER LAB"><meta property="og:description" content="FRONTIER LABの無料登録と、会員向けログイン用リンクの入口です。無料登録で週刊AIニュースの論点1が届きます。"><meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/free.html"><meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/free.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -31,21 +31,21 @@ a{color:#0067b9}
 <header class="top"><div class="in"><a class="brand" href="../index.html">FRONTIER LAB</a></div></header>
 <div class="wrap">
 <section class="card">
-<h1>無料登録</h1>
-<p>メールアドレスを登録すると、今週の論点1と、週刊AIニュースの論点1が読めます。論点2〜4、毎週のライブの編集版動画、注目企業データベース115社は有料会員向けです。</p>
+<noscript>このフォームの利用にはJavaScriptが必要です。</noscript><h1>無料登録</h1>
+<p><a href="themes-archive.html">今週の論点1</a>は登録なしで読めます。無料登録すると、週刊AIニュースで論点1の全文が届きます。論点2〜4、毎週のライブの編集版動画、注目企業データベース（115社中、個別ページ97社）は有料会員向けです。</p>
 <table>
 <tr><th></th><th>無料登録</th><th>有料会員</th></tr>
 <tr><th>今週の論点</th><td>論点1</td><td>論点1〜4</td></tr>
 <tr><th>週刊AIニュース</th><td>論点1</td><td>論点4つの全文</td></tr>
 <tr><th>毎週のライブ</th><td>公開収録のみ</td><td>編集版動画</td></tr>
-<tr><th>注目企業データベース</th><td>—</td><td>115社</td></tr>
+<tr><th>注目企業データベース</th><td>—</td><td>115社中、個別ページ97社</td></tr>
 </table>
 <p class="note">有料会員は、創設メンバー（累計10名まで）は月額2,980円（税込）で、継続中は据え置きです。解約された方がいても、11人目以降の方が繰り上がることはありません。11人目以降は月額4,980円（税込）です。詳しくは<a href="join.html">会員募集ページ</a>をご覧ください。</p>
-<form data-fl-free novalidate>
+<form method="post" data-fl-free novalidate>
 <label for="free-email">メールアドレス</label>
 <input id="free-email" name="email" type="email" autocomplete="email" placeholder="example@mail.com">
 <label class="agree"><input type="checkbox" data-fl-agree><span><a href="legal.html">利用規約とプライバシーポリシー</a>に同意し、週刊AIニュースの配信を受け取ります。</span></label>
-<button class="btn" type="submit">確認メールを送る</button>
+<button class="btn" type="submit" disabled>確認メールを送る</button>
 <p data-fl-result role="status" aria-live="polite"></p>
 </form>
 <p class="note">確認メール内のリンクを開き、表示された画面で「登録を完了する」を押すと登録が完了します。それまでは登録されません。</p>
@@ -53,14 +53,14 @@ a{color:#0067b9}
 
 <section class="card" id="login">
 <h2>ログイン用リンクを受け取る</h2>
-<p>無料会員・有料会員の方は、登録したメールアドレスへログイン用リンクを送ります。パスワードはありません。別の端末で入り直すときも、こちらから受け取ってください。</p>
-<form data-fl-login novalidate>
+<p>有料会員の方は、申込み時のメールアドレスを入力してください。発行から15分以内に1回だけ使えるリンクを送ります。パスワードはありません。別の端末で入り直すときも、こちらから受け取ってください。</p>
+<form method="post" data-fl-login novalidate>
 <label for="login-email">登録したメールアドレス</label>
 <input id="login-email" name="email" type="email" autocomplete="email" placeholder="example@mail.com">
-<button class="btn" type="submit">ログイン用リンクを送る</button>
+<button class="btn" type="submit" disabled>ログイン用リンクを送る</button>
 <p data-fl-result role="status" aria-live="polite"></p>
 </form>
-<p class="note">メールが届かない場合は、迷惑メールを確認してください。それでも入けない場合は frontierlab.jp@gmail.com までご連絡ください。</p>
+<p class="note">メールが届かない場合は、迷惑メールを確認してください。それでもログインできない場合は frontierlab.jp@gmail.com までご連絡ください。</p>
 </section>
 </div>
 <script src="../join/config.js"></script><script src="../join/flow.js" defer></script>

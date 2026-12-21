@@ -30,15 +30,37 @@ a{color:#0067b9}
   var title = document.getElementById('fl-welcome-title');
   var body = document.getElementById('fl-welcome-body');
   var q = new URLSearchParams(location.search);
+  var code = new URLSearchParams(location.hash.slice(1)).get('confirm');
+  if (code) {
+    history.replaceState(null, '', location.pathname);
+    title.textContent = '週刊AIニュースの無料登録';
+    body.textContent = '論点1の全文をメールで受け取ります。料金はかかりません。';
+    var confirm = document.createElement('button');
+    confirm.className = 'btn'; confirm.type = 'button'; confirm.textContent = '無料登録を確定する';
+    body.after(confirm);
+    confirm.onclick = function () {
+      confirm.disabled = true;
+      window.FL_JOIN.request('confirmFree', {code:code}).then(function (d) {
+        if (d.ok !== true) throw Error();
+        confirm.remove();
+        title.textContent = '無料登録が完了しました';
+        body.textContent = '週刊AIニュースの無料版に登録しました。';
+      }).catch(function (e) {
+        confirm.disabled = false;
+        body.textContent = e.message === 'invalid' ? 'リンクが無効、使用済み、または期限切れです。' : '確認できませんでした。時間をおいて再度お試しください。';
+      });
+    };
+    return;
+  }
   var ft = q.get('ft');
   if (ft) {
-    try { localStorage.setItem('fl_member', ft); } catch (e) {}
+
     q.delete('ft');
     var rest = q.toString();
     history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
   }
-  var tok = '';
-  try { tok = localStorage.getItem('fl_member') || ''; } catch (e) {}
+  var tok = ft || '';
+  try { if (!tok) tok = localStorage.getItem('fl_member') || ''; } catch (e) {}
   var api = ((window.FL_JOIN || {}).WORKER_URL || '').replace(/\/$/, '');
   if (!tok) {
     title.textContent = 'ログインできませんでした';
@@ -46,28 +68,28 @@ a{color:#0067b9}
     return;
   }
   if (!api) {
-    title.textContent = 'ログイン情報を受け取りました';
-    body.textContent = 'この端末にログイン情報を保存しました。会員判定の接続が終わるまでは、会員向けの表示にならない場合があります。';
+    title.textContent = '受付準備中です';
+    body.textContent = '受付開始後にメール内のリンクから開き直してください。';
     return;
   }
-  fetch(api + '/me?token=' + encodeURIComponent(tok))
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  window.FL_JOIN.request('me', {token:tok})
     .then(function (d) {
-      if (d && d.member && d.plan === 'paid') {
+      if (ft && d.member === true && ['paid','free'].includes(d.plan)) localStorage.setItem('fl_member', ft);
+      if (d && d.member === true && d.plan === 'paid') {
         title.textContent = 'ログインしました';
         body.textContent = '有料会員としてログインしています。論点1〜4、編集版動画、注目企業データベース115社をご利用いただけます。';
       } else if (d && d.member && d.plan === 'free') {
         title.textContent = '無料登録が完了しました';
         body.textContent = '無料会員としてログインしています。論点1と週刊AIニュースの論点1が読めます。論点2〜4は有料会員向けです。';
       } else {
-        try { localStorage.removeItem('fl_member'); } catch (e) {}
+        try { if (!ft) localStorage.removeItem('fl_member'); } catch (e) {}
         title.textContent = 'ログインできませんでした';
         body.textContent = 'リンクの有効期限が切れているか、登録が確認できませんでした。ログイン用リンクをもう一度受け取ってください。';
       }
     })
     .catch(function () {
       title.textContent = 'ログインの確認ができませんでした';
-      body.textContent = '通信状態を確かめて、このページを再読み込みしてください。';
+      body.textContent = '通信状態を確かめて、メールのリンクから開き直してください。';
     });
 })();
 </script>

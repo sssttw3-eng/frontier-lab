@@ -66,7 +66,8 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
   var empty=document.getElementById('fl-search-empty');
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function search(term){
-    term=term.toLowerCase();
+    term=term.normalize('NFKC').toLowerCase();
+    if (/^(nvda|エヌビディア|エヌヴィディア)$/.test(term)) term='nvidia';
     var hits=[];
     var D=window.FL_SEARCH||{companies:[],themes:[],decks:[]};
     D.companies.forEach(function(c){
@@ -74,13 +75,13 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
       if(hay.indexOf(term)!==-1) hits.push({kind:'企業',title:c.name+(c.ticker?'（'+c.ticker+'）':''),name:c.name,sector:c.sector,sub:(c.note&&c.note!==c.sector)?c.note:'',desc:c.desc||'',logo:c.logo||'',prep:!c.slug,url:c.slug?'company/'+c.slug+'.html':''});
     });
     D.themes.forEach(function(t){
-      if(t.title.toLowerCase().indexOf(term)!==-1) hits.push({kind:'論点',title:t.title,desc:'今週の論点・アーカイブ',url:t.url});
+      if(t.title.toLowerCase().indexOf(term)!==-1) hits.push({kind:'論点',title:t.title,desc:'今週の論点・アーカイブ',url:t.url.replace(/^mock-design\//, "")});
     });
     D.decks.forEach(function(d){
-      if((d.name+' デッキ 資料').toLowerCase().indexOf(term)!==-1) hits.push({kind:'資料デッキ',title:d.name+'の資料デッキ',desc:'',url:d.url});
+      if((d.name+' デッキ 資料').toLowerCase().indexOf(term)!==-1) hits.push({kind:'資料デッキ',title:d.name+'の資料デッキ',desc:'',url:d.url.replace(/^mock-design\//, "")});
     });
     var pages=[
-      {kind:'ページ',title:'参加申込み ─ 非会員向けトップ',desc:'料金・無料サンプル・よくある質問',url:'join.html',keys:'申込み 入会 料金 無料 サンプル join 参加'},
+      {kind:'ページ',title:'決算カレンダー',desc:'企業別の決算発表予定',url:'company/index.html#calendar',keys:'決算 日程 カレンダー'},
       {kind:'ページ',title:'会員募集 ─ 料金と申込み',desc:'料金・会員特典・よくある質問',url:'join.html',keys:'申込み 入会 料金 募集'},
       {kind:'ページ',title:'活用ガイド',desc:'入会後の5ステップ',url:'guide.html',keys:'ガイド 使い方 初回'},
       {kind:'ページ',title:'注目企業',desc:'注目企業の一覧',url:'company/',keys:'注目企業 企業一覧 6社'},
@@ -108,7 +109,7 @@ footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{wi
       return (a.kind==='企業'?0:1)-(b.kind==='企業'?0:1);
     });
     hits.forEach(function(h){
-      var logo=h.logo?'<span class="fl-hit-logo"><img src="../'+esc(h.logo)+'" alt="" loading="lazy" onerror="this.remove()"></span>'
+      var logo=h.logo?'<span class="fl-hit-logo"><img src="'+esc(h.logo)+'" alt="" loading="lazy" onerror="this.remove()"></span>'
         :'<span class="fl-hit-logo fl-hit-mono">'+esc((h.name||h.title||'?').charAt(0))+'</span>';
       var title=esc(h.title);
       var i=h.title.toLowerCase().indexOf(term.toLowerCase());

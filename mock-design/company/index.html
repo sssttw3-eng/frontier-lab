@@ -178,7 +178,7 @@ a.fl6-card:hover{background:rgba(255,255,255,.11);border-color:rgba(212,162,74,.
 .toc-count{display:none}
 }
 </style>
-<meta name="fl-gate-mode" content="state"><script src="/frontier-lab/join/config.js"></script><link rel="stylesheet" href="/frontier-lab/join/gate.css"><script src="/frontier-lab/join/gate.js" defer></script>
+<meta name="fl-gate-mode" content="state"><script src="../../join/config.js"></script><link rel="stylesheet" href="../../join/gate.css"><script src="../../join/gate.js" defer></script>
 <style id="fl-company-accordion">
 /* 企業一覧：領域アコーディオン（2026-12-12、2026-12-13にPCにも展開）。
    全領域を押して開閉できる。PCは初期全開、スマホはAIクラウドのみ開く。
@@ -430,43 +430,8 @@ apply();
 })();
 </script>
 <!-- fl-analytics: mode=prod page=company-index id=G-2F0RM27PMP -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
-(function(){
-  var PAGE_ID = 'company-index';
-  var MID = 'G-2F0RM27PMP';
-  function baseParams(extra){
-    var p = {page_id: PAGE_ID, page_path: location.pathname, page_location: location.href, page_title: document.title};
-    if (extra) for (var k in extra) p[k] = extra[k];
-    return p;
-  }
-  window.flTrack = function(eventName, params){
-    try { gtag('event', eventName, baseParams(params || {})); } catch(e) {}
-  };
-  // page_view
-  window.flTrack('page_view', {});
-  // click: data-event を持つ要素（委譲で動的要素にも対応）
-  document.addEventListener('click', function(e){
-    var el = e.target && e.target.closest ? e.target.closest('[data-event]') : null;
-    if (!el) return;
-    var name = el.getAttribute('data-event');
-    if (!name) return;
-    var params = {};
-    for (var i = 0; i < el.attributes.length; i++) {
-      var a = el.attributes[i];
-      if (a.name.indexOf('data-event-') === 0) params[a.name.slice(11).replace(/-/g, '_')] = a.value;
-    }
-    if (el.getAttribute('href')) params.link_url = el.getAttribute('href');
-    var txt = (el.textContent || '').trim().slice(0, 80);
-    if (txt) params.link_text = txt;
-    window.flTrack(name, params);
-  }, true);
-})();
-</script>
+
+
 <script src="../../fl-features.js?v=20261213-star2" defer></script>
 <style>
 /* 残りの会社：非会員は領域タイトルを全て表示し、企業グリッドだけぼかす。会員はぼかしなしで全社表示 */
@@ -869,6 +834,43 @@ window.requestAnimationFrame(function(){item.head.scrollIntoView({block:'start'}
 }
 window.addEventListener('hashchange',openFromHash);
 if(location.hash)openFromHash();
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F0RM27PMP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2F0RM27PMP', {send_page_view: false});
+(function(){
+  var PAGE_ID = 'company-index';
+  var MID = 'G-2F0RM27PMP';
+  function baseParams(extra){
+    var p = {page_id: PAGE_ID, page_path: location.pathname, page_location: location.href, page_title: document.title};
+    if (extra) for (var k in extra) p[k] = extra[k];
+    return p;
+  }
+  window.flTrack = function(eventName, params){
+    try { gtag('event', eventName, baseParams(params || {})); } catch(e) {}
+  };
+  // page_view
+  window.flTrack('page_view', {});
+  // click: data-event を持つ要素（委譲で動的要素にも対応）
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-event]') : null;
+    if (!el) return;
+    var name = el.getAttribute('data-event');
+    if (!name) return;
+    var params = {};
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      if (a.name.indexOf('data-event-') === 0) params[a.name.slice(11).replace(/-/g, '_')] = a.value;
+    }
+    if (el.getAttribute('href')) params.link_url = el.getAttribute('href');
+    var txt = (el.textContent || '').trim().slice(0, 80);
+    if (txt) params.link_text = txt;
+    window.flTrack(name, params);
+  }, true);
 })();
 </script>
 </body></html>
