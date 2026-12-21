@@ -2,20 +2,20 @@
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIモデルの開発競争、2027年は性能から価格の勝負に移る ─ FRONTIER LAB 今週の論点</title>
 <meta name="fl-theme" content="1">
-<meta name="description" content="GoogleがOpenAIやAnthropicの同等品より25%安いGemini Heliumを出しました。開発者向けの仲介サービスOpenRouterの処理量の78%をオープンモデルが占めています。2026年に各社が競">
+<meta name="description" content="GoogleがOpenAIやAnthropicの同じクラスのモデルより25%安いGemini Heliumを出しました。OpenRouterでは処理量の78%をオープンモデルが占め、100万トークンの値段は1年で84%下">
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-21-01.html">
 <meta property="og:site_name" content="FRONTIER LAB">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AIモデルの開発競争、2027年は性能から価格の勝負に移る ─ FRONTIER LAB 今週の論点">
-<meta property="og:description" content="GoogleがOpenAIやAnthropicの同等品より25%安いGemini Heliumを出しました。開発者向けの仲介サービスOpenRouterの処理量の78%をオープンモデルが占めています。2026年に各社が競">
+<meta property="og:description" content="GoogleがOpenAIやAnthropicの同じクラスのモデルより25%安いGemini Heliumを出しました。OpenRouterでは処理量の78%をオープンモデルが占め、100万トークンの値段は1年で84%下">
 <meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/theme-2026-12-21-01.html">
 <meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1221-price.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AIモデルの開発競争、2027年は性能から価格の勝負に移る ─ FRONTIER LAB 今週の論点">
-<meta name="twitter:description" content="GoogleがOpenAIやAnthropicの同等品より25%安いGemini Heliumを出しました。開発者向けの仲介サービスOpenRouterの処理量の78%をオープンモデルが占めています。2026年に各社が競">
+<meta name="twitter:description" content="GoogleがOpenAIやAnthropicの同じクラスのモデルより25%安いGemini Heliumを出しました。OpenRouterでは処理量の78%をオープンモデルが占め、100万トークンの値段は1年で84%下">
 <meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/theme-1221-price.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet"><style>
@@ -81,24 +81,45 @@ footer{border-top:1px solid var(--line);padding:22px 30px 30px;text-align:center
 <h1>AIモデルの開発競争、2027年は性能から価格の勝負に移る</h1>
 <div class="meta">2026年12月（2026-12-21）─ FRONTIER LAB</div>
 <figure class="hero"><img src="../assets/theme-1221-price.jpg" alt="" style="object-position:50% 50%"></figure>
-<p>こんにちは、迅です。12月20日に撮った動画で話した、AIモデルの開発競争が性能から価格の勝負に移る話を数字で整理します。</p><!-- qa:ok 冒頭の挨拶は柏原の定型 -->
-<ul class="agenda"><li>→ Googleが25%安いモデルを出した</li><li>→ 処理量の8割がオープンモデルへ</li><li>→ NVIDIAも値下がりを認めている</li><li>→ 2027年は大企業が安く大規模に入れる年</li></ul>
-<h3>Googleが25%安いモデルを出した</h3>
-<p>GoogleがGemini Heliumを公開しました。OpenAIやAnthropicの同等のモデルより25%安い値段です。Google社内の試験ではコーディングの費用が20〜30%下がり、速さも最大2倍になったといいます（CNBC 12月18日）。</p>
-<p>使い方にも特徴があります。大きなモデルが段取りを決め、複数のHeliumが同時に手を動かす形です。高いモデルは考える所だけに使い、作業は安いモデルに回す流れが値段の面から後押しされています。</p>
-<h3>処理量の8割がオープンモデルへ</h3>
-<p>OpenRouterの年次報告「State of AI 2026」によると、処理量に占めるオープンモデルの割合が1年で大きく変わりました。2025年12月第1週の31%から、2026年11月23日の週には78%まで増えています。</p>
-<p>11月末にはOpenRouterの1日の支出額でGoogleが今年初めて1位になりました。性能で一番のモデルより、値段と性能の釣り合いが良いモデルにお金が向かい始めています。</p>
-<h3>NVIDIAも値下がりを認めている</h3>
-<p>値段の下落はモデルを売る側だけの話ではありません。NVIDIAも決算説明会でオープンモデルの広がりに触れています。</p>
+<p>Googleの新モデルをきっかけに、AIの競争が性能から値段に移りつつあります。OpenRouterの年次報告と各社の公式資料の数字で整理します。</p>
+<ul class="agenda"><li>→ GoogleがOpenAIやAnthropicより25%安いGemini Heliumを出した</li><li>→ OpenRouterの処理量の78%をオープンモデルが占めた</li><li>→ 100万トークンの値段が1年で84%下がり、使われる量は52倍になった</li><li>→ AIエージェントがトークンの79%を使い、値段の差が費用に直結するようになった</li><li>→ Opus 5.5が出た10月にAnthropicの割合が52%に戻り、Googleは2週間で19%から34%に伸ばした</li></ul>
+<h3>GoogleがOpenAIやAnthropicより25%安いGemini Heliumを出した</h3>
+<figure class="sec"><img src="../assets/theme-1221-01-s1.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：Google「Introducing Gemini Helium」（公式ブログ）</figcaption></figure>
+<p>12月18日にGoogleがGemini Heliumを公開しました。CNBCによると、OpenAIとAnthropicが同じクラスのモデルにつけている値段より25%安く設定されています。</p>
+<p>Googleの公式ブログに価格が載っています。値段は100万トークンの単位で示され、入力は1.50ドル（日本円で約237円）です。出力は7.50ドル（日本円で約1,185円）です。一度に読み込める長さは100万トークンです。</p>
+<p>性能も大きくは下げていません。外部の知能指数の指標Artificial Analysis Intelligence Indexで、Heliumは最も深く考えさせる設定で55点でした。Hydrogenは50点です。Googleによると、これを上回るのはより大きなモデルだけです。開発者が編集を取り消す割合も、社内の試験でHydrogenより40%減りました。</p>
+<p>Googleが強調しているのは費用の低さです。標準の設定で、前のモデルのGemini Hydrogenと同じ知能の点数を出しながら、出力するトークンは40%以上少なく済みます。社内のコーディングの試験で、費用の見積もりが20〜30%下がりました。最も深く考えさせる設定にすると、1回の作業が最大で2倍の速さで終わったといいます。</p>
+<p>使い方の想定も値段と結びついています。Googleによると、Gemini Neonのような大きなモデルが計画を立て、Heliumが調べ物やファイルの確認、実装を並行して受け持つ形です。ある試験では25体のHeliumが同時に動き、Neonがその報告を整理して、実際にあったバグ4件を直しました。高いモデルは考える場面だけに使い、手を動かす作業は安いモデルに回す分け方です。</p>
+<h3>OpenRouterの処理量の78%をオープンモデルが占めた</h3>
+<figure class="sec"><img src="../assets/theme-1221-01-s2.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：OpenRouter「State of AI 2026」図IV.1（公式サイト）</figcaption></figure>
+<p>OpenRouterは開発者向けの仲介サービスで、各社のモデルを1つの窓口から使えます。年次報告「State of AI 2026」によると、処理されたトークンに占めるオープンモデルの割合は2025年12月第1週に31%でした。2026年11月23日の週には78%まで上がっています。重みを公開していて、自分の機械で動かせるモデルをオープンモデルと呼びます。</p>
+<p>オープンモデルの割合は2026年の春に大きく動きました。2月にオープンモデルが初めて5割を超えたあと、3月にXiaomiとAlibabaのクローズドモデルが首位に立ち、割合は31%まで戻りました。4月の終わりに過半数を取り返した後は一度も譲っていません。オープンモデルの中身を見ると、中国の会社が目立ちます。月別の図で見ると11月のオープンモデルの処理量の65%をDeepSeekが占めています。V4.1 Flashの1つのモデルだけで、11月9日の週のオープンモデル全体の約半分を処理しました。</p>
+<p>NVIDIAもこの数字を決算説明会で取り上げました。</p>
 <blockquote><p>「オープンモデルの普及が加速している。OpenRouterの週の処理量は前の年の35倍になり、トークンの値段は5月から約60%下がった」</p><cite>── コレット・クレス　NVIDIA CFO（11月17日 決算説明会）</cite></blockquote>
-<p>NVIDIAから見れば、値段が下がって使う量が増えるほど計算資源が売れます。</p>
-<h3>2027年は大企業が安く大規模に入れる年</h3>
-<p>2026年は各社がテストの点数で一番を取り合う年でした。その差が縮んだ今、大企業が見るのは同じ仕事を何円でこなせるかです。</p>
-<p>安くなれば試しで使っていた部署が全社に広げられます。2027年は性能の一番を決める競争より、大企業の中で使われる量を取り合う競争になると見ています。</p>
-<div class="weakbox"><div class="lb">弱いところ</div><p>OpenRouterは開発者向けの仲介サービスで、企業全体の支出をそのまま表すわけではありません。お金で見ると支出の70.6%はまだクローズドのモデルで、オープンモデルは29%です。Heliumの費用減もGoogle社内の試験の値です。</p></div>
-<div class="seebox"><div class="lb">次に見るところ</div><p>OpenAIとAnthropicが値下げで応じるかを見ます。OpenRouterの支出に占めるオープンモデルの割合が、3月までの約10%から今の29%を超えて伸び続けるかも追います。</p></div>
-<div class="srcs">出典<ol><li>CNBC 12/18：Gemini Heliumの公開（25%安い・コーディング費用20〜30%減・OpenRouterでGoogleが1位）</li><li>OpenRouter「State of AI 2026」：処理量と支出に占めるオープンモデルの割合</li><li>NVIDIA 2027年度第3四半期 決算説明会（11/17）：コレット・クレスCFOの発言</li></ol></div>
+<p>NVIDIAは自社でもオープンモデルのNemotronを出しています。OpenRouterの報告によると、オープンモデルを出す会社の処理量でNVIDIAが3位に入りました。支出の割合は1%に届きません。Nemotron 3 Ultraは100万トークンの平均が1セント（日本円で約1.6円）を下回る安さでした。GPUを売る会社にとって、使われる量が増えることはそのまま需要の増加を意味します。</p>
+<h3>100万トークンの値段が1年で84%下がり、使われる量は52倍になった</h3>
+<figure class="sec"><img src="../assets/theme-1221-01-s3.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：OpenRouter「State of AI 2026」図V.11（公式サイト）</figcaption></figure>
+<p>同じ報告に値段の推移が出ています。以下の値段は全て、有料のトークン100万個あたりの平均です。年初の週は0.88ドル（日本円で約139円）でした。11月23日の週は0.14ドル（日本円で約22円）で、84%下がっています。春の間は横ばいに近い動きで、夏の半ばから急に下がりました。</p>
+<p>使われる量は値段の下がり方より速く伸びました。有料のトークンの量は52倍に、払われた金額は8.4倍になっています。値段が下がっても使う量が大きく増えたので、全体の支払いは増えました。</p>
+<p>各社の値下げだけが、値段が下がった理由ではありません。OpenRouterは要因を分けて計算しています。前に処理した内容を再利用するキャッシュの仕組みが最も大きく、33ポイントを占めました。次にオープンモデルへの移行が28ポイント、入力が多く出力が少ない使い方への変化が16ポイントです。新しいモデルが安い値段で出た効果は3ポイントでした。</p>
+<p>値下げをした会社の効果が小さいことを、報告は強調しています。11の主要なモデルの系統を比べると、後継のモデルを前より安い値段で出したのは7つでした。それでも全体の値段への効き方は小さく、実際に値段を押し下げたのは使い方の変化でした。</p>
+<p>オープンモデルの1トークンあたりの値段は79%、クローズドモデルは58%下がりました。全体の値段は84%下がり、どちらの下がり幅も上回りました。安いオープンモデルの量が速く増えて、平均を押し下げたからです。有料のオープンモデルのトークンは123倍に、クローズドモデルは15倍になっています。</p>
+<h3>AIエージェントがトークンの79%を使い、値段の差が費用に直結するようになった</h3>
+<figure class="sec"><img src="../assets/theme-1221-01-s4.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：OpenRouter「State of AI 2026」図III.3（公式サイト）</figcaption></figure>
+<p>もう1つの変化がAIエージェントの増加です。OpenRouterはツールを呼ぶ頻度やリクエストの間隔など7つの信号でAPIキーを分類しています。2月2日の週に、エージェントのキーが処理するトークンの量が、人が使うキーを上回りました。10月の1つの会話で、エージェントのキーは平均112ターンやり取りしました。人のキーは6ターンです。</p>
+<p>11月にはエージェントのキーが全トークンの79%を占め、支出の54%を占めました。リクエストの回数では21%に留まります。エージェントは1回の依頼に、これまでの指示やファイルを付けて送り直すからです。10月には1回の依頼が、人の使い方の24倍の長さになりました。</p>
+<p>エージェントが払う値段は大きく下がりました。1月5日の週に、エージェントのキーの方が人のキーより高い値段を払っていました。人の使い方が0.82ドル（日本円で約130円）だったのに対し、エージェントは1.00ドル（日本円で約158円）です。11月9日の週になると、エージェントが0.12ドル（日本円で約19円）で、人が0.41ドル（日本円で約65円）と逆転しています。</p>
+<p>同じ前提の文を何度も送るので、キャッシュから読み込める割合が上がったことが効いています。エージェントの入力のうち、キャッシュから読まれた割合が、2025年12月第1週の55%から2026年11月9日の週に91%へ上がりました。1つの仕事で何度もモデルを呼ぶ使い方が広がり、1回ごとの小さな値段の差が全体の費用を左右するようになったと、FRONTIER LABは見ています。</p>
+<h3>Opus 5.5が出た10月にAnthropicの割合が52%に戻り、Googleは2週間で19%から34%に伸ばした</h3>
+<figure class="sec"><img src="../assets/theme-1221-01-s5.jpg" alt="" loading="lazy" style="width:100%;height:auto;border-radius:4px"><figcaption style="font-size:12px;color:var(--sub);margin-top:6px">出典：OpenRouter「State of AI 2026」図IV.4（公式サイト）</figcaption></figure>
+<p>最先端のモデルを持つ会社も、値段に反応しています。以下の値段は100万トークンあたりです。OpenAIは9月3日にGPT-6 Astraを出しました。入力は10ドル（日本円で約1,580円）です。出力は50ドル（日本円で約7,900円）です。</p>
+<p>Anthropicは3週間後の9月22日にClaude Opus 5.5を出しました。入力は4ドル（日本円で約632円）です。出力は20ドル（日本円で約3,160円）です。前のOpus 5より20%安く、Anthropicによると標準の設定で費用が40%下がる計算です。</p>
+<p>OpenRouterの報告によると、クローズドの最先端4社の支出のうち、6月に68%あったAnthropicの割合が、Astraが出た9月に40%まで下がりました。Opus 5.5が出た10月は52%に戻っています。11月にはGoogleが追い上げ、同じ4社の支出に占めるGoogleの割合が、11月9日の週の19%から2週間後に34%になりました。月別の図で11月のクローズドモデルの支出を見ると、Anthropicが44%を占めました。OpenAIが27%を占め、Googleが25%でした。CNBCによると、11月末にはOpenRouterの1日の支出額でGoogleが今年初めて1位になっています。</p>
+<p>企業の側でも、値段を見た使い方が増えています。OpenRouterは大企業の口座2,734件を追いました。11月に1日のトークン量が6月より増えた口座が57%あり、増えた口座のうち31%は支出が同じか減っていました。</p>
+<p>2027年は大企業が安いモデルを大規模に入れる年になると、FRONTIER LABは見ています。使う量を増やしながら費用を抑えられるなら、試験的に使っていた部署が全社に広げやすくなります。投資家のチャマス・パリハピティヤは12月11日のAll-Inの回で、OpenRouterの図で支払いに占めるオープンモデルの割合が来年50%を超えるだろうと話しています。</p>
+<div class="weakbox"><div class="lb">弱いところ</div><p>OpenRouterは開発者向けの仲介サービスで、企業全体の支出を表すわけではありません。自社の機械で動かすオープンモデルも数えられていません。お金で見ると、オープンモデルの割合は29%に留まります。オープンが全て安いわけでもなく、10月の平均でKimi K3は0.66ドル（日本円で約104円）でした。OpenAIのGPT-6.1 Solは0.53ドル（日本円で約84円）です。Heliumの費用減はGoogle社内の試験の値で、25%安いという比較はCNBCの報道に基づきます。</p></div>
+<div class="seebox"><div class="lb">次に見るところ</div><p>OpenAIとAnthropicが、Heliumに対して値下げや新しい料金で応じるかを見ます。OpenRouterの支出に占めるオープンモデルの割合が、7月以降の29%を超えて伸びるかも追います。チャマス・パリハピティヤが挙げた50%に届くかが目安になります。エージェントが払う値段が11月の水準からさらに下がるか、Googleの支出の割合が11月末の水準を保てるかも、年明けの報告で確かめます。決算の説明会で各社の経営陣がモデルの値段にどう触れるかも見ていきます。</p></div>
+<div class="srcs">出典<ol><li>Google「Introducing Gemini Helium」（12/18）：価格・社内試験の費用減・Neonと並行して動くHeliumの使い方</li><li>CNBC 12/18：Heliumは同等モデルより25%安い・OpenRouterの1日の支出でGoogleが11月末に今年初の1位</li><li>OpenRouter「State of AI 2026」：オープンモデルの割合（図IV.1・IV.3）・値段の推移と要因（図V.1・V.2・V.6・V.11）・エージェントの割合（図III.3）・クローズドの支出割合（図IV.4）・企業の口座の追跡（図VII.2）</li><li>OpenAI「Introducing GPT-6 Astra」：入力10ドル・出力50ドル（100万トークンあたり）</li><li>Anthropic「Introducing Claude Opus 5.5」（9/22）：入力4ドル・出力20ドル・Opus 5より20%安い・費用40%減</li><li>NVIDIA 2027年度第3四半期 決算説明会（11/17）：コレット・クレスCFOの発言</li><li>All-In 第300回（12/11）：チャマス・パリハピティヤの発言</li></ol></div>
 <div class="chips"><a class="chip" href="company/alphabet.html">Alphabet</a><a class="chip" href="company/nvidia.html">NVIDIA</a><a class="chip" href="company/anthropic.html">Anthropic</a><span class="chip">OpenAI</span></div>
 <div class="backlinks"><a href="../index.html">← トップへ戻る</a><a href="themes-archive.html">今週の論点 →</a></div>
 </article>
