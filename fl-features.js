@@ -207,11 +207,7 @@
       var g = document.createElement('script');
       g.src = abs('join/gate.js');
       g.onerror = function () {
-        // 読み込めない場合は、gate.js が未接続時に行うのと同じ
-        // localStorage のトークン有無だけで表示を確定させる
-        var tok = null;
-        try { tok = localStorage.getItem('fl_member'); } catch (e) {}
-        document.documentElement.setAttribute('data-fl-state', tok ? 'member' : 'guest');
+        document.documentElement.setAttribute('data-fl-state', 'guest');
       };
       document.head.appendChild(g);
     };
@@ -281,7 +277,8 @@
     document.head.appendChild(s);
   }
   function doSearch(q) {
-    q = (q || '').trim().toLowerCase();
+    q = (q || '').trim().normalize('NFKC').toLowerCase();
+    if (/^(nvda|エヌビディア|エヌヴィディア)$/.test(q)) q = 'nvidia';
     if (!q || !window.FL_SEARCH) return [];
     var hits = [];
     var D = window.FL_SEARCH;
@@ -296,7 +293,7 @@
       if ((d.name + ' デッキ 資料').toLowerCase().indexOf(q) !== -1) hits.push({ kind: '資料デッキ', title: d.name + 'の資料デッキ', desc: '', url: d.url });
     });
     var pages = [
-      { kind: 'ページ', title: '参加申込み ─ 非会員向けトップ', desc: '料金・無料サンプル・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 無料 サンプル join 参加' },
+      { kind: 'ページ', title: '決算カレンダー', desc: '企業別の決算発表予定', url: 'mock-design/company/index.html#calendar', keys: '決算 日程 カレンダー' },
       { kind: 'ページ', title: '会員募集 ─ 料金と申込み', desc: '料金・得られるもの・よくある質問', url: 'mock-design/join.html', keys: '申込み 入会 料金 募集' },
       { kind: 'ページ', title: '活用ガイド', desc: '入会後の5ステップ', url: 'mock-design/guide.html', keys: 'ガイド 使い方 初回' },
       { kind: 'ページ', title: '注目企業', desc: '注目企業の一覧', url: 'mock-design/company/', keys: '注目企業 企業一覧 6社' },
