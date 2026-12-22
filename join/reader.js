@@ -1,8 +1,7 @@
 /* UI only. The membership gate is the sole loader of protected fragments. */
 (() => {
   'use strict';
-  const deck = document.body.classList.contains('reader-deck');
-  const target = deck ? document.body : document.getElementById('app');
+  const target = document.getElementById('app');
   if(!target)return;
   const slot = target.querySelector('[data-fl-private]');
   const save = target.querySelector('[data-reader="company"] button[data-fl-later]');
@@ -20,87 +19,79 @@
   function prompt(){
     if(!slot)return;
     const card=slot.querySelector('.fl-card');
-    if(!card)return;
-    card.querySelector('h2').textContent=deck?'この資料は有料会員限定です':'ここからは有料会員限定です';
+    if(!card?.querySelector('h2'))return;
+    card.querySelector('h2').textContent='ここからは有料会員限定です';
     const cta=card.querySelector('.fl-btn');
     if(!cta)return;
     cta.textContent='会員特典と料金を見る';
-    if(!deck && !card.querySelector('p')){
+    if(!card.querySelector('p')){
       const copy=document.createElement('p');
       copy.textContent='売上の推移や決算のポイント、経営者の発言から、この企業の動きを読み解きます。';
       cta.before(copy);
     }
   }
-  function deckNavigation(slides){
-    const nav=document.createElement('nav');
-    nav.className='reader-deck-controls';
-    nav.setAttribute('aria-label','スライドの移動');
-    const btn = (glyph,label) => {
-      const b=document.createElement('button');
-      b.type='button';b.textContent=glyph;b.setAttribute('aria-label',label);
-      return b;
+  // The authorized fragment contains its own source values. Format them only
+  // after it has loaded. Keep the original chart for unrecognized formats.
+  function sales(){
+    const heading=Array.from(target.querySelectorAll(':scope > h2')).find(
+      el=>/^売上の(変遷|推移)$/.test(el.textContent.trim())
+    );
+    const description=heading?.nextElementSibling;
+    const chart=description?.nextElementSibling;
+    const svg=chart?.querySelector('svg');
+    if(!svg || chart.tagName!=='DIV')return;
+    const text=Array.from(svg.querySelectorAll('text'),el=>el.textContent.trim());
+    const unit=text[5];
+    if(!unit || text.length<8 || text.length%2)return;
+    const points=[];
+    for(let i=6;i<text.length;i+=2){
+      const label=text[i+1], raw=text[i];
+      if(!/^[\d,]+(?:\.\d+)?$/.test(raw))return;
+      const value=Number(raw.replaceAll(',',''));
+      const quarter=/^'(\d{2})\/(\d{1,2})-(\d{1,2})月$/.exec(label);
+      const half=/^'(\d{2})([上下]半期)$/.exec(label);
+      if(!Number.isFinite(value) || !(quarter||half))return;
+      const period=quarter
+        ? '20'+quarter[1]+'年 '+quarter[2]+'–'+(+quarter[3]<+quarter[2]?'翌':'')+quarter[3]+'月'
+        : '20'+half[1]+'年'+half[2];
+      points.push({period,raw,value});
+    }
+    const max=Math.max(...points.map(p=>p.value));
+    if(!max)return;
+    const el=(parent,tag,label)=>{
+      const node=document.createElement(tag);
+      if(label)node.textContent=label;
+      parent.append(node);
+      return node;
     };
-    const prev=btn('↑','前のスライド'),next=btn('↓','次のスライド'),count=document.createElement('output');
-    const back=target.querySelector('.reader-back');
-    if(back){back.textContent='← 企業ページへ';nav.append(back);}
-    nav.append(prev,count,next);
-    target.insertBefore(nav,slides[0]);
-    const bar=document.createElement('div');
-    bar.className='progress';bar.setAttribute('aria-hidden','true');target.append(bar);
-    let current=-1;
-    function update(){
-      let index=0;
-      for(let i=1;i<slides.length;i++){
-        if(slides[i].getBoundingClientRect().top>innerHeight*.4)break;
-        index=i;
-      }
-      if(index===current)return;
-      current=index;
-      count.textContent=(current+1)+' / '+slides.length;
-      prev.disabled=!current;
-      next.disabled=current===slides.length-1;
-      bar.style.width=((current+1)*100/slides.length)+'%';
+    const figure=document.createElement('figure');
+    figure.className='sales';
+    figure.id='sales';
+    el(el(figure,'figcaption','売上高'),'span','単位　'+unit);
+    const table=el(figure,'table');
+    table.setAttribute('aria-label','期間別の売上高（'+unit+'）');
+    const body=el(table,'tbody');
+    for(const {period,raw,value} of points){
+      const row=el(body,'tr');
+      el(row,'th',period).scope='row';
+      const cell=el(row,'td');
+      cell.setAttribute('aria-hidden','true');
+      el(cell,'i').style.width=(value*100/max)+'%';
+      el(row,'td',raw);
     }
-    function move(offset){
-      const nextSlide=slides[current+offset];
-      if(!nextSlide)return;
-      window.scrollTo({top:nextSlide.getBoundingClientRect().top+scrollY-nav.offsetHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-    }
-    prev.onclick=()=>move(-1);
-    next.onclick=()=>move(1);
-    window.addEventListener('keydown',e=>{
-      if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,button,a,[contenteditable]'))return;
-      if(!['ArrowUp','ArrowDown',' '].includes(e.key))return;
-      const offset=e.key==='ArrowUp'||(e.key===' '&&e.shiftKey)?-1:1;
-      // Let the browser scroll through long slides before moving to the next one.
-      const bounds=slides[current].getBoundingClientRect();
-      const tabs=target.querySelector('.fl-tabbar');
-      const limit=innerHeight-(tabs?tabs.offsetHeight:0);
-      if(offset===1?bounds.bottom>limit+6:bounds.top<nav.offsetHeight-6)return;
-      if(!slides[current+offset])return;
-      e.preventDefault();
-      move(offset);
-    });
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
-    update();
+    heading.textContent='売上の推移';
+    chart.replaceWith(figure);
   }
   const observer = new MutationObserver(refresh);
   function refresh(){
     if(slot && slot.isConnected){prompt();return;}
-    if(deck){
-      const slides=Array.from(target.querySelectorAll(':scope > section.slide'));
-      if(!slides.length)return;
-      target.querySelector('.reader-deck-heading')?.remove();
-      target.querySelectorAll('.pubchip').forEach(el=>el.remove());
-      slides.forEach(slide=>slide.classList.add('in'));
-      for(const el of target.querySelectorAll('[data-fl-print]'))el.onclick=()=>window.print();
-      for(const a of target.querySelectorAll('.slide a[href^="company/"]')){
-        if(a.textContent.includes('企業見解'))a.textContent='企業ページで読む →';
-      }
-      deckNavigation(slides);
-    }else if(target.querySelector(':scope > h2')){
+    if(target.querySelector(':scope > h2')){
       target.querySelector('.company-preview')?.remove();
+      // Old Drive fragments can contain a retired link during deployment.
+      target.querySelectorAll('a[href*="deck-"]').forEach(a=>a.remove());
+      const back=target.querySelector('.reader-back');
+      if(target.querySelector(':scope > p > a[href="index.html"]'))back?.remove();
+      sales();
     }else return;
     observer.disconnect();
   }

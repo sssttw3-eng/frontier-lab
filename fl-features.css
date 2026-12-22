@@ -235,14 +235,6 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-size:14px 14px; background-position:center; background-repeat:no-repeat;
 }
-/* ---- 見解／デッキ切替タブ ---- */
-.fl-tabs{ display:flex; gap:0; border:1px solid var(--fl-line); border-radius:999px; overflow:hidden; margin:18px 0 6px; max-width:640px; }
-.fl-tabs a{
-  flex:1; text-align:center; padding:11px 8px; font-size:13.5px; font-weight:900;
-  color:var(--fl-sub); text-decoration:none; background:var(--fl-paper);
-}
-.fl-tabs a.on{ background:var(--fl-blue); color:#fff; }
-.fl-tabs a small{ display:block; font-size:11px; font-weight:700; opacity:.85; margin-top:1px; }
 /* ---- 追う企業 / あとで読む ボタン ---- */
 .fl-follow-btn, .fl-later-btn{
   display:inline-block; border:1.5px solid var(--fl-blue); background:#fff; color:var(--fl-blue);
@@ -270,15 +262,6 @@ a.fl-is-read, .fl-is-read{ opacity:.62; }
 }
 .fl-index-search input:focus{ outline:none; border-color:var(--fl-blue); }
 .fl-index-count{ font-size:13px; color:var(--fl-sub); margin:8px 0 0; }
-/* ---- デッキ：スマホ最適化・PDF保存 ---- */
-.fl-printbtn{
-  display:inline-block; border:1.5px solid var(--fl-blue); background:#fff; color:var(--fl-blue);
-  border-radius:999px; font-family:inherit; font-weight:800; font-size:13.5px;
-  padding:11px 22px; cursor:pointer; text-decoration:none;
-}
-@media(max-width:700px){
-  .slide, .deck-slide, [class*="slide"]{ max-width:100%; }
-}
 @media print{
   .fl-tabbar, .fl-search-btn, .fl-login-status, .fl-spot-ctl, .fl-printbtn, .modebar, .fl-page-search{ display:none !important; }
   body{ padding-bottom:0 !important; }
@@ -369,22 +352,17 @@ a.fl-hit:hover,a.fl-result:hover{ background:#f7fafc; }
 .fl-act-btn .fl-ic svg{ width:15px; height:15px; }
 .fl-act-tx{ display:flex; flex-direction:column; align-items:flex-start; gap:1px; line-height:1.35; }
 .fl-act-btn small{ font-size:10.5px; font-weight:700; color:var(--fl-sub); }
-a.fl-deck-btn:hover{ background:var(--fl-sky); }
 button.fl-act-btn:hover{ background:var(--fl-sky); }
 button.fl-act-btn.on:hover{ background:var(--fl-blue); }
 .fl-actions .fl-follow-btn.on, .fl-actions .fl-later-btn.on{ background:var(--fl-blue); color:#fff; }
 .fl-later-btn.on .fl-ic svg{ fill:currentColor; }
-.fl-deck-btn.is-soon{
-  background:var(--fl-paper); border-color:var(--fl-line); color:var(--fl-sub); cursor:default;
-}
-.fl-deck-btn.is-soon small{ color:var(--fl-sub); font-weight:800; }
 @media(max-width:560px){
   .fl-actions{ gap:8px; }
   .fl-actions .fl-act-btn{ gap:6px; font-size:12.5px; padding:8px 12px; }
   .fl-actions .fl-act-tx{ align-items:center; text-align:center; }
   .fl-actions .fl-ic svg{ width:15px; height:15px; }
 }
-/* ---- 企業ページ：ヘッダー左右2カラム（左＝ロゴ・企業名／右＝決算発表・深掘り・デッキの横一列） ---- */
+/* ---- 企業ページ：ヘッダー左右2カラム（左＝ロゴ・企業名／右＝決算発表の横一列） ---- */
 .cohead.fl-head-on{ align-items:flex-start; flex-wrap:wrap; }
 .fl-head-main{ flex:1 1 180px; min-width:0; }
 /* 企業名の下の分野タグ：企業一覧の分野タグと同じ小さなチップで統一 */
@@ -394,10 +372,8 @@ a.fl-sectag{ text-decoration:none; cursor:pointer; }
 a.fl-sectag::after{ content:'›'; margin-left:0; opacity:.55; }
 a.fl-sectag:hover{ background:#e8f3fb; }
 
-/* 右上は横一列：決算発表（カレンダー風）／深掘りに追加／見解資料デッキ（一番右） */
 .fl-head-side{ flex:0 1 auto; min-width:0; margin-left:auto; padding-top:6px; display:flex; flex-direction:row; align-items:stretch; gap:16px; }
 .fl-head-side .fl-actions{ margin:0; flex:0 0 auto; align-self:center; }
-.fl-head-side .fl-deck-btn{ flex:0 0 auto; align-self:center; }
 /* 決算発表：小さなカレンダー型（月バンド＋日）＋残り日数。
    紙のカレンダーのような上品な見た目に：枠は細い線色＋淡い影、月バンドは紺、
    数字は太さを落として余白を広めに取る */
@@ -489,7 +465,7 @@ body.fl-coacc-on .fl-coacc-panel > .ecorow:last-of-type{ border-bottom:1px solid
 
 /* ---- スマホ文字サイズ統一（2026-12-13）----
    My Pageスマホ表示（h1 23px／セクション見出し17px／本文12.5px）の水準に揃える。
-   デッキのスライド内（.slide）は対象外。PC表示は変更なし。 */
+   PC表示は変更なし。 */
 @media(max-width:820px){
   body{font-size:13px!important}
   p:not(.slide p),li:not(.slide li){font-size:12.5px;line-height:1.75}

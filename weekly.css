@@ -1,0 +1,27 @@
+#news,#tracking,#news button,#tracking button,#tracking input{font-family:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}
+#news{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:14px;margin:18px 0 0;padding:9px 16px}
+#news ul{min-width:0}
+#news li:first-child{border:0}
+#news:not(.expanded) li:nth-child(n+2){display:none}
+#news button{grid-column:3;grid-row:1;color:#10588b;border:none;background:none;cursor:pointer;font-weight:700;padding:10px 0}
+#news.expanded .fl-news-tx{white-space:normal}
+#tracking{scroll-margin-top:70px}
+#tracking .watchrow{display:grid;grid-template-columns:minmax(110px,1fr) 1.3fr auto auto;gap:15px;padding:16px 0}
+#tracking .watchrow a:first-child{font-size:17px;font-family:'Shippori Mincho',serif;color:#102943;overflow-wrap:anywhere}
+#tracking .watchrow span{color:#476178;font-size:14px}
+#tracking button,#tracking input{font-size:14px;padding:9px 13px;border-radius:7px;border:1px solid #b7cddd;color:#104977;background:white;font-weight:700;cursor:pointer}
+#tracking button:hover{background:#eff7fc}
+#tracking input{font-size:16px;min-width:0;width:100%;cursor:text}
+#tracking .find{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#tracking .find label{flex:1 1 185px}
+#tracking .pick{display:flex;gap:8px;flex-wrap:wrap}
+#tracking .shortcuts{justify-content:flex-start;gap:12px 22px}
+@media(max-width:660px){
+#news{padding:5px 10px;gap:8px}
+#news .fl-news-head span:last-child,#news .fl-news-kind,#news .fl-news-arrow{display:none}
+#news .fl-news-tx{white-space:normal}
+#tracking .watchrow{grid-template-columns:1fr auto;gap:6px 10px}
+#tracking .watchrow span{grid-column:1;grid-row:2;font-size:13px}
+#tracking .watchrow button{grid-column:2;grid-row:1;font-size:12px;padding:6px 10px}
+#tracking .watchrow a:last-of-type{text-align:right;font-size:13px}
+}

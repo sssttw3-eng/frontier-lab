@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none" stroke-linejoin="round">
+<defs>
+ <linearGradient id="a" x2=".9" y2="1"><stop stop-color="#63defe" stop-opacity=".68"/><stop offset=".46" stop-color="#095a92" stop-opacity=".88"/><stop offset="1" stop-color="#113c60"/></linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#89edff"/><stop offset="1" stop-color="#3195d1"/></linearGradient>
+ <pattern id="mesh" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .5 -1 .5 0 0)"><path d="M0 0H13V13H0z" stroke="#a6eaff" stroke-width=".6"/></pattern>
+ <path id="plate" d="m38 125 115-58 115 58-115 58z"/>
+ <path id="edge" d="m38 125 115 58 115-58v8l-115 58-115-58z" fill="#09325b" stroke="#73d5f7"/>
+ <g id="wires" stroke="#80ddff" stroke-width=".9"><path d="M122 179 81 200 56 188H5m108-15-27 14-22-11H26m77-8-28 13-26-13H-2m94-6-22 10-45-22H0m83 7-14 7-48-24H-4"/><g fill="#bbf6ff"><circle cx="56" cy="188" r="2"/><circle cx="86" cy="187" r="1.7"/><circle cx="26" cy="176" r="2"/><circle cx="25" cy="150" r="2"/></g></g>
+ <g id="pads" stroke="#f8d698" stroke-width="3"><path d="M0 0v6m8-2v6m8-2v6m8-2v6m8-2v6m8-2v6m8-2v6m8-2v6m8-2v6m8-2v6m8-2v6m8-2v6"/></g>
+</defs>
+<g opacity=".46"><use href="#wires"/><use href="#wires" transform="translate(306) scale(-1 1)"/><use href="#wires" transform="translate(306 220) scale(-1 -1)"/><use href="#wires" transform="translate(0 220) scale(1 -1)"/></g>
+<path d="M153 14v224M38 55v133m230 0V55M9 97l144-72 144 72M8 166l145 73 145-73" stroke="#97e3ff" stroke-opacity=".5" stroke-dasharray="2 5"/>
+<g transform="translate(0 28)">
+ <use href="#edge"/><use href="#plate" fill="url(#a)" stroke="#91e6ff"/><use href="#plate" fill="url(#mesh)"/>
+ <use href="#pads" x="53" y="134"/><use href="#pads" transform="translate(253 134) scale(-1 1)"/>
+</g>
+<use href="#edge"/><use href="#plate" fill="url(#a)" stroke="#9eefff" stroke-width="1.5"/>
+<path d="m57 125 96-48 96 48-96 48z" stroke="#6fc5ef" stroke-width="1.5"/>
+<g transform="translate(0 -28)">
+ <use href="#edge"/><use href="#plate" fill="url(#a)" stroke="#b1edff" stroke-width="1.5"/>
+ <use href="#plate" fill="url(#mesh)"/>
+ <path d="m76 125 77-38 77 38-77 38z" fill="#0c4572" stroke="#a4edff"/>
+ <path d="m88 125 65-32 65 32-65 32z" fill="url(#b)" stroke="#d5faff"/>
+ <path d="m105 117 65 32m-48-40 64 32m-48-40 64 32m-97 0 65-32m-48 40 64-32m-48 40 64-32" stroke="#0b6289" stroke-width="1.6"/>
+</g>
+<g stroke="#ffd392"><path d="M153 39 208 12h55M268 98l31-16h26M38 97 7 81H0"/><circle cx="153" cy="39" r="3" fill="#ffd392"/><circle cx="263" cy="12" r="2.5"/><circle cx="268" cy="98" r="2.5" fill="#ffd392"/></g>
+</svg>
