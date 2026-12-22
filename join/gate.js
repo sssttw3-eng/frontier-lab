@@ -1,14 +1,3 @@
-// gate.js：会員判定はGASの me だけを正とする（表示上のロック。本文自体の保護ではない）
-//   ・状態は guest（未登録）/ free（無料会員）/ member（有料会員）。/me の plan: free|paid に対応
-//   ・WORKER_URL未設定・トークンなし・/me失敗・plan不明はすべて guest へ倒す（任意トークンで会員表示にしない）
-//   ・論点ページは <meta name="fl-theme" content="1〜4">。論点1は全員、論点2〜4は有料会員だけ
-//   ・管理者プレビュー：?fladmin=<管理者トークン> で開くと、SHA-256照合が通った場合だけ
-//     この端末に保存し、有料会員（member）状態で確認できる。?fladmin=off で解除。
-//     ここに置くのはトークンのハッシュだけで、トークンそのものは書かない
-//   ・記事ページ <meta name="fl-article"> の試し読み1本は trial として扱い、無料会員とは混ぜない
-// 使い方：各ページの <head> に
-//   <script src="/join/config.js"></script><link rel="stylesheet" href="/join/gate.css"><script src="/join/gate.js" defer></script>
-//   ・ロックカードの文言はページ側の <meta name="fl-lock-title|fl-lock-body|fl-lock-btn|fl-lock-note"> で差し替えできる
 (function () {
   var C = window.FL_JOIN || {}, root = document.documentElement;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -28,45 +17,10 @@
     stripParams(['flswitch']);
   })();
 
-  // 管理者プレビュー（運営が有料会員画面をテスト確認するための入口）
-  //   ・?fladmin=<トークン>：ハッシュ照合が通った場合だけこの端末に保存し、URLからは消す
-  //   ・?fladmin=off：解除する
-  //   ・保存後も毎回ハッシュを照合するので、localStorageに適当な値を入れても会員表示にはならない
-  var ADMIN_HASH = 'd2bd6e11d63c6f4c9863720a47d7c137a23535504fe6e16ebd9fce4c351ae365';
-  var ADMIN_KEY = 'fl_admin_preview';
-  var adminPreview = false;
-  function sha256Hex(text) {
-    if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === 'undefined') return Promise.resolve(null);
-    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
-      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
-        return ('0' + b.toString(16)).slice(-2);
-      }).join('');
-    }).catch(function () { return null; });
-  }
-  function checkAdminToken(tok) {
-    if (!tok) return Promise.resolve(false);
-    return sha256Hex(tok).then(function (h) { return !!h && h === ADMIN_HASH; });
-  }
-  // URLパラメータの処理と、保存済みトークンの照合。終わったら cb()
-  function initAdmin(cb) {
-    var param = null;
-    try { param = new URLSearchParams(window.location.search).get('fladmin'); } catch (e) {}
-    if (param === 'off') {
-      try { localStorage.removeItem(ADMIN_KEY); } catch (e) {}
-      stripParams(['fladmin']);
-      return cb();
-    }
-    if (param) {
-      stripParams(['fladmin']); // 照合結果にかかわらず履歴・URLには残さない
-      return checkAdminToken(param).then(function (ok) {
-        if (ok) { ls(ADMIN_KEY, param); adminPreview = true; return cb(); }
-        // 照合が通らなければ保存しない（保存済みの正しいプレビューはそのまま照合する）
-        return checkAdminToken(ls(ADMIN_KEY)).then(function (saved) { adminPreview = saved; cb(); });
-      });
-    }
-    return checkAdminToken(ls(ADMIN_KEY)).then(function (saved) { adminPreview = saved; cb(); });
-  }
-
+  stripParams(['fladmin']);
+  try { localStorage.removeItem('fl_admin_preview'); } catch(e){}
+  var adminPreview=false;
+  function initAdmin(done){done()}
   function themeNo() {
     var m = document.querySelector('meta[name="fl-theme"]');
     var n = m ? parseInt(m.getAttribute('content'), 10) : 0;
@@ -86,6 +40,7 @@
     if (!tok || !C.WORKER_URL) return cb(guestOrTrial());
     window.FL_JOIN.request('me', {token:tok})
       .then(function (d) {
+        if (!d || d.expired || d.revoked || d.active===false || ls('fl_member')!==tok) return cb('guest');
         if (d && d.member === true && d.plan === 'paid') return cb('member');
         if (d && d.member === true && d.plan === 'free') return cb('free');
         if (d.member === false && ls('fl_member') === tok) { try { localStorage.removeItem('fl_member'); } catch (e) {} }
@@ -167,11 +122,14 @@
       slot.appendChild(login);
     }
     if (state !== 'member' || !ls('fl_member')) {
+      if (slot.querySelector('.fl-card'))return;
       notice('この先は有料会員限定です');
       return;
     }
     slot.textContent = '会員向けの内容を読み込んでいます。';
-    C.request('content', {id:slot.dataset.flPrivate, token:ls('fl_member')}).then(function (result) {
+    const current=ls('fl_member');
+    C.request('content', {id:slot.dataset.flPrivate, token:current}).then(function (result) {
+      if(current!==ls('fl_member') || !result || result.ok!==true) throw Error();
       if (typeof result.html !== 'string' || !result.html.trim()) throw Error();
       // Only server-owned editorial fragments are allowed. Drop embedded scripts.
       var template = document.createElement('template');
@@ -225,6 +183,17 @@
     new MutationObserver(lockLinks).observe(document.body, { childList: true, subtree: true });
     if (state === 'trial') freeNote(); else lockPage();
   }
-  function start() { initAdmin(function () { decide(apply); }); }
+  function start() {
+    const protectedPage=document.querySelector('[data-fl-private]');
+    if(protectedPage){
+      const initial=ls('fl_member');
+      function changed(){
+        if(initial===ls('fl_member'))return;
+        document.body.replaceChildren();location.reload();
+      }
+      addEventListener('storage',e=>{if(!e.key||e.key==='fl_member')changed()});
+      addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+    }
+ initAdmin(function () { decide(apply); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-13",
- "account": "web700marketing",
- "items": [
-  {
-   "id": "2106308279466934275",
-   "date": "2026-10-03",
-   "text": "PalantirはArmadaと組み、電源も通信も乏しい現場でAIPとFoundryを稼働させる体制を発表した。NVIDIA B300搭載の移動式データセンターで、データをクラウドに出さず現地処理する。",
-   "image": ""
-  }
- ]
+  "updated": "2026-12-13",
+  "account": "web700marketing",
+  "items": [
+    {
+      "id": "2106308279466934275",
+      "date": "2026-10-03",
+      "text": "Palantirに関する投稿を公開しました。",
+      "image": ""
+    }
+  ]
 }

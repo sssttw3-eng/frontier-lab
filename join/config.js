@@ -48,7 +48,7 @@ window.FL_JOIN = {
       if (!response.ok) throw new Error('http_error');
       var data = await response.json();
       if (!data || data.error || data.ok === false) throw new Error(data && data.error || 'invalid_response');
-      if (route === 'me' && data.member === true && !data.plan && Array.isArray(data.videos)) data.plan = 'paid';
+      if (route==='me' && (data.expired || data.revoked || data.active===false)) throw Error('inactive');
       if (route === 'checkout' || route === 'portal') {
         var expected = route === 'checkout' ? 'https://checkout.stripe.com' : 'https://billing.stripe.com';
         if (new URL(data.url).origin !== expected) throw new Error('invalid_redirect');
