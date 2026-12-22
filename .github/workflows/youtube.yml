@@ -1,0 +1,62 @@
+name: YouTubeの新着を取得
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/youtube.yml']
+permissions:
+  contents: write
+concurrency:
+  group: frontier-youtube-notices
+  cancel-in-progress: false
+jobs:
+  public-feed:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: 公開チャンネルの配信を日本時間に変換
+        run: |
+          curl --fail --retry 2 --max-time 20 --max-filesize 1000000 --silent --show-error 'https://www.youtube.com/feeds/videos.xml?channel_id=UCYrbht7gNUX3xlbGRXjhrnQ' -o feed.xml
+          python3 - <<'PY'
+          import json,re,xml.etree.ElementTree as ET
+          from datetime import datetime,timezone,timedelta
+          channel='UCYrbht7gNUX3xlbGRXjhrnQ'
+          root=ET.parse('feed.xml').getroot()
+          yt='{http://www.youtube.com/xml/schemas/2015}'
+          rows={}
+          now=datetime.now(timezone.utc)
+          for item in root.findall('{*}entry'):
+              video=item.findtext(yt+'videoId','')
+              name=' '.join(item.findtext('{*}title','').split())
+              if item.findtext(yt+'channelId')!=channel or not re.fullmatch('[a-zA-Z0-9_-]{11}',video) or not name:
+                  continue
+              published=datetime.fromisoformat(item.findtext('{*}published').replace('Z','+00:00'))
+              if published>now:continue
+              rows[video]={'id':video,'title':name[:200],'published':published.astimezone(timezone.utc).isoformat(),'date':published.astimezone(timezone(timedelta(hours=9))).date().isoformat()}
+          if not rows:raise SystemExit('No published videos. Keep last good snapshot.')
+          with open('videos.json','w') as f:
+              json.dump({'channelId':channel,'items':sorted(rows.values(),key=lambda r:r['published'],reverse=True)[:12]},f,ensure_ascii=False,indent=2)
+          PY
+      - name: 変更がある場合のみ新着専用ブランチへ保存
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b youtube-notices output
+          cd output
+          git config credential.helper '!gh auth git-credential'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads origin refs/heads/youtube-notices; then
+            git fetch --depth=1 origin refs/heads/youtube-notices
+            git read-tree FETCH_HEAD
+            git update-ref refs/heads/youtube-notices FETCH_HEAD
+            test "$(git ls-files)" = "videos.json"
+          fi
+          cp ../videos.json videos.json
+          git add -- videos.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'YouTube新着を更新'
+            git push origin HEAD:refs/heads/youtube-notices
+          fi
