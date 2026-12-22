@@ -26,7 +26,10 @@
     cta.textContent='会員特典と料金を見る';
     if(!card.querySelector('p')){
       const copy=document.createElement('p');
-      copy.textContent='売上の推移や決算のポイント、経営者の発言から、この企業の動きを読み解きます。';
+      for (const text of ['売上の推移と経営者の発言から、','決算のポイントを読み解きます。']) {
+        const phrase=document.createElement('span');
+        phrase.textContent=text;copy.append(phrase);
+      }
       cta.before(copy);
     }
   }

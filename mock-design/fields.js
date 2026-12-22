@@ -1,6 +1,31 @@
 // Selected public videos. One record per YouTube ID, shared by the relevant fields.
 window.FLFields = {
  "areas": {
+  "bigtech": {
+   "name": "ビッグテック",
+   "question": "巨大IT企業の利益はどこから生まれる？",
+   "description": "広告、クラウド、端末。それぞれの収益源とAIへの投資の関係を見ていきます。",
+   "companies": [
+    [
+     "alphabet",
+     "Alphabet"
+    ],
+    [
+     "microsoft",
+     "Microsoft"
+    ],
+    [
+     "amazon",
+     "Amazon"
+    ],
+    [
+     "meta",
+     "Meta"
+    ]
+   ],
+   "pick": "yiRTtVXq02k",
+   "icon": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"24\" r=\"17\"></circle><path d=\"M7 24h34M24 7c5 5 7.5 10.5 7.5 17S29 36 24 41c-5-5-7.5-10.5-7.5-17S19 12 24 7z\"></path></svg>"
+  },
   "semiconductor": {
    "name": "半導体",
    "question": "AI半導体は誰がつくるのか",
@@ -26,27 +51,6 @@ window.FLFields = {
    "pick": "FyUQNzzUde0",
    "icon": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"14\" width=\"20\" height=\"20\" rx=\"3\"></rect><rect x=\"20\" y=\"20\" width=\"8\" height=\"8\" rx=\"1.5\"></rect><path d=\"M19 14V7M24 14V7M29 14V7M19 41v-7M24 41v-7M29 41v-7M14 19H7M14 24H7M14 29H7M41 19h-7M41 24h-7M41 29h-7\"></path></svg>"
   },
-  "bigtech": {
-   "name": "ビッグテック",
-   "question": "巨大IT企業の利益はどこから生まれる？",
-   "description": "広告、クラウド、端末。それぞれの収益源とAIへの投資の関係を見ていきます。",
-   "companies": [
-    [
-     "alphabet",
-     "Alphabet"
-    ],
-    [
-     "microsoft",
-     "Microsoft"
-    ],
-    [
-     "amazon",
-     "Amazon"
-    ]
-   ],
-   "pick": "yiRTtVXq02k",
-   "icon": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"24\" r=\"17\"></circle><path d=\"M7 24h34M24 7c5 5 7.5 10.5 7.5 17S29 36 24 41c-5-5-7.5-10.5-7.5-17S19 12 24 7z\"></path></svg>"
-  },
   "ai-cloud": {
    "name": "AIクラウド",
    "question": "計算能力を貸すビジネスの仕組み",
@@ -57,12 +61,12 @@ window.FLFields = {
      "CoreWeave"
     ],
     [
-     "oracle",
-     "Oracle"
-    ],
-    [
      "nebius",
      "Nebius"
+    ],
+    [
+     "iren",
+     "IREN"
     ]
    ],
    "pick": "IfNBIslOauo",
@@ -84,6 +88,10 @@ window.FLFields = {
     [
      "c3ai",
      "C3.ai"
+    ],
+    [
+     "ibm",
+     "IBM"
     ]
    ],
    "pick": "CPKpGY0K5yo",
@@ -105,6 +113,10 @@ window.FLFields = {
     [
      "corning",
      "Corning"
+    ],
+    [
+     "fabrinet",
+     "Fabrinet"
     ]
    ],
    "pick": "irkprprzMRM",
@@ -124,8 +136,8 @@ window.FLFields = {
      "Applied Digital"
     ],
     [
-     "iren",
-     "IREN"
+     "arista",
+     "Arista"
     ]
    ],
    "pick": "IfNBIslOauo",
@@ -163,7 +175,11 @@ window.FLFields = {
     ],
     [
      "palo-alto",
-     "Palo Alto Networks"
+     "Palo Alto"
+    ],
+    [
+     "sealsq",
+     "SEALSQ"
     ]
    ],
    "pick": "P_FHv5JtQNI",
@@ -185,6 +201,10 @@ window.FLFields = {
     [
      "nu-holdings",
      "Nu Holdings"
+    ],
+    [
+     "upstart",
+     "Upstart"
     ]
    ],
    "pick": "5nGjUXWFLC4",
@@ -223,10 +243,6 @@ window.FLFields = {
     [
      "paypal",
      "PayPal"
-    ],
-    [
-     "shopify",
-     "Shopify"
     ]
    ],
    "pick": "awKtcB3hny4",
@@ -242,12 +258,16 @@ window.FLFields = {
      "Tesla"
     ],
     [
-     "uber",
-     "Uber"
+     "aurora-innovation",
+     "Aurora Innovation"
     ],
     [
-     "aurora-innovation",
-     "Aurora"
+     "archer-aviation",
+     "Archer Aviation"
+    ],
+    [
+     "byd",
+     "BYD"
     ]
    ],
    "pick": "DEjTvWa4Tdc",
@@ -259,16 +279,20 @@ window.FLFields = {
    "description": "周囲を認識し、判断し、動く。実用化に必要な技術とコストを比べます。",
    "companies": [
     [
-     "tesla",
-     "Tesla"
-    ],
-    [
      "ubtech",
      "UBTECH"
     ],
     [
      "symbotic",
      "Symbotic"
+    ],
+    [
+     "hyundai",
+     "Hyundai"
+    ],
+    [
+     "serve-robotics",
+     "Serve Robotics"
     ]
    ],
    "pick": "z3USAbWdnjM",
@@ -280,16 +304,20 @@ window.FLFields = {
    "description": "工場のロボットや制御機器を手がかりに、設備投資の波を読み解きます。",
    "companies": [
     [
-     "fanuc",
-     "ファナック"
-    ],
-    [
-     "abb",
-     "ABB"
-    ],
-    [
      "rockwell",
      "Rockwell"
+    ],
+    [
+     "cognex",
+     "Cognex"
+    ],
+    [
+     "honeywell",
+     "Honeywell"
+    ],
+    [
+     "john-deere",
+     "John Deere"
     ]
    ],
    "pick": "y6Jx4Cp_HiY",
@@ -311,6 +339,10 @@ window.FLFields = {
     [
      "tempus-ai",
      "Tempus AI"
+    ],
+    [
+     "eli-lilly",
+     "Eli Lilly"
     ]
    ],
    "pick": "VGaPYjBY9Pg",
@@ -332,6 +364,10 @@ window.FLFields = {
     [
      "centrus",
      "Centrus"
+    ],
+    [
+     "mp-materials",
+     "MP Materials"
     ]
    ],
    "pick": "4lUzH16kuBA",
@@ -351,8 +387,12 @@ window.FLFields = {
      "Kratos"
     ],
     [
-     "palantir",
-     "Palantir"
+     "bigbear-ai",
+     "BigBear.ai"
+    ],
+    [
+     "l3harris",
+     "L3Harris"
     ]
    ],
    "pick": "3fU30YzCINc",
@@ -374,10 +414,39 @@ window.FLFields = {
     [
      "ast-spacemobile",
      "AST SpaceMobile"
+    ],
+    [
+     "intuitive-machines",
+     "Intuitive Machines"
     ]
    ],
    "pick": "U6xQBjESzXU",
    "icon": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M24 5c6 5 9 12 9 20l-9 6-9-6c0-8 3-15 9-20z\"></path><circle cx=\"24\" cy=\"19\" r=\"3.5\"></circle><path d=\"M15 27l-5 9 7-3M33 27l5 9-7-3M21 36c0 3 1 5 3 7 2-2 3-4 3-7\"></path></svg>"
+  },
+  "other": {
+   "question": "異なる業界の企業をどう比べるか",
+   "description": "配車サービス、資産運用、ネット通販など、事業の仕組みと収益の違いに注目します。",
+   "companies": [
+    [
+     "uber",
+     "Uber"
+    ],
+    [
+     "blackrock",
+     "BlackRock"
+    ],
+    [
+     "shopify",
+     "Shopify"
+    ],
+    [
+     "softbank-g",
+     "ソフトバンクG"
+    ]
+   ],
+   "pick": "vwDuliSg5tY",
+   "name": "その他",
+   "icon": "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"15\" cy=\"15\" r=\"3\"></circle><circle cx=\"33\" cy=\"15\" r=\"3\"></circle><circle cx=\"15\" cy=\"33\" r=\"3\"></circle><circle cx=\"33\" cy=\"33\" r=\"3\"></circle></svg>"
   }
  },
  "videos": {
@@ -1172,7 +1241,8 @@ window.FLFields = {
    "tags": "NVIDIA",
    "areas": [
     "semiconductor",
-    "ai-cloud"
+    "ai-cloud",
+    "other"
    ]
   },
   "Gw7bbbwWYvY": {
@@ -1183,7 +1253,8 @@ window.FLFields = {
    "areas": [
     "semiconductor",
     "ev",
-    "robot"
+    "robot",
+    "other"
    ]
   },
   "FIWdS-4teO8": {
@@ -1195,7 +1266,8 @@ window.FLFields = {
     "semiconductor",
     "datacenter",
     "crypto",
-    "ev"
+    "ev",
+    "other"
    ]
   },
   "EDx7LwIScLY": {
@@ -1613,7 +1685,8 @@ window.FLFields = {
    "src": "/frontier-lab/assets/video-DEjTvWa4Tdc.jpg",
    "tags": "Tesla",
    "areas": [
-    "ev"
+    "ev",
+    "other"
    ]
   },
   "Q9GQHo_gwms": {
@@ -1670,7 +1743,6 @@ window.FLFields = {
   }
  },
  "aliases": {
-  "area-other": "all",
   "area-compute": "semiconductor",
   "v-nvidia": "semiconductor",
   "v-amd": "semiconductor",

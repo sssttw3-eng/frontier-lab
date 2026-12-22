@@ -5,7 +5,7 @@
   const search = $('find-video'), selector = $('field-selector'), order = $('order');
   const list = $('video-list'), more = $('more-videos');
   const entries = Object.entries(videos);
-  const initial = 'semiconductor';
+  const initial = Object.keys(areas)[0];
   const pageSize = 8;
   const lessons=window.FLLessons;
   let field, limit, matching;
@@ -48,12 +48,25 @@
     make(copy,'h2',null,course?.title || data.question);
     make(copy,'p',null,course?.summary || data.description);
     if(course?.render)course.render({root,box,copy,make,openYouTube});
-    else make(copy,'div','lesson-status','解説動画は準備中です');
+    else {
+      const jump=make(copy,'a','public-jump','関連するYouTube解説を見る ↓');
+      jump.href='#collection';
+      jump.onclick=e=>{
+        e.preventDefault();
+        const heading=$('list-heading');
+        heading.setAttribute('tabindex','-1');
+        heading.focus({preventScroll:true});
+        $('collection').scrollIntoView({block:'start'});
+      };
+    }
     const links=make(root,'div','company-links');
-    make(links,'span',null,'関連企業');
+    make(links,'span',null,'この分野の企業');
     for(const [slug,name] of data.companies) {
       const a=make(links,'a',null,name);a.href='company/'+slug+'.html';
     }
+    const all=make(links,'a','sector-more','企業一覧へ →');
+    all.href='company/index.html#area-'+field;
+    all.setAttribute('aria-label',data.name+'の企業一覧へ');
   }
   const norm=s=>s.normalize('NFKC').toLowerCase().replace(/エヌビディア|エヌヴィディア|nvda/g,'nvidia').replace(/テスラ|tsla/g,'tesla').replace(/パランティア|pltr/g,'palantir').replace(/スペースx/g,'spacex');
   function results(key,query,sort) {
@@ -121,6 +134,18 @@
       if(a.dataset.field===active)a.setAttribute('aria-current','true');
       else a.removeAttribute('aria-current');
     });
+    const current=document.querySelector('.fields [aria-current]');
+    if(current){
+      const strip=current.parentElement;
+      const edge=current.getBoundingClientRect(), box=strip.getBoundingClientRect();
+      if(strip.scrollWidth>strip.clientWidth && (edge.left<box.left || edge.right>box.right)){
+        strip.scrollLeft+=edge.left-box.left-(box.width-edge.width)/2;
+      }
+      const pane=strip.parentElement, outer=pane.getBoundingClientRect();
+      if(pane.scrollHeight>pane.clientHeight && (edge.top<outer.top||edge.bottom>outer.bottom)){
+        pane.scrollTop+=edge.top-outer.top-(outer.height-edge.height)/2;
+      }
+    }
     renderField();renderList();
   }
   function change(key,update) {
