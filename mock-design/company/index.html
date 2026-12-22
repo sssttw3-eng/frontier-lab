@@ -181,7 +181,7 @@ a.fl6-card:hover{background:rgba(255,255,255,.11);border-color:rgba(212,162,74,.
 <meta name="fl-gate-mode" content="state"><script src="../../join/config.js"></script><link rel="stylesheet" href="../../join/gate.css"><script src="../../join/gate.js" defer></script>
 <style id="fl-company-accordion">
 /* 企業一覧：領域アコーディオン（2026-12-12、2026-12-13にPCにも展開）。
-   全領域を押して開閉できる。PCは初期全開、スマホはAIクラウドのみ開く。
+   全領域を押して開閉できる。PCは初期全開、スマホはビッグテックのみ開く。
    ゲストは開くとぼかし＋ロック、会員は中身がそのまま見える。 */
 .company-main h2.sec.fl-area-head.fl-acc-head{position:relative;padding-right:46px}
 .fl-acc-btn{display:flex;align-items:center;justify-content:flex-end;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0 2px 0 0;border:0;background:transparent;color:var(--blue);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -641,11 +641,9 @@ var ALIASES={palantir:'パランティア PLTR',nvidia:'エヌビディア NVDA'
 (function(){
   var links={};
   document.querySelectorAll('.toc a[data-toc]').forEach(function(a){links[a.getAttribute('data-toc')]=a;});
-  var current=null;
   function setCurrent(id){
-    if(id===current||!links[id])return;
-    if(current&&links[current])links[current].classList.remove('current');
-    current=id;
+    if(!links[id]||links[id].classList.contains('current'))return;
+    document.querySelectorAll('.toc a.current').forEach(function(a){a.classList.remove('current');});
     links[id].classList.add('current');
     if(window.innerWidth<=1023){
       links[id].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
@@ -681,7 +679,7 @@ var ALIASES={palantir:'パランティア PLTR',nvidia:'エヌビディア NVDA'
 /* 企業一覧：全領域見出しをアコーディオン化する（PC・スマホとも開閉可能）。
    ゲート（ぼかし＋ロック）と検索の既存スクリプトの後に動き、それらの
    DOM再編（後半領域の .fl-more-inner への移動、光通信グリッドの分割）を前提にする。
-   PCは初期全開（従来表示）、スマホはAIクラウドのみ開く。
+   PCは初期全開（従来表示）、スマホはビッグテックのみ開く。
    ゲストが後半領域を開くとぼかしグリッドが表示され、会員は中身が見える。 */
 var heads=Array.prototype.slice.call(document.querySelectorAll('.company-main h2.sec[id^="area-"]'));
 if(!heads.length)return;
@@ -693,13 +691,13 @@ return {head:head,id:head.id,panels:[],btn:null,open:false,preSearchOpen:false,t
 });
 var byId={};
 items.forEach(function(item){byId[item.id]=item;});
-/* スマホ初期表示：AIクラウドを選択・開いた状態にする（ハッシュ指定時はそちらを優先） */
-var defaultItem=byId['area-ai-cloud'];
+/* スマホ初期表示：ビッグテックを選択・開いた状態にする（ハッシュ指定時はそちらを優先） */
+var defaultItem=byId['area-bigtech'];
 if(!mq.matches){items.forEach(function(item){item.open=true;});}
 else if(defaultItem&&!location.hash)defaultItem.open=true;
 function selectDefaultToc(){
 if(!defaultItem||!mq.matches||location.hash)return;
-var link=document.querySelector('.toc a[data-toc="area-ai-cloud"]');
+var link=tocLink(defaultItem);
 if(!link)return;
 document.querySelectorAll('.toc a.current').forEach(function(a){a.classList.remove('current');});
 link.classList.add('current');
@@ -748,7 +746,7 @@ item.head.appendChild(btn);
 function onMqChange(){
 if(!searching){
 if(!mq.matches){items.forEach(function(item){item.open=true;});}
-else{items.forEach(function(item){item.open=(item===defaultItem&&!location.hash);});}
+else{items.forEach(function(item){item.open=location.hash?location.hash==='#'+item.id:item===defaultItem;});}
 }
 renderAll();
 selectDefaultToc();
