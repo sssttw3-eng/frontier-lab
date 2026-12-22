@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ログインの確認 ─ FRONTIER LAB</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Zen Kaku Gothic New',sans-serif;color:#17242f;background:#f7fafc;line-height:1.8}
@@ -16,7 +16,7 @@ p{font-size:14px}.note{font-size:12.5px;color:#5a7185;margin-top:10px}
 .btn{display:inline-block;background:#0a4d8c;color:#fff;font-weight:800;font-size:14px;padding:11px 24px;border-radius:999px;text-decoration:none;margin:14px 8px 0 0}
 .btn.sub{background:#fff;color:#0067b9;border:1.5px solid #0067b9}
 a{color:#0067b9}
-</style></head><body>
+</style><link rel="stylesheet" href="/frontier-lab/fonts-local.css?v=1"></head><body>
 <header class="top"><div class="in"><a class="brand" href="../index.html">FRONTIER LAB</a></div></header>
 <div class="wrap"><section class="card">
 <h1 id="fl-welcome-title">ログインの確認をしています</h1>
@@ -24,7 +24,7 @@ a{color:#0067b9}
 <p><a class="btn" href="../index.html">トップへ</a><a class="btn sub" href="mypage.html">MyPageへ</a></p>
 <p class="note">うまく入れない場合は、<a href="free.html#login">ログイン用リンクをもう一度受け取る</a>か、frontierlab.jp@gmail.com までご連絡ください。</p>
 </section></div>
-<script src="../join/config.js?v=12"></script>
+<script src="../join/config.js?v=15"></script>
 <script>
 (function () {
   var title = document.getElementById('fl-welcome-title');
@@ -77,7 +77,7 @@ a{color:#0067b9}
       if (ft && d.member === true && ['paid','free'].includes(d.plan)) window.FL_JOIN.identity.login(ft);
       if (d && d.member === true && d.plan === 'paid') {
         title.textContent = 'ログインしました';
-        body.textContent = '有料会員としてログインしています。論点1〜4、編集版動画、注目企業データベース115社をご利用いただけます。';
+        body.textContent = '有料会員としてログインしています。論点1〜4、公開済みの領域解説動画、約100社の企業情報をご利用いただけます。';
       } else if (d && d.member && d.plan === 'free') {
         title.textContent = '無料登録が完了しました';
         body.textContent = '無料会員としてログインしています。論点1と週刊AIニュースの論点1が読めます。論点2〜4は有料会員向けです。';

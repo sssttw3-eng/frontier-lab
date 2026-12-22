@@ -16,236 +16,144 @@
 <meta name="twitter:title" content="申込み内容の確認 ─ FRONTIER LAB">
 <meta name="twitter:description" content="FRONTIER LABの申込み内容の確認。料金、支払いの時期と方法、解約と返金の条件を確認し、Stripeの決済画面へ進みます。">
 <meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
-.num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
 
-:root{--ink:#17242f;--sub:#5a7185;--line:#dfe8ef;--blue:#0a4d8c;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--err:#b3261e}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}
-.wrap{max-width:760px;margin:0 auto;padding:0 28px}
-header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.top .in{display:flex;align-items:center;gap:12px;padding:14px 28px;max-width:1240px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:16px;color:var(--ink);text-decoration:none}
-.brand .mk{width:24px;height:24px;color:var(--blue)} .brand .mk svg{width:100%;height:100%;display:block}
-.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:15px;padding:14px 34px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;text-decoration:none}
-.btn:disabled{background:#b9c9d6;cursor:not-allowed}
-.btn.big{font-size:15.5px;padding:16px 38px}
-.steps{display:flex;gap:0;margin:34px 0 6px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.steps span{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--sub);padding:8px 4px;background:var(--paper)}
-.steps span.on{background:var(--blue);color:#fff}
-h1{font-family:'Shippori Mincho',serif;font-size:29px;font-weight:700;margin:26px 0 8px;color:var(--navy)}
-.lead{font-size:14px;color:var(--sub);line-height:1.95}
-form{margin-top:26px}
-.fld{margin-bottom:22px}
-.fld label{display:block;font-weight:900;font-size:14.5px;margin-bottom:3px}
-.fld .hint{font-size:12.5px;color:var(--sub);margin-bottom:7px}
-.fld input,.fld select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:11px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
-.fld input:focus,.fld select:focus{outline:none;border-color:var(--blue)}
-[data-fl-error]{color:var(--err);font-size:13.5px;font-weight:700;min-height:1.6em;margin:6px 0}
-.note{font-size:12.5px;color:var(--sub);line-height:1.9;margin-top:18px}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:22px}
-th,td{border:1px solid var(--line);padding:12px 15px;text-align:left;vertical-align:top;line-height:1.85}
-th{background:var(--paper);width:150px;font-weight:800;color:var(--ink);white-space:nowrap}
-td{color:#33506b}
-.charge{background:#fdf6e3;border:1px solid #ecd9a0;border-radius:11px;padding:15px 18px;font-size:14px;font-weight:700;color:#6b5510;margin:24px 0 4px;line-height:1.9}
-.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.85;margin-top:14px;cursor:pointer}
-.agree input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:var(--blue)}
-.backlink{display:inline-block;margin-top:20px;font-size:13.5px;font-weight:700}
-section.blk{padding:34px 0 6px}
-section.blk h2{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:700;color:var(--navy);margin-bottom:8px}
-section.blk p{font-size:14px;line-height:1.95;color:#33506b}
-section.blk ol{margin:12px 0 0 20px;font-size:14px;line-height:2;color:#33506b}
-.hello{font-size:16.5px;font-weight:900;color:var(--navy);margin-top:14px}
-[data-fl-invite]{margin:16px 0}
-[data-fl-invite] p{font-size:12.5px;color:var(--sub);margin-top:10px}
-footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
-footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
-footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
-@media(max-width:620px){
-.wrap{padding:0 18px}
-table,tbody,tr,th,td{display:block;width:auto}
-th{white-space:normal;border-bottom:none;padding-bottom:3px}
-td{border-top:none;padding-top:3px;padding-bottom:13px}
-tr{margin-bottom:10px}
-.steps span{font-size:11px;padding:8px 2px}
-}
 
-.fltest-note{background:#fff7e6;border:1px solid #ecd9a8;color:#6b5410;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;margin:18px 0}
-.fltest-card{background:#fff;border:1px solid #e3ebf2;border-radius:16px;padding:18px;margin:14px 0}
-.fltest-card h2{font-size:16px;margin:0 0 12px}
-.fltest-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #eef3f7;font-size:13.5px}
-.fltest-row:last-child{border-bottom:none}
-.fltest-field{margin:12px 0}
-.fltest-field label{display:block;font-size:12px;font-weight:800;color:#54687e;margin-bottom:6px}
-.fltest-field input{width:100%;box-sizing:border-box;border:1px solid #d7e3ee;border-radius:10px;padding:11px 12px;font-size:14px;background:#f7fafc;color:#8ba3b8}
-.fltest-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-</style>
+
 <link rel="stylesheet" href="../fl-features.css?v=10">
+
+
 <style>
-/* Apply flow redesign 2026-12-13: unified with MyPage */
-body{background:#f7fafc;line-height:1.75}
-.wrap{max-width:760px;padding:0 24px}
-header.top{background:rgba(255,255,255,.94)}
-header.top .in{padding:10px 24px}
-.brand{font-size:15px}.brand .mk{width:22px;height:22px}
-.steps{margin:26px 0 4px;background:#fff;border:1px solid #e3ebf2;border-radius:999px;box-shadow:0 1px 2px rgba(13,34,54,.03)}
-.steps span{background:#fff;font-size:11.5px;padding:7px 4px;color:#8ba3b8;letter-spacing:.04em}
-.steps span.on{background:#0d2236;color:#fff}
-h1{font-size:26px;margin:22px 0 6px;letter-spacing:.02em}
-.lead{font-size:13px;line-height:1.8}
-.fl-facts-wrap{background:#fff;border:1px solid #e3ebf2;border-radius:12px;padding:14px 18px;margin-top:16px;box-shadow:0 1px 2px rgba(13,34,54,.03)}
-.fl-facts-title{font-family:'Shippori Mincho',serif;font-size:15px;font-weight:700;color:var(--navy)}
-.fl-facts-wrap .fl-facts-title{margin:0}
-.fl-facts-wrap .fl-facts{font-size:13px;border:none;box-shadow:none;margin-top:8px;border-radius:0}
-.fl-facts-wrap .fl-facts th,.fl-facts-wrap .fl-facts td{border:none;border-top:1px solid #edf2f6;padding:8px 4px}
-.fl-facts-wrap .fl-facts tr:first-child th,.fl-facts-wrap .fl-facts tr:first-child td{border-top:none}
-.fl-facts-wrap .fl-facts th{background:#fff;width:110px;color:#5a7185}
-.fl-facts-note{font-size:11.5px;margin-top:8px}
-form{background:#fff;border:1px solid #e3ebf2;border-radius:12px;padding:18px 20px 16px;margin-top:16px;box-shadow:0 1px 2px rgba(13,34,54,.03)}
-.fld{margin-bottom:16px}
-.fld label{font-size:13px;margin-bottom:2px;color:var(--navy)}
-.fld .hint{font-size:11.5px;margin-bottom:5px}
-.fld input,.fld select{padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;background:#fbfdff}
-.fld input:focus,.fld select:focus{border-color:#0067b9;background:#fff;box-shadow:0 0 0 3px rgba(0,103,185,.12)}
-.btn{background:#0067b9;font-size:13.5px;padding:11px 28px;border-radius:10px;letter-spacing:.02em}
-.btn:hover{background:#0a4d8c}
-.btn.big{font-size:13.5px;padding:11px 28px}
-[data-fl-error]{font-size:12.5px;min-height:1.4em}
-.note{font-size:11.5px;line-height:1.75;margin-top:12px}
-table{background:#fff;font-size:13px;margin-top:16px;border:1px solid #e3ebf2;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(13,34,54,.03)}
-th,td{border:none;border-top:1px solid #edf2f6;padding:10px 16px;line-height:1.75}
-tr:first-child th,tr:first-child td{border-top:none}
-th{background:#f2f7fb;width:168px;color:#5a7185;font-size:12.5px}
-td{color:#33506b}
-.charge{background:#fdf6e3;border:1px solid #ecd9a0;border-radius:12px;padding:12px 16px;font-size:13px;margin:16px 0 4px;line-height:1.75}
-.agree{font-size:12.5px;line-height:1.7;margin-top:10px;background:#fff;border:1px solid #e3ebf2;border-radius:10px;padding:10px 14px}
-.agree input{margin-top:3px;width:15px;height:15px}
-.backlink{margin-top:14px;font-size:12.5px}
-section.blk{background:#fff;border:1px solid #e3ebf2;border-radius:12px;padding:16px 18px 14px;margin-top:14px;box-shadow:0 1px 2px rgba(13,34,54,.03)}
-section.blk h2{font-size:17px;margin:0 0 8px;display:flex;align-items:baseline;gap:10px}
-section.blk h2::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px)}
-section.blk p,section.blk ol{font-size:13px;line-height:1.8}
-.done-mark{width:48px;height:48px;background:#0067b9;box-shadow:none;margin-top:20px}
-.done-mark svg{width:25px;height:25px}
-.hello{font-size:15px}
-footer.site{background:#fff;margin-top:44px;padding:18px 0 28px}
-footer.site .in{font-size:12px}
-@media(max-width:720px){
-.wrap{padding:0 16px}
-header.top .in{padding:10px 16px}
-.brand{font-size:14px}
-.steps{margin-top:20px}.steps span{font-size:10.5px;padding:6px 2px}
-h1{font-size:23px;margin-top:18px}
-form{padding:14px 14px 12px}
-.fl-facts-wrap{padding:12px 14px}
-.fld input,.fld select{font-size:16px;padding:9px 11px}
-table,tbody,tr,th,td{display:block;width:auto}
-table{border-radius:12px}
-tr{margin:0;border-top:1px solid #edf2f6}
-tr:first-child{border-top:none}
-th{border:none;padding:9px 14px 1px;background:#fff;white-space:normal}
-td{border:none;padding:1px 14px 10px}
-section.blk{padding:13px 14px 11px}
-section.blk h2{font-size:16px}
-.btn{padding:11px 22px}
+.enroll{--navy:#10283f;--accent:#084e89;--light:#f1f6fb;--line:#cfdeea;--sub:#405a71;--blue:#084e89;--copy:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;--title:'Shippori Mincho','Yu Mincho',serif;--num:'Inter','Zen Kaku Gothic New',sans-serif;overflow-wrap:anywhere;background:#fff;font:500 16px/1.8 var(--copy);color:var(--navy);margin:0;line-break:strict}
+.enroll *{box-sizing:border-box}
+.enroll [hidden],.enroll:not(.en-join) .fl-tabbar,.enroll:not(.fl-verified) :is(.done-mark,.fl-after),.enroll.fl-recovery :is(.steps,.done-mark,.fl-after),.fl-q-state:not(.on),.fl-q-done:not(.on){display:none!important}
+.enroll:not(.en-join){padding-bottom:0!important}
+.enroll :is(h1,h2,h3,p,li,ul,dl,dd){margin:0}
+.enroll .en-main p,.enroll .en-main li{font:500 16px/1.8 var(--copy);margin:7px 0 13px}
+.enroll .en-main :is(h1,h2,h3){font:700 26px/1.55 var(--title);letter-spacing:.02em;text-wrap:pretty;margin-bottom:14px}
+.enroll .en-main h2{font-size:21px;margin-bottom:12px}
+.enroll .en-main h3{font-size:18px;margin-bottom:6px}
+.enroll a{color:var(--accent);text-underline-offset:.21em;text-decoration-thickness:1px;font-weight:700}
+.enroll :focus-visible{outline:3px solid #0570b7;outline-offset:3px}
+.enroll :is(input,select,textarea,button){color:inherit;font:inherit;accent-color:var(--accent)}
+.enroll :is(button,summary,label,select){cursor:pointer}
+.enroll :is(button,a,summary){touch-action:manipulation}
+.en-head,.en-main,.en-footer{width:min(calc(100% - 40px),660px);margin:auto}
+.en-head{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:55px;font-size:14px}
+.en-head a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.en-head .brand{color:var(--navy);font:700 14px var(--num);letter-spacing:.12em;gap:9px;white-space:nowrap}
+.en-head .mk{display:flex;color:#0067b9}.en-head svg{width:22px;height:22px}
+.en-links{display:flex;gap:20px}
+.en-main{padding-bottom:34px}
+.en-footer{border-top:1px solid var(--line);padding:20px 0 calc(24px + env(safe-area-inset-bottom));font-size:14px}
+.en-footer div{display:flex;gap:4px 20px;flex-wrap:wrap;margin-bottom:6px}
+.en-footer a{display:inline-flex;min-height:40px;align-items:center}
+.en-main .steps{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-bottom:24px;color:var(--sub);text-align:center;font-size:14px;font-weight:700;font-family:var(--num)}
+.en-main .steps span{line-height:45px;border-bottom:3px solid transparent}
+.en-main .steps :is(.on,.waiting){border-color:var(--accent);color:var(--accent)}
+.enroll .en-main .note,.enroll .en-main .hint{font:500 14px/1.75 var(--copy);color:var(--sub);margin:6px 0 12px}
+.enroll .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;background:var(--accent);border:0;border-radius:9px;color:white;font:700 16px/1.6 var(--copy);text-decoration:none;padding:13px 14px;min-height:51px;margin:18px 0 12px}
+.enroll .btn:hover{background:#093b65}.enroll .btn:disabled{background:#deebf4;color:#435b70;cursor:default}
+.enroll .en-main :is(.en-price,.en-alert,[role=status]:not([data-fl-hello])){padding:16px 19px;background:var(--light);border-radius:11px;margin:18px 0}
+.enroll .en-main :is(.en-alert,[role=status]:not([data-fl-hello])){color:var(--navy)!important;font:500 15px/1.75 var(--copy)!important;border-left:3px solid var(--accent);border-radius:0}
+.enroll .en-main .en-price h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font:700 17px var(--copy);margin:0 0 5px;color:var(--accent)}
+.enroll .en-main .en-price h2 span{font:700 13px/1.5 var(--copy);padding:2px 8px;border-radius:5px;background:var(--accent);color:#fff}
+.en-cost{line-height:1.5;display:flex;align-items:baseline;gap:5px;font-weight:700}
+.en-cost strong{font:700 36px/1.3 var(--num);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.enroll .en-main :is(.en-price,.en-alert) p{font-size:15px;margin:7px 0 0}
+.enroll .en-main .en-price .en-standard{display:flex;gap:0 10px;flex-wrap:wrap;align-items:baseline;font-weight:700;margin-top:1px}
+.en-standard b{font:700 18px var(--num)}
+.enroll .en-main .en-price .en-terms{font-size:14px}
+.enroll .en-main .en-price p.en-cycle{border-top:1px solid var(--line);padding-top:10px;margin-top:11px;font-weight:700;font-size:14px}
+.en-nowrap{display:inline-block}
+.en-minor{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:15px;margin:8px 0}
+.en-minor a,.en-person .backlink{display:flex;align-items:center;min-height:44px}
+.enroll details{border-block:1px solid var(--line)}
+.enroll details+details{border-top:none}
+.enroll summary{display:flex;align-items:center;gap:8px;justify-content:space-between;font:700 15px/1.65 var(--copy);padding:13px 0;color:var(--accent);list-style:none}
+.enroll summary::-webkit-details-marker{display:none}.enroll summary::after{content:'＋';font-size:19px;line-height:1.2}.enroll details[open]>summary::after{content:'−'}
+.enroll details[open]{padding-bottom:10px}
+.enroll .fld{margin:16px 0 13px}.enroll .fld label{display:block;font-weight:700;margin-bottom:6px}
+.enroll .fld :is(input,select,textarea){font-size:16px;display:block;width:100%;border-radius:7px;border:1px solid #8da6bb;background:#fff;padding:10px 12px;min-height:48px}
+.enroll .fld textarea{min-height:130px}
+.enroll .fld [aria-invalid=true]{border:2px solid #a33413}
+.enroll .en-main [role=alert]:not(:empty){color:#972911;background:#fff6f0;border-left:3px solid;padding:12px 14px;font-weight:700}
+.enroll [role=alert]:empty{display:none}
+.en-person>div{display:flex;justify-content:space-between;align-items:center}
+.enroll .en-main .en-person h2{font-size:19px;margin:0}
+.enroll .en-person .backlink{font-size:15px}
+.enroll .en-main .en-person p{margin:0;font-weight:700}
+.en-facts>div{display:grid;grid-template-columns:85px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.en-facts dt{font-weight:700;color:var(--sub)}
+.en-consent{margin-top:26px}
+.en-consent label{display:flex;align-items:start;gap:12px;margin:14px 0;font-size:15px}
+.en-consent input,.enroll .fl-checklist input{margin:3px 0 0;width:21px;height:21px;flex-shrink:0}
+.enroll .agree input[type=checkbox]{border-radius:5px}
+.done-mark{border-radius:50%;width:52px;height:52px;background:var(--light);display:grid;place-items:center;font-size:26px;color:var(--accent);margin-bottom:15px}
+.enroll .fl-checklist{padding:0;list-style:none}
+.enroll .fl-checklist li{display:flex;align-items:start;gap:12px}
+.enroll .fl-checklist .fl-sub{display:block;font-size:14px;color:var(--sub)}
+.enroll .fl-q-sub{background:white;color:var(--accent);border:1px solid var(--line)}
+.enroll .fl-q-sub:hover{background:var(--light)}
+.enroll #fl-survey label{min-height:44px;font-size:15px}
+.enroll .opt{margin-left:.5em;font-size:14px;color:var(--sub)}
+.en-join :is(.en-head,.en-main,.en-footer){max-width:900px;width:min(calc(100% - 40px),900px)}
+.en-hero{position:relative;background:#071d31;overflow:hidden;color:#fff;border-radius:13px}
+.en-hero img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 59%}
+.en-hero>div{position:relative;padding:34px;background:linear-gradient(90deg,#031628f5,#03162842)}
+.en-hero>div>span{font:700 13px var(--num);letter-spacing:.14em;color:#cce9ff}
+.enroll .en-hero h1{font-size:32px;margin:6px 0 9px}
+.enroll .en-hero p{max-width:490px;margin:0}
+.en-join [id]{scroll-margin-top:14px}
+.en-join .en-intro{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:20px 0}
+.enroll .en-intro .en-price{margin:0}
+.en-join .en-start [data-fl-sales]{font-weight:700;font-size:15px}
+.en-join .en-start [data-fl-sales],.enroll #en-opening{white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.enroll #en-explain{text-wrap:pretty}
+.en-section{padding:23px 0;border-top:1px solid var(--line)}
+.en-gets{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
+.en-gets span{font:700 14px var(--num);color:var(--accent)}
+.enroll .en-gets h3{margin:6px 0}.enroll .en-gets p{font-size:15px;color:var(--sub);margin:0}
+.enroll .en-main .fl-cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.enroll .fl-cmp :is(td,th){text-align:center;padding:10px 5px;border:1px solid var(--line);line-height:1.55}
+.enroll .fl-cmp tbody th{text-align:left}
+.enroll .fl-cmp .is-lab,.enroll .fl-cmp .grp-lab{background:#e8f3fb;color:var(--accent)}
+.enroll .fl-cmp .price-note{display:block;font-size:13px;margin-top:4px}
+.enroll .opid,.enroll .snsrow{display:flex;align-items:center;gap:12px}
+.enroll .opphoto{width:56px;height:56px;object-fit:cover;border-radius:50%}
+.enroll .snsrow{gap:2px;margin:8px 0 16px}.enroll .snsrow a{min-height:44px;max-width:56px;display:flex;flex:1;align-items:center;justify-content:center;border-radius:9px;background:var(--light)}
+.enroll .snsrow a:hover{background:#dbeaf7}
+.enroll .snsrow svg{width:20px;height:20px}.enroll .snsrow svg.f{fill:currentColor}.enroll .snsrow svg.s{fill:none;stroke:currentColor;stroke-width:1.7}
+.en-last{max-width:490px;text-align:center;margin:24px auto 0}
+@media(max-width:700px){
+.enroll .en-main h1,.enroll .en-hero h1{font-size:25px}
+.enroll .en-head .brand{font-size:13px;letter-spacing:.105em}.en-head{gap:4px}.en-links{gap:14px}.en-links a:first-child{display:none}
+.en-hero>div{padding:21px 18px}.enroll .en-main .en-hero p{font-size:15px}
+.en-join .en-intro,.en-gets{grid-template-columns:1fr;gap:14px}.enroll .en-gets>div{padding-left:35px;position:relative}.en-gets span{position:absolute;top:4px;left:0}.enroll .en-gets h3{margin-top:0}
+.enroll .en-main .fl-cmp,.enroll .en-main .price-note{font-size:12px}.enroll .fl-cmp :is(td,th){padding:8px 3px}
+.en-facts>div{grid-template-columns:66px 1fr;gap:10px}.enroll .en-main :is(.en-price,.en-alert){padding:14px 16px}
 }
-</style>
-<style>
-/* Confirm compact 2026-12-13: smaller, unified with MyPage */
-body{line-height:1.65;font-size:13px}
-.wrap{max-width:680px;padding:0 20px}
-header.top .in{padding:8px 20px}
-.brand{font-size:14px}.brand .mk{width:20px;height:20px}
-.steps{margin:18px 0 2px}
-.steps span{font-size:11px;padding:6px 3px}
-h1{font-size:22px;margin:16px 0 4px}
-.lead{font-size:12.5px;line-height:1.7}
-table{font-size:12px;margin-top:12px;border-radius:10px}
-th,td{padding:7px 12px;line-height:1.65}
-th{width:140px;font-size:11.5px}
-.backlink{margin-top:10px;font-size:12px}
-.charge{padding:9px 12px;font-size:12px;margin:12px 0 2px;line-height:1.65;border-radius:10px}
-.agree{font-size:12px;line-height:1.6;margin-top:8px;padding:8px 12px;border-radius:9px}
-.agree input{width:14px;height:14px;margin-top:2px}
-[data-fl-error]{font-size:12px;min-height:1.2em;margin:4px 0}
-.btn{font-size:13px;padding:9px 24px;border-radius:9px}
-.btn.big{font-size:13px;padding:9px 24px}
-.note{font-size:11px;line-height:1.65;margin-top:9px}
-.fltest-note{padding:9px 12px;font-size:12px;line-height:1.6;margin:12px 0;border-radius:10px}
-.fltest-card{padding:12px 14px;margin:10px 0;border-radius:12px;box-shadow:0 1px 2px rgba(13,34,54,.03)}
-.fltest-card h2{font-family:'Shippori Mincho',serif;font-size:14.5px;color:#0d2236;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #edf2f6}
-.fltest-row{padding:6px 0;font-size:12.5px}
-.fltest-field{margin:8px 0}
-.fltest-field label{font-size:11px;margin-bottom:4px}
-.fltest-field input{padding:8px 10px;font-size:13px;border-radius:8px}
-.fltest-grid{gap:10px}
-footer.site{margin-top:32px;padding:14px 0 22px}
-footer.site .in{font-size:11.5px}
-@media(max-width:720px){
-.wrap{padding:0 14px}
-header.top .in{padding:8px 14px}
-.brand{font-size:13px}
-.steps{margin-top:14px}.steps span{font-size:10px;padding:5px 1px}
-h1{font-size:20px;margin-top:13px}
-th{padding:7px 12px 0}
-td{padding:0 12px 8px}
-.btn{padding:9px 20px}
-.fltest-card{padding:11px 12px}
-}
-</style>
-</head><body>
-<header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a></div></header>
-<div class="wrap">
-<div class="steps"><span class="">1. 入力</span><span class="on">2. 確認</span><span class="">3. 決済</span><span class="">4. 完了</span></div>
-<h1>申込み内容の確認</h1>
-<table><tr><th>ニックネーム</th><td><span data-fl-show="nickname"></span></td></tr><tr><th>メールアドレス</th><td><span data-fl-show="email"></span></td></tr><tr><th>サービス</th><td>フロンティアラボ（毎週のライブの編集版動画・注目企業データベース（115社中、個別ページ97社）・週刊AIニュースの論点4つの全文）。</td></tr><tr><th>料金</th><td>創設メンバー（累計10名まで）は月額2,980円（税込）で、継続中は据え置きです。解約された方がいても、11人目以降の方が繰り上がることはありません。11人目以降は月額4,980円（税込）です。無料期間はなく、初回請求は申込み日です。</td></tr><tr><th>支払いの時期と方法</th><td>クレジットカード（Stripe）。入会日が初回請求日で、以後は毎月同じ日に請求します（その日がない月は月末日）。</td></tr><tr><th>契約期間</th><td>1か月ごとの自動更新</td></tr><tr><th>解約</th><td>次回更新日の前日23時59分（日本時間）までに、契約の管理ページ（Stripe）から手続きできます。申込みのメールアドレスがあれば、どの端末からでも契約の管理ページにログインできます。frontierlab.jp@gmail.com へのメールでも受け付けます。解約後も支払い済みの期間の終わりまで使えます。</td></tr><tr><th>返金</th><td>支払い済みの料金は返金しません（日割りの返金もありません）。</td></tr><tr><th>料金の改定</th><td>料金を改定する場合、メールでお知らせし、お知らせの日から30日以上あとの最初の更新日から適用します。改定前に解約すれば、改定後の料金はかかりません。</td></tr><tr><th>再入会</th><td>解約後もいつでも再入会できます（料金は再入会した時点のもの）。</td></tr><tr><th>利用開始</th><td>申込みの完了後すぐ。完了ページで申込みを確認すると、この端末で有料会員として使えます。別の端末では<a href="free.html#login">ログイン用リンク</a>から入ってください。進め方は<a href="guide.html">活用ガイド</a>で確認できます。</td></tr></table>
-<a class="backlink" href="apply.html">入力内容を直す</a>
-<div class="charge">申込みが完了すると、ご自身のプランの月額（創設メンバー累計10名までは2,980円、11人目以降は4,980円、いずれも税込）がカードに請求され、以後毎月自動で請求されます。</div>
-<label class="agree"><input type="checkbox" data-fl-agree><span><a href="legal.html#terms">利用規約</a>、<a href="legal.html#privacy">プライバシーポリシー</a>、<a href="legal.html">特定商取引法に基づく表記</a>を読み、同意します。</span></label>
-<label class="agree"><input type="checkbox" data-fl-agree><span>フロンティアラボは企業を学ぶための資料で、特定の銘柄の売買を勧める投資助言ではないことを理解しました。</span></label>
+@media(max-width:365px){.enroll :is(.en-main,.en-head,.en-footer){width:calc(100% - 30px)}.en-links a:last-child{display:none}.enroll .en-main .steps{font-size:13px}.en-cost strong{font-size:27px}.enroll .en-main .en-hero h1{font-size:23px}}
+
+</style><link rel="stylesheet" href="/frontier-lab/fonts-local.css?v=1"></head>
+<body class="enroll en-confirm">
+<header class="en-head"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><a href="join.html">会員募集</a></header><main class="en-main"><div class="steps" aria-label="入会の手順"><span>1. 入力</span><span class="on" aria-current="step">2. 確認</span><span>3. 決済</span><span>4. 完了</span></div>
+<h1>申込内容の確認</h1><div class="en-person"><div><h2>登録情報</h2><a href="apply.html" class="backlink">修正する</a></div>
+<p data-fl-show="nickname"></p><p data-fl-show="email"></p></div><section class="en-price" id="price" aria-label="個人プランの料金">
+<h2>創設メンバー限定<span>累計10名まで</span></h2>
+<div class="en-cost">月額<strong>2,980</strong>円（税込）</div>
+<p class="en-standard"><span>11人目以降</span><span>通常月額 <b>4,980</b>円（税込）</span></p>
+<p class="en-terms">月額2,980円は最初に入会した10名に、契約の継続中のみ適用されます。適用額はStripeの決済画面でご確認ください。</p>
+<p class="en-cycle">無料期間なし　申込日に初回請求<br>解約するまで1か月ごとに自動更新</p>
+</section>
+<div class="en-alert"><strong>適用月額はまだ確定していません。</strong><p>お支払いを確定する前に、Stripeの決済画面でご自身の適用月額をご確認ください。 表示された金額に同意できない場合は、支払いを確定せずにお戻りください。</p></div>
+<dl class="en-facts"><div><dt>サービス</dt><dd>個人プラン1名分。毎週の論点4本と週刊AIニュースの全文、約100社の企業情報、順次公開する領域解説動画。公開ライブは原則週1回です。都合により日程の変更や休止があります。</dd></div><div><dt>契約期間</dt><dd>解約するまで1か月ごとの自動更新です。</dd></div><div><dt>支払い</dt><dd>クレジットカード（Stripe）で申込日に初回請求し、以後は毎月同じ日、その日がない月は月末日に請求します。</dd></div><div><dt>利用開始</dt><dd>決済の確認後、すぐに利用できます。別の端末では<a href="free.html#login">ログイン用リンク</a>を受け取ってください。</dd></div><div><dt>解約</dt><dd>次回更新日の前日23時59分（日本時間）までに、MyPageの「会員情報」からStripeでお手続きいただくか、登録メールアドレスから <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> に解約希望とお知らせください。解約後もお支払い済みの期間は利用できます。</dd></div><div><dt>返金</dt><dd>お客様のご都合による途中解約では日割り返金はありません。誤請求や法令に基づく返金等を除きます。</dd></div><div><dt>再入会</dt><dd>再入会時点の料金となります。詳しくは<a href="legal.html#terms">利用規約</a>をご確認ください。</dd></div></dl><section class="en-consent"><h2>お申込み前の確認</h2>
+<label class="agree"><input type="checkbox" data-fl-agree><span><a href="legal.html#terms">利用規約</a>、<a href="legal.html#privacy">プライバシーポリシー</a>、<a href="legal.html#tokusho">特定商取引法に基づく表記</a>を読み、料金と毎月の自動更新、解約条件に同意します。</span></label>
+<label class="agree"><input type="checkbox" data-fl-agree><span>企業研究のためのサービスであり、投資助言を受けるものではないことを確認しました。</span></label>
 <p data-fl-error role="alert"></p>
-<button class="btn" disabled data-fl-pay data-fl-back="apply.html" data-fl-thanks="thanks.html" data-event="stripe_click">決済画面へ進む</button>
-<p class="note">Stripeの画面に移ります。カード登録が終わるまで申込みは確定しません。</p>
-</div>
-<footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
-
-<script>
-(function(){
-  if (new URLSearchParams(location.search).get('fltest') !== 'step3') return;
-  try { sessionStorage.setItem('fl_apply', JSON.stringify({nickname:'テスト',email:'test@example.com',source:''})); } catch(e) {}
-  var steps=document.querySelectorAll('.steps span');
-  steps.forEach(function(el,i){ el.classList.toggle('on', i===2); });
-  var h1=document.querySelector('h1'); if(h1) h1.textContent='決済（テスト表示）';
-  document.title='決済（テスト表示） ─ FRONTIER LAB';
-  ['table','.backlink','.charge','.agree','[data-fl-error]','[data-fl-pay]','.note'].forEach(function(sel){
-    document.querySelectorAll(sel).forEach(function(el){ el.style.display='none'; });
-  });
-  var wrap=document.querySelector('.wrap');
-  var div=document.createElement('div');
-  div.innerHTML =
-    '<div class="fltest-note"><strong>テスト表示です。</strong>3. 決済の画面イメージを確認するための表示で、実際の決済・申込みはできません（受付準備中）。</div>'
-    + '<div class="fltest-card"><h2>お支払い内容</h2>'
-    + '<div class="fltest-row"><span>プラン</span><strong>個人プラン</strong></div>'
-    + '<div class="fltest-row"><span>月額</span><strong>創設メンバー2,980円／11人目以降4,980円（税込）</strong></div>'
-    + '<div class="fltest-row"><span>初回請求</span><strong>申込み日</strong></div>'
-    + '<div class="fltest-row"><span>本日のお支払い</span><strong>月額分</strong></div></div>'
-    + '<div class="fltest-card"><h2>カード情報（ダミー）</h2>'
-    + '<div class="fltest-field"><label>カード番号</label><input value="4242 4242 4242 4242" disabled></div>'
-    + '<div class="fltest-grid"><div class="fltest-field"><label>有効期限</label><input value="12 / 34" disabled></div>'
-    + '<div class="fltest-field"><label>セキュリティコード</label><input value="123" disabled></div></div>'
-    + '<div class="fltest-field"><label>カード名義</label><input value="TEST USER" disabled></div></div>'
-    + '<button class="btn" disabled>決済する（テスト表示のため押せません）</button>'
-    + '<p class="note">本番ではStripeの決済画面に移ります。現在は受付準備中のため、決済はできません。</p>';
-  wrap.appendChild(div);
-})();
-</script>
-<script src="../join/config.js?v=12"></script><script src="../join/flow.js?v=12" defer></script>
+<button class="btn" disabled data-fl-pay data-fl-back="apply.html" data-fl-thanks="thanks.html" data-event="stripe_click">Stripeの決済画面へ進む</button>
+<p class="note">この時点では請求されません。決済を中断した場合は、入力内容を保護するため再入力が必要です。</p>
+<a href="apply.html">入力内容を見直す</a></section></main><footer class="en-footer"><div><a href="legal.html#tokusho">特定商取引法に基づく表記</a><a href="legal.html#terms">利用規約</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#disclaimer">免責事項</a></div><a href="../index.html">FRONTIER LAB トップへ</a></footer><script src="../join/config.js?v=15"></script>
+<script src="../join/flow.js?v=15" defer></script>
 <script src="../join/attribution.js"></script>
-<script src="../fl-features.js?v=12" defer></script>
-
+<script src="../fl-features.js?v=16" defer></script>
 </body></html>

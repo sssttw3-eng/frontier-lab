@@ -3,8 +3,8 @@
 <meta name="description" content="FRONTIER LABの無料登録と、会員向けログイン用リンクの入口です。無料登録で週刊AIニュースの論点1が届きます。">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FRONTIER LAB"><meta property="og:title" content="無料登録・ログイン ─ FRONTIER LAB"><meta property="og:description" content="FRONTIER LABの無料登録と、会員向けログイン用リンクの入口です。無料登録で週刊AIニュースの論点1が届きます。"><meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/free.html"><meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/free.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Zen Kaku Gothic New',sans-serif;color:#17242f;background:#f7fafc;line-height:1.8}
@@ -27,34 +27,49 @@ input[type=email]{width:100%;padding:12px;border:1px solid #c9d8e6;border-radius
 .btn:disabled{background:#9db8cc;cursor:not-allowed}
 [data-fl-result]{font-size:13.5px;font-weight:700;color:#0a4d8c;margin-top:12px;min-height:1.6em}
 a{color:#0067b9}
-</style><link rel="stylesheet" href="../fl-features.css?v=10"></head><body>
+</style><link rel="stylesheet" href="../fl-features.css?v=10"><style>body .wrap .card p,body .wrap .card label,body .wrap .card .agree,body .wrap .prep,body .wrap .lead{font-family:var(--fl-font-body,sans-serif);font-size:15px;line-height:1.8;color:#193448;overflow-wrap:anywhere}
+body .wrap .card p.note{font-size:14px;color:#36536b}
+body .wrap .card a:not(.btn),body .wrap .prep a,body .wrap .lead a{color:#0a4d8c;text-decoration:underline;text-underline-offset:3px}
+body .wrap .card .btn{min-height:48px;display:block;width:100%;border-radius:10px;font-size:15px;font-weight:700;text-align:center;padding:11px 14px}
+body .wrap .card .btn:disabled{background:#deebf4;color:#334e61}
+body .wrap .card .agree input{width:21px;height:21px;flex-shrink:0;margin-top:3px;accent-color:#0a4d8c}
+body .wrap .card :focus-visible{outline:3px solid #0a4d8c;outline-offset:3px}
+body .wrap #login{scroll-margin-top:72px}
+body .wrap .card table{font-size:14px;width:100%;table-layout:fixed}
+body .wrap .card :is(th,td){padding:10px 8px;line-height:1.6;overflow-wrap:anywhere;line-break:strict;}
+body .wrap .card table :is(th,td):not(:first-child){text-align:center}
+body .wrap .card table tr:first-child th{color:#0a4d8c}
+body .wrap .card table tr:first-child th:last-child{background:#0d2236;color:white}
+@media(max-width:540px){body .wrap .card{padding:16px 13px}body .wrap .card :is(th,td){padding:9px 3px;font-size:13px}}
+</style><style>#fl-founder-free span,#fl-founder-free br+strong,#fl-founder-free a{white-space:nowrap}</style>
+<link rel="stylesheet" href="/frontier-lab/fonts-local.css?v=1"></head><body>
 <header class="top"><div class="in"><a class="brand" href="../index.html">FRONTIER LAB</a></div></header>
 <div class="wrap">
 <section class="card">
 <noscript>このフォームの利用にはJavaScriptが必要です。</noscript><h1>無料登録</h1>
-<p><a href="themes-archive.html">今週の論点1</a>は登録なしで読めます。無料登録すると、週刊AIニュースで論点1の全文が届きます。論点2〜4、毎週のライブの編集版動画、注目企業データベース（115社中、個別ページ97社）は有料会員向けです。</p>
+<p><a href="themes-archive.html">今週の論点1</a>は登録なしで読めます。無料登録すると、週刊AIニュースで論点1の全文が届きます。論点2〜4、約100社の詳しい企業情報、順次公開する領域解説動画は有料会員向けです。</p>
 <table>
-<tr><th></th><th>無料登録</th><th>有料会員</th></tr>
+<tr><th scope="col">内容</th><th scope="col">無料登録</th><th scope="col">有料会員</th></tr>
 <tr><th>今週の論点</th><td>論点1</td><td>論点1〜4</td></tr>
 <tr><th>週刊AIニュース</th><td>論点1</td><td>論点4つの全文</td></tr>
-<tr><th>毎週のライブ</th><td>公開収録のみ</td><td>編集版動画</td></tr>
-<tr><th>注目企業データベース</th><td>—</td><td>115社中、個別ページ97社</td></tr>
-</table>
-<p class="note">有料会員は、創設メンバー（累計10名まで）は月額2,980円（税込）で、継続中は据え置きです。解約された方がいても、11人目以降の方が繰り上がることはありません。11人目以降は月額4,980円（税込）です。詳しくは<a href="join.html">会員募集ページ</a>をご覧ください。</p>
-<form method="post" data-fl-free novalidate>
+<tr><th>ライブ・動画</th><td>公開ライブ</td><td>領域解説動画<br>（順次公開）</td></tr>
+<tr><th>注目企業</th><td>冒頭の試し読み</td><td>約100社の詳細</td></tr>
+</table><p class="note">公開ライブは原則週1回です。都合により日程の変更や休止があります。</p>
+<p class="note" id="fl-founder-free"><strong>有料会員の創設メンバー（累計10名まで）</strong><br>契約の継続中は<strong>月額2,980円（税込）</strong>です。11人目からは<span>通常月額4,980円（税込）</span>です。詳しくは<a href="join.html">会員募集ページ</a>をご覧ください。</p>
+<p class="note">メールアドレスは、登録確認、ログインのご案内、週刊AIニュースの配信に使います。無料登録で料金はかかりません。</p><form method="post" data-fl-free novalidate>
 <label for="free-email">メールアドレス</label>
 <input id="free-email" name="email" type="email" autocomplete="email" placeholder="example@mail.com">
-<label class="agree"><input type="checkbox" data-fl-agree><span><a href="legal.html">利用規約とプライバシーポリシー</a>に同意し、週刊AIニュースの配信を受け取ります。</span></label>
+<label class="agree"><input type="checkbox" data-fl-agree><span><a href="legal.html#terms">利用規約</a>と<a href="legal.html#privacy">プライバシーポリシー</a>に同意し、週刊AIニュースの配信を受け取ります。</span></label>
 <button class="btn" type="submit" disabled>確認メールを送る</button>
 <p data-fl-result role="status" aria-live="polite"></p>
 </form>
-<p class="note">確認メール内のリンクを開き、表示された画面で「登録を完了する」を押すと登録が完了します。それまでは登録されません。</p>
+<p class="note">確認メール内のリンクを開き、表示された画面で「登録を完了する」を押すと登録が完了します。それまでは登録されません。配信停止は登録メールアドレスから<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>へお知らせください。有料契約の解約は<a href="legal.html#cancel">別のお手続き</a>です。</p>
 </section>
 
 <section class="card" id="login">
 <h2>ログイン用リンクを受け取る</h2>
-<p>有料会員の方は、申込み時のメールアドレスを入力してください。発行から15分以内に1回だけ使えるリンクを送ります。パスワードはありません。別の端末で入り直すときも、こちらから受け取ってください。</p>
-<form method="post" data-fl-login novalidate>
+<p>会員の方は、登録したメールアドレスを入力してください。発行から15分以内に1回だけ使えるリンクを送ります。パスワードはありません。別の端末で入り直すときも、こちらから受け取ってください。</p>
+<p class="note">ログインすると、ログイン前の保存・いいねはこのブラウザから削除されます。<a href="legal.html#privacy">個人情報の取扱い</a></p><form method="post" data-fl-login novalidate>
 <label for="login-email">登録したメールアドレス</label>
 <input id="login-email" name="email" type="email" autocomplete="email" placeholder="example@mail.com">
 <button class="btn" type="submit" disabled>ログイン用リンクを送る</button>
@@ -63,7 +78,7 @@ a{color:#0067b9}
 <p class="note">メールが届かない場合は、迷惑メールを確認してください。それでもログインできない場合は frontierlab.jp@gmail.com までご連絡ください。</p>
 </section>
 </div>
-<script src="../join/config.js?v=12"></script><script src="../join/flow.js?v=12" defer></script>
+<script src="../join/config.js?v=15"></script><script src="../join/flow.js?v=15" defer></script>
 
 <script src="../join/fl-analytics.js" data-fl-page="free" defer></script>
 </body></html>

@@ -15,8 +15,8 @@
 <meta name="twitter:title" content="法務情報 ─ FRONTIER LAB">
 <meta name="twitter:description" content="FRONTIER LABの法務情報。特定商取引法に基づく表記、免責事項、プライバシーポリシー、利用規約を掲載しています。">
 <meta name="twitter:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+
+
 <style>
 :root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
 .num,.stat .v,.calrow .cwhen,.kpi b{font-variant-numeric:tabular-nums}
@@ -89,53 +89,126 @@ footer{margin-top:36px;padding:16px 0 26px}
 }
 </style>
 <link rel="stylesheet" href="../fl-features.css?v=10">
-</head><body>
+<style>
+#fl-legal-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px;border-block:1px solid #d6e3ed;margin:20px 0 28px;padding:12px 0}
+#fl-legal-links a{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:12px;font:700 15px/1.65 var(--fl-font-body,sans-serif);color:#0a4d8c}
+#fl-legal-links a::after{content:'↓';color:#0a4d8c}
+body .wrap :is(h2,h3)[id]{scroll-margin-top:90px}
+body .wrap h2{font-family:var(--fl-font-head,serif);line-height:1.55;font-size:21px;color:#0d2236}
+body .wrap .card{padding:19px 25px 23px}
+body .wrap .card h3{font:700 17px/1.65 var(--fl-font-body,sans-serif);margin:24px 0 6px;color:#0d2236}
+body .wrap .card h3:first-child{margin-top:0}
+body .wrap .card :is(th,td,p,li){font:500 15px/1.85 var(--fl-font-body,sans-serif);overflow-wrap:anywhere;color:#193448;margin-block:0}
+body .wrap .card :is(th,b,strong){font-weight:700}
+body .wrap .card th{color:#193448}
+body .wrap .card :is(th,td){padding:13px 12px}
+body .wrap .card ul{margin:5px 0 11px;padding-left:1.45em;list-style:disc}
+body .wrap .card li::marker{color:#0a4d8c}
+body .wrap .card :is(p+p,li+li){margin-top:9px}
+body .wrap .card a{color:#0a4d8c;text-decoration:underline;text-underline-offset:3px}
+body .wrap a:focus-visible{outline:3px solid #0a4d8c;outline-offset:3px}
+body .wrap .lg-updated{font-size:14px;color:#415f75}
+@media(max-width:680px){#fl-legal-links{grid-template-columns:1fr;gap:0}body .wrap .card{padding:16px}body .wrap .card :is(table,tbody,tr,th,td){display:block;width:auto}body .wrap .card th{padding:12px 0 4px;border:0;font-size:16px}body .wrap .card td{padding:2px 0 14px}body .wrap .card tr:first-child th{padding-top:0}body .wrap .card tr:last-child td{padding-bottom:0}body .wrap .card tr{margin-bottom:0}body .wrap h2{font-size:19px}}
+@media print{header.top,#fl-legal-links,.fl-bottom-nav{display:none!important}body{background:white}h2,h3{break-after:avoid}tr{break-inside:avoid}body .wrap .card{break-inside:auto}}
+</style><link rel="stylesheet" href="/frontier-lab/fonts-local.css?v=1"></head><body>
 <header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../index.html#themes">今週の論点</a><a href="company/index.html#calendar">決算カレンダー</a><a href="company/index.html">注目企業</a><a href="mypage.html">MyPage</a></nav></div></header>
 <div class="wrap">
 <div class="lg-head"><div class="lg-eyebrow">LEGAL</div><h1>法務情報</h1>
-<p class="lg-updated">最終更新：2026年12月20日</p></div>
+<p class="lg-updated">最終更新　2026年12月22日</p></div>
+
+<nav id="fl-legal-links" aria-label="法務情報の目次">
+<a href="#tokusho">特定商取引法に基づく表記</a>
+<a href="#terms">利用規約</a>
+<a href="#privacy">プライバシーポリシー</a>
+<a href="#disclaimer">免責事項</a>
+</nav>
 
 <h2 id="tokusho">特定商取引法に基づく表記</h2>
-<div class="card"><table>
-<tr><th>販売事業者</th><td>FRONTIER LAB（運営：柏原迅）</td></tr>
-<tr><th>運営統括責任者</th><td>柏原迅</td></tr>
-<tr><th>所在地</th><td>請求があった場合に遅滞なく開示します</td></tr>
-<tr><th>電話番号</th><td>請求があった場合に遅滞なく開示します</td></tr>
-<tr><th>メールアドレス</th><td>frontierlab.jp@gmail.com</td></tr>
-<tr><th>サービス内容</th><td>毎週のライブ（編集版動画）、注目企業データベース、週刊AIニュース（論点4つの全文）。あわせて決算解説記事とイベント（不定期）があります。無料会員は、今週の論点1と週刊AIニュースの論点1のみご覧いただけます。</td></tr>
-<tr><th>申込受付開始</th><td>2026年12月25日から受け付けます。</td></tr>
-<tr><th>販売価格</th><td>創設メンバー（累計10名まで）は月額2,980円（税込）で、継続中は据え置きです。解約された方がいても、11人目以降の方が繰り上がることはありません。11人目以降は月額4,980円（税込）です。</td></tr>
-<tr><th>商品代金以外の必要料金</th><td>インターネット接続料金等はお客様のご負担となります</td></tr>
-<tr><th>支払方法</th><td>クレジットカード（Stripe）</td></tr>
-<tr><th>支払時期</th><td>入会日に初回請求し、以後毎月同じ日（その日がない月は月末日）</td></tr>
-<tr><th>契約期間と自動更新</th><td>1か月ごとの自動更新</td></tr>
-<tr><th>役務の提供時期</th><td>申込み完了後すぐご利用いただけます（会員サイトへの案内を完了ページとメールでお送りします）。</td></tr>
-<tr><th>解約の方法</th><td>次回更新日の前日23時59分（日本時間）までに、契約の管理ページ（Stripe。申込みのメールアドレスでログイン）から手続き、または frontierlab.jp@gmail.com へ連絡してください。（契約の管理ページがご利用いただけない間は、メールでの連絡が正式な解約手続きとなります。）解約後も支払い済みの期間の終わりまで利用可</td></tr>
-<tr><th>返品・返金</th><td>支払い済みの料金は返金しません（日割りの返金もありません）。休会の仕組みはありません。</td></tr>
+<div class="card"><table aria-label="個人プランの販売条件">
+<tr><th scope="row">販売事業者</th><td>柏原迅（FRONTIER LAB）</td></tr>
+<tr><th scope="row">運営統括責任者</th><td>柏原迅</td></tr>
+<tr><th scope="row">所在地・電話番号</th><td>お申込み前でも、下記の窓口にご請求いただければ、住所・電話番号を遅滞なく電子メールでお知らせします。</td></tr>
+<tr><th scope="row">お問い合わせ・開示請求</th><td><a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a></td></tr>
+<tr><th scope="row">サービス内容</th><td>有料会員は「今週の論点」全4本、注目企業約100社の詳細、会員向けの領域解説動画（順次公開）をご覧いただけます。週刊AIニュースでは論点4本の全文をお届けします。決算解説記事や不定期のイベントもあります。公開ライブは原則週1回です。都合により日程の変更や休止があります。<br>法人プランの料金や利用条件は<a href="corporate.html">個別にご案内します</a>。</td></tr>
+<tr><th scope="row">申込受付開始</th><td>2026年12月25日午前8時（日本時間）を予定しています。最新の受付状況は<a href="apply.html">申込ページ</a>でご確認ください。</td></tr>
+<tr><th scope="row">販売価格</th><td>通常料金は1名あたり月額4,980円（税込）です。創設メンバー（累計10名まで）は月額2,980円（税込）で、契約を継続する間は据え置きます。解約による枠の繰り上げはありません。11人目以降は通常料金です。</td></tr>
+<tr><th scope="row">料金以外に必要な費用</th><td>インターネット接続料などの通信費はお客様のご負担です。</td></tr>
+<tr><th scope="row">支払方法・支払時期</th><td>クレジットカード（Stripe）で、申込日に初回の月額料金を請求します。無料期間はありません。以後、毎月同じ日（該当日がない月は月末）に請求します。</td></tr>
+<tr><th scope="row">契約期間と自動更新</th><td>解約するまで1か月ごとに自動更新されます。休会制度はありません。</td></tr>
+<tr><th scope="row">役務の提供時期</th><td>初回の決済を確認でき次第、ご利用いただけます。完了ページと登録メールアドレスに利用方法をご案内します。</td></tr>
+<tr><th scope="row">解約の方法・期限</th><td>次回更新日の前日23時59分（日本時間）までに、<a href="mypage.html">MyPage</a>の「会員情報」からStripeでお手続きいただくか、登録メールアドレスから<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>に解約希望とお知らせください。解約後もお支払い済みの期間は利用できます。</td></tr>
+<tr><th scope="row">返品・返金</th><td>お客様のご都合による途中解約では日割り返金はありません。誤請求や法令に基づく返金等を除きます。</td></tr>
 </table></div>
-<h2 id="disclaimer">免責事項</h2>
-<div class="card"><p>FRONTIER LABの資料と情報を、企業の理解を助けるための情報提供として届けています。特定の金融商品の売買を勧めることはしません。運営者は金融商品取引業（投資助言・代理業）の登録を受けていません。個別の銘柄や保有状況についての売買の相談には応じず、売買の時期・数量・価格を示しません。投資の最終判断と、その結果の損失は会員ご自身が負います。</p>
-<p>資料内の数字は各社の決算資料・公式発表などに基づき、出典と確認日を付けています。正確さと完全さを保証しません。将来に関する記述は作成時点の見解で、結果を保証しません。</p>
-<p>本サービスの利用により生じた損害について、運営者は故意または重大な過失がある場合を除き責任を負いません。ただし、消費者契約法その他の法令により免責されない場合を除きます。</p>
-<p>週刊AIニュースへの返信でいただいた質問は、毎週のライブの中で取り上げることがあります。</p></div>
-<h2 id="privacy">プライバシーポリシー</h2>
-<div class="card"><p>運営者は、会員登録・申込み・問い合わせの際に取得する氏名（ニックネームを含む）、メールアドレス、知ったきっかけ（任意）、法人相談の場合は会社名・担当者名・利用人数・相談内容、質問内容等の個人情報を、サービスの提供、契約の管理、更新・請求・解約等のお知らせ、流入元の集計、問い合わせへの回答の目的にのみ利用します。カード情報は決済事業者（Stripe）が取り扱い、本サイトには保存されません。法令に基づく場合を除き、本人の同意なく第三者へ提供しません。個人情報の開示・訂正・削除の請求には、本人確認のうえ遅滞なく対応します。アクセス解析を行う場合は、個人を特定しない形で統計的に利用します。</p>
-<p>本サービスでは、決済にStripe、サイトの配信にGitHub、会員管理にGoogle Apps Scriptを利用します。メール配信に使う事業者は、配信の開始前に本ページに記載します。各サービスの提供に必要な範囲で、情報が各事業者に取り扱われます。</p></div>
+
 <h2 id="terms">利用規約</h2>
-<div class="card"><p><b>サービス内容と会員区分</b><br>本サービスは、毎週のライブ（編集版動画）、注目企業データベース、週刊AIニュースを中心に提供します。有料会員は論点4つの全文をご覧いただけます。無料会員は今週の論点1と週刊AIニュースの論点1のみご覧いただけます。質問は週刊AIニュースへの返信で受け付け、毎週のライブの中で取り上げることがあります（個別返信は原則として行いません）。</p>
-<p><b>利用の範囲</b><br>会員は資料・動画・ニュースレターを個人の学習の目的で利用できます。</p>
-<p><b>解約</b><br>会員は次回更新日の前日23時59分（日本時間）までに、契約の管理ページから解約できます。契約の管理ページがご利用いただけない間は、frontierlab.jp@gmail.com へのメールでも解約を受け付けます。解約後も、支払い済みの期間の終わりまで利用できます。日割りの返金は行いません。休会の仕組みはありません。</p>
-<p><b>再入会</b><br>解約した会員はいつでも再入会できます。料金は再入会した時点のものです。再入会をお断りする場合を、会員資格を停止された場合と、募集を停止または終了している場合に限ります。この条件を変える場合、30日前までにお知らせし、お知らせの前に会員だった方の再入会には変更前の条件を適用します。</p>
-<p><b>料金の改定</b><br>料金を改定する場合、メールでお知らせし、お知らせの日から30日以上あとの最初の更新日から適用します。改定前に解約すれば、改定後の料金はかかりません。</p>
-<p><b>禁止事項</b><br>資料・動画・ニュースレターの内容の複製、転載、録画、第三者への共有／アカウントの貸与・譲渡・転売／特定銘柄の売買の勧誘や、有料の投資助言の勧誘。</p>
-<p><b>会員資格の停止</b><br>禁止事項に当たる行為があったと運営者が合理的に判断した場合、会員資格を停止させることができます。停止したとき、速やかに理由をメールでお伝えします。この場合、支払い済みの料金は返金しません。</p>
-<p><b>規約の変更</b><br>規約を変える場合、変更の内容と適用日を30日前までにメールでお知らせします。会員の不利益になる変更の適用日を、お知らせの日から30日以上あとの最初の更新日とします。それまでに解約すれば変更後の条件はかかりません。</p></div>
+<div class="card">
+<h3>サービス内容と会員区分</h3>
+<p>「今週の論点」の1本目は登録なしで全文を読めます。無料登録をすると、週刊AIニュースで1本目をお届けします。</p>
+<p>有料会員は「今週の論点」全4本、注目企業約100社の詳細、会員向けの領域解説動画（順次公開）をご覧いただけます。週刊AIニュースでは論点4本の全文をお届けします。決算解説記事や不定期のイベントもあります。公開ライブは原則週1回です。都合により日程の変更や休止があります。</p>
+<h3>有料会員の料金と契約</h3>
+<p>通常料金は1名あたり月額4,980円（税込）です。創設メンバー（累計10名まで）は月額2,980円（税込）で、契約を継続する間は据え置きます。解約による枠の繰り上げはありません。11人目以降は通常料金です。</p>
+<p>クレジットカード（Stripe）で、申込日に初回の月額料金を請求します。無料期間はありません。以後、毎月同じ日（該当日がない月は月末）に請求します。 決済確認後に利用を開始できます。契約は解約するまで1か月ごとに自動更新されます。</p>
+<h3 id="cancel">解約・返金</h3>
+<p>次回更新日の前日23時59分（日本時間）までに、<a href="mypage.html">MyPage</a>の「会員情報」からStripeでお手続きいただくか、登録メールアドレスから<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>に解約希望とお知らせください。解約後もお支払い済みの期間は利用できます。</p>
+<p>お客様のご都合による途中解約では日割り返金はありません。誤請求や法令に基づく返金等を除きます。 休会制度はありません。ログアウトやメールの配信停止だけでは有料契約は解約されません。</p>
+<h3>再入会</h3>
+<p>解約後も再入会できます。料金は再入会時のものが適用され、創設メンバーの料金は引き継がれません。会員資格を停止された場合や、募集を停止・終了している場合に限り、再入会をお断りすることがあります。再入会の条件を変更する場合は30日前までにお知らせし、お知らせの前に会員だった方には変更前の条件を適用します。</p>
+<h3>料金の改定</h3>
+<p>通常料金の改定は30日以上前にメールでお知らせし、法令上必要な手続きのうえ、お知らせから30日以上経過した後の最初の更新日以降に適用します。対象の更新日の前日23時59分（日本時間）までに解約すれば、改定後の料金はかかりません。創設メンバーの継続中の料金は改定の対象外です。</p>
+<h3>質問の取扱い</h3>
+<p>有料会員の方は週刊AIニュースに返信してご質問ください。ご質問は個人を特定できないように編集し、公開ライブや収録動画で紹介することがあります。個人情報や保有銘柄、保有額などは書かないでください。すべてのご質問への回答や個別の返信はお約束できません。 個別の売買に関するご相談はお受けしていません。</p>
+<h3>利用範囲と禁止事項</h3>
+<p>個人プランの資料・動画・ニュースレターは、ご本人の学習にご利用ください。法令で認められる場合や運営者が許諾した範囲を除き、複製・転載・録画・第三者への共有を禁止します。法人の社内利用は個別の契約に従います。</p>
+<p>アカウントの貸与・譲渡・転売、本サービスを利用した特定銘柄の売買の勧誘や有料の投資助言の勧誘を禁止します。</p>
+<h3>会員資格の停止</h3>
+<p>禁止事項に該当すると合理的に判断できる場合は、必要な範囲で利用を停止することがあります。停止した場合は速やかに理由をメールでお知らせします。事実関係の確認は<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>までご連絡ください。未提供分の取扱いは、停止の理由と法令に従い判断します。</p>
+<h3>規約の変更</h3>
+<p>法令に従い、変更内容と適用日を30日前までにメールでお知らせします。会員に不利益な変更は、お知らせから30日以上経過した後の最初の更新日以降に適用します。個別の同意が必要な変更は、事前に同意を得ます。解約期限までに手続きを済ませた場合、変更後の条件は適用されません。</p>
+</div>
+
+<h2 id="privacy">プライバシーポリシー</h2>
+<div class="card">
+<h3>個人情報の取扱いとお問い合わせ</h3>
+<p>FRONTIER LABの運営者は柏原迅です。所在地・電話番号は、<a href="#tokusho">特定商取引法に基づく表記</a>の窓口にご請求いただけます。</p>
+<h3>取得する情報と利用目的</h3>
+<ul>
+<li>氏名・ニックネーム、メールアドレス、会員識別子、ログイン情報、プラン、契約や決済の状況を、本人確認、サービスの提供、請求・更新・解約の管理、不正利用の防止に使います。</li>
+<li>登録メールアドレスは、登録確認やログインの案内、契約上必要な連絡、ご登録内容に応じた週刊AIニュースの配信にも使います。</li>
+<li>保存・いいねの対象、追加・解除の記録は、一覧の表示や端末間の同期に使います。任意のアンケートと流入元の情報は、利用状況の集計とサービス改善に使います。</li>
+<li>法人名・担当者名・利用人数、ご相談内容や質問は、見積りや回答、ご相談への対応に使います。ご質問は個人を特定できないように編集し、公開ライブや収録動画で紹介することがあります。個人情報や保有銘柄、保有額などは書かないでください。すべてのご質問への回答や個別の返信はお約束できません。</li>
+</ul>
+<h3>端末に保存される情報</h3>
+<p>ログイン前の保存・いいねは、このブラウザ内に限って記録され、ログイン時に削除されます。会員の保存・いいねは、同期機能の利用時に会員識別子と関連付けて管理します。ログアウトするとこの端末では会員の保存・いいねが表示されなくなりますが、サーバー上のご自身の記録は残ります。</p>
+<p>ブラウザにログイン状態を保つ情報を記録します。申込内容は確認・修正のため、タブ内で一時的に保持します。共用端末ではご利用後にログアウトし、開いているすべてのタブを閉じてください。ブラウザの自動入力の設定にもご注意ください。</p>
+<h3>外部サービスとデータの送信</h3>
+<ul>
+<li>決済・契約管理にはStripeを利用します。カード情報はStripeが取り扱い、当サイトには保存しません。</li>
+<li>サイトの配信と新着動画の情報取得にはGitHubのサービス、会員管理・ログイン・保存情報の同期・メールの送受信にはGoogleのサービス（Apps Script、スプレッドシート、Gmailなど）を使います。これらは配信や処理に必要な情報を取り扱います。</li>
+<li>メルマガの配信にKitを利用する場合、配信と購読管理に必要なメールアドレスや配信状況を取り扱います。</li>
+<li>動画の配信にMuxやYouTubeを利用する際、接続元のIPアドレスやブラウザ情報などが各サービスの提供事業者に送られることがあります。</li>
+<li>Google アナリティクスを利用し、ページの閲覧や申込みに関するボタンの操作、流入経路を集計します。Cookie等の識別子、端末・ブラウザ情報、閲覧や操作に関する情報がGoogleに送信されることがあります。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのデータ利用について</a>もご覧ください。Cookieの利用はブラウザの設定で制限できます。</li>
+</ul>
+<p>取扱いを委託する場合は必要な範囲に限り、委託先を適切に監督します。法令で認められる場合を除き、ご本人の同意なく個人データを第三者に提供しません。国外への提供に際しては、法令に応じて必要な情報提供や同意の取得等を行います。</p>
+<h3>保管・安全管理・開示等のご請求</h3>
+<p>個人データへのアクセスを業務に必要な範囲に制限し、漏えい等を防ぐための安全管理措置を講じます。利用目的の達成や法令上必要な期間を経過して不要となった情報は、遅滞なく削除するよう努めます。</p>
+<p>利用目的の通知、開示、訂正、削除、利用停止、第三者提供の停止、安全管理措置についてのご質問、苦情・ご相談は<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>で受け付けます。ご希望の手続きをお知らせください。ご本人であることを確認のうえ、法令に従って対応します。</p>
+<p>週刊AIニュースの配信停止は、登録メールアドレスから上記窓口にご連絡ください。配信を停止しても、契約上必要な連絡は届きます。有料契約の終了には別途<a href="#cancel">解約手続き</a>が必要です。</p>
+</div>
+
+<h2 id="disclaimer">免責事項</h2>
+<div class="card">
+<h3>企業研究のための情報提供</h3>
+<p>FRONTIER LABは、企業の事業や決算を理解するための資料を提供しています。運営者は金融商品取引業（投資助言・代理業）の登録を受けていません。特定の金融商品の売買を勧めたり、個人の保有状況に応じた売買の相談に回答したり、売買の時期・数量・価格を指示したりすることはありません。</p>
+<h3>数字・見通しと投資判断</h3>
+<p>決算資料や公式発表などをもとに作成していますが、情報の正確性・完全性や将来の結果を保証するものではありません。発表予定や見通しは変更されることがあります。最新の公表資料もご確認のうえ、投資の最終判断はご自身で行ってください。</p>
+<p>運営者の損害賠償責任は、消費者契約法その他の適用法令に従います。</p>
+</div>
 <h2>写真・素材について</h2>
 <div class="card"><p>トップページの写真はNASAが公開している画像（国際宇宙ステーションから見た軌道上の日の出）を使用しています。企業ロゴは各社の商標であり、各社との提携・推奨を意味しません。</p></div>
 <h2>訂正履歴</h2>
 <div class="card"><p>いまのところ訂正はありません。数字の誤りが見つかった場合は、ここに訂正内容と日付を記録します。</p></div>
 <footer><a href="../index.html">トップへ戻る</a> ─ FRONTIER LAB</footer>
 </div>
-<script src="../fl-features.js?v=12" defer></script>
+<script src="../fl-features.js?v=16" defer></script>
 <script src="../join/fl-analytics.js" data-fl-page="legal" defer></script>
 </body></html>

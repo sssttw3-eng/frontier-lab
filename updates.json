@@ -1,5 +1,5 @@
 {
-  "description": "トップのお知らせ欄に出す更新情報。itemsに1件追加すると、日付順に混ざって最新3件に表示されます。今週の論点: {date, type: theme, text(任意), href(任意)}／企業ページの論点更新: {date, type: company, company: 会社名, href: 企業ページのURL}（「〇〇の論点を更新しました」と表示）／その他: {date, kind, text, href}",
+  "description": "トップのお知らせ。最新の論点とYouTubeの動画を1件ずつ表示し、一覧には他の更新も表示します。",
   "items": [
     {
       "date": "2026-12-13",
@@ -10,14 +10,14 @@
     {
       "date": "2026-12-13",
       "type": "theme",
-      "text": "今週の論点を更新しました",
-      "href": "mock-design/themes-archive.html"
+      "text": "4本の論点を公開しました",
+      "href": "mock-design/themes-archive.html#issue-2026-12-13"
     },
     {
       "date": "2026-12-21",
       "type": "theme",
-      "text": "今週の論点を更新しました",
-      "href": "mock-design/themes-archive.html"
+      "text": "4本の論点を公開しました",
+      "href": "mock-design/themes-archive.html#issue-2026-12-21"
     }
   ]
 }

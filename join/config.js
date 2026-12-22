@@ -66,8 +66,94 @@ window.FL_JOIN = {
   let memo=null;
   const token=()=>{try{return localStorage.getItem('fl_member')||''}catch(_){return ''}};
   const guestPrefix='fl-guest-v2:';
-  const oldKeys=['fl-later','fl-likes','fl-follow','fl-survey','fl-read','fl-action-log','fl_free_article','fl_admin_preview'];
-  function clearHistory(){
+  const oldKeys=['fl-thanks','fl-later','fl-likes','fl-follow','fl-survey','fl-read','fl-action-log','fl_free_article','fl_admin_preview'];
+  // Keep the submitted form only until checkout, identity changes or expiry.
+  // The shared scope is random. It contains neither a token nor personal data.
+  const draftKey='fl_apply', scopeKey='fl-apply-scope', maxAge=30*60*1000;
+  const scope=()=>{try{return localStorage.getItem(scopeKey)||'first'}catch(_){return null}};
+  let initialScope=scope(), initialToken=token(), active=true, expiry;
+  const current=()=>active&&initialToken===token()&&initialScope===scope();
+  function discard(){
+    clearTimeout(expiry);
+    try{sessionStorage.removeItem(draftKey)}catch(_){}
+  }
+  function rotate(){
+    discard();
+    try{localStorage.setItem(scopeKey,crypto.randomUUID())}catch(_){
+      try{localStorage.setItem(scopeKey,Date.now()+'-'+Math.random())}catch(_){}
+    }
+    initialScope=scope();
+  }
+  function readDraft(){
+    try{
+      const data=JSON.parse(sessionStorage.getItem(draftKey)||'null');
+      if(!data)return {};
+      const left=data.expires-Date.now();
+      if(current()&&initialScope&&data.scope===initialScope&&data.signedIn===!!token()&&
+          Number.isSafeInteger(data.expires)&&left>0&&left<=maxAge&&typeof data.email==='string'){
+        clearTimeout(expiry);
+        expiry=setTimeout(()=>invalidate(),left);
+        return data;
+      }
+    }catch(_){}
+    discard();return {};
+  }
+  function saveDraft(data){
+    if(!current()||!initialScope)throw Error('invalid_session');
+    sessionStorage.setItem(draftKey,JSON.stringify({...data,scope:initialScope,signedIn:!!token(),expires:Date.now()+maxAge}));
+  }
+  const signup=document.querySelector('form[data-fl-apply],[data-fl-pay],[data-fl-invite]');
+  function blank(){
+    if(!signup)return;
+    document.querySelectorAll('form[data-fl-apply] input,form[data-fl-apply] select,#fl-question-form input,#fl-question-form textarea').forEach(x=>x.value='');
+    document.querySelectorAll('[data-fl-show]').forEach(x=>x.textContent='');
+    document.querySelectorAll('[data-fl-agree]').forEach(x=>x.checked=false);
+    document.querySelectorAll('[data-fl-pay],form[data-fl-apply] button').forEach(x=>x.disabled=true);
+  }
+  function invalidate(){
+    discard();
+    if(!signup||!active)return;
+    active=false;blank();
+    document.documentElement.style.visibility='hidden';
+    location.replace(document.querySelector('[data-fl-invite]')?'mypage.html':'apply.html?cleared=1');
+  }
+  C.signupDraft={get:readDraft,set:saveDraft,discard,current};
+  readDraft();
+  addEventListener('storage',e=>{
+    if(e.key===null||e.key===scopeKey||e.key==='fl_member'){
+      if(e.key===null||!current())invalidate();
+    }
+  });
+  if(signup){
+    addEventListener('fl-session-change',invalidate);
+    addEventListener('pagehide',e=>{
+      active=false;blank();clearTimeout(expiry);
+      if(e.persisted)document.documentElement.style.visibility='hidden';
+    });
+    addEventListener('pageshow',e=>{
+      if(e.persisted){location.reload();return}
+      // Browser history restoration may run after pageshow.
+      if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+        setTimeout(()=>{
+          if(!active)return;
+          const data=readDraft();
+          const form=document.querySelector('form[data-fl-apply]');
+          if(form)for(const key of ['nickname','email','email2','source'])form.elements[key].value=data[key==='email2'?'email':key]||'';
+          document.querySelectorAll('[data-fl-agree]').forEach(x=>x.checked=false);
+          document.querySelectorAll('[data-fl-pay]').forEach(x=>x.disabled=true);
+        },0);
+      }
+    });
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active){if(!current())invalidate();else readDraft()}});
+    document.addEventListener('click',e=>{
+      const link=e.target.closest?.('a[href]');
+      if(!link||e.defaultPrevented||link.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey)return;
+      const url=new URL(link.href);
+      if(url.origin===location.origin&&!/\/(?:apply|confirm|legal)(?:\.html)?$/.test(url.pathname))discard();
+    });
+  }
+  function clearHistory(renew=true){
+    if(renew)rotate();else discard();
     try{
       for(const key of Object.keys(localStorage)){
         if(key.startsWith(guestPrefix)||oldKeys.includes(key))localStorage.removeItem(key);
@@ -77,6 +163,7 @@ window.FL_JOIN = {
   function reset(){
     memo=null;
     window.dispatchEvent(new Event('fl-session-change'));
+    if(signup)return;
     if(!window.FLSaved || document.querySelector('meta[name="fl-theme"],[data-fl-private],.cohead[data-reader]')){
       // Discard any rendered private data, including a completed reader or player.
       if(!window.FLSaved && !document.documentElement.hasAttribute('data-fl-state'))return;
@@ -107,6 +194,7 @@ window.FL_JOIN = {
       if(t!==token())clearHistory();
       memo=null;
       localStorage.setItem('fl_member',t);
+      initialToken=t;
     }
   };
   C.request=function(route,body){
@@ -126,7 +214,7 @@ window.FL_JOIN = {
   addEventListener('storage',e=>{
     if(e.key!==null&&e.key!=='fl_member')return;
     if(e.key==='fl_member'&&e.newValue!==token()&&(e.newValue||token()))return;
-    if(!token())clearHistory();
+    if(!token())clearHistory(false);
     reset();
   });
   addEventListener('pageshow',e=>{

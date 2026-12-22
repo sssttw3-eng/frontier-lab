@@ -11,7 +11,7 @@
   }
   var notice = upcoming ? config.SALES_START_LABEL + 'に受付開始予定です。' : '現在、受付準備中です。';
   document.querySelectorAll('[data-fl-sales]').forEach(function (el) {
-    el.textContent = notice;
+    el.textContent = upcoming && el.closest('.en-start') ? '受付開始予定\n'+config.SALES_START_LABEL : notice;
   });
   document.querySelectorAll('a[data-event="join_cta_click"]').forEach(function (el) {
     el.textContent = '申込条件を確認';
