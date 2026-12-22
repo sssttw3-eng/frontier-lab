@@ -22,22 +22,6 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  function saveList(btn,key,list) {
-    var error=btn.parentNode.querySelector('.fl-storage-error');
-    if(store(key,list)){
-      if(error)error.remove();
-      return true;
-    }
-    if(!error){
-      error=document.createElement('p');
-      error.className='fl-storage-error';
-      error.setAttribute('role','alert');
-      error.style.cssText='flex-basis:100%;font:inherit;font-size:14px;color:#913622;margin:8px 0';
-      btn.parentNode.appendChild(error);
-    }
-    error.textContent='変更を保存できませんでした。ブラウザのサイトデータの設定や空き容量をご確認ください。';
-    return false;
-  }
   function read(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   var path = location.pathname.replace(/\/$/, '/index.html').replace(/(\/[^/.]+)$/, '$1.html');
 
@@ -47,7 +31,7 @@
     { label: '今週の論点', href: 'mock-design/themes-archive.html', key: 'themes' },
     { label: '注目企業', href: 'mock-design/company/index.html', key: 'map' },
     { label: '資料保管庫', href: 'mock-design/archive.html', key: 'archive' },
-    { label: 'My Page', href: 'mock-design/mypage.html', key: 'mypage' }
+    { label: 'MyPage', href: 'mock-design/mypage.html', key: 'mypage' }
   ];
   function pageKey() {
     if (/\/$|index\.html$/.test(path) && path.indexOf('mock-design') === -1) return 'top';
@@ -95,7 +79,7 @@
   // 置き換え方式での現在地ラベル
   function navCurrentLabel(key) {
     if (key === 'top') return 'TOP';
-    if (key === 'mypage') return 'My Page';
+    if (key === 'mypage') return 'MyPage';
     if (key === 'company' || key === 'companies' || key === 'map') return '注目企業';
     if (key === 'themes') return '今週の論点';
     if (key === 'archive') return '資料保管庫';
@@ -112,7 +96,7 @@
     navs.forEach(function (nav) {
       if (replace) {
         // 会員トップの6項目（リンク5＋検索）に静的ナビを置き換える。
-        // 既に同じ並びのページ（トップ・My Page・ガイド等）はDOMを触らない。
+        // 既に同じ並びのページ（トップ・MyPage・ガイド等）はDOMを触らない。
         var labels = $all('a', nav).map(function (a) { return a.textContent.trim(); });
         var std = NAV.map(function (i) { return i.label; });
         var same = labels.length === std.length && labels.every(function (l, i) { return l === std[i]; });
@@ -174,13 +158,24 @@
   function paintLoginStatus() {
     var state = document.documentElement.getAttribute('data-fl-state');
     $all('.fl-login-status').forEach(function (el) {
-      if (state !== 'guest' && state !== 'free' && state !== 'member') {
+      if (state !== 'guest' && state !== 'free' && state !== 'member' && state !== 'error') {
         el.classList.remove('is-visible', 'is-member', 'is-guest');
         el.removeAttribute('data-state');
         el.textContent = '';
         return;
       }
       var guest = state === 'guest';
+      if(state==='error'){
+        if(el.tagName!=='A'){
+          const retry=document.createElement('a');retry.className=el.className;
+          el.replaceWith(retry);el=retry;
+        }
+        el.classList.add('is-visible');el.classList.remove('is-member','is-guest');
+        el.href=navHref({href:'mock-design/mypage.html'});
+        el.dataset.state='error';el.textContent='確認できません';
+        el.setAttribute('aria-label','会員情報を確認できません。MyPageで再試行');
+        return;
+      }
       if (el.tagName !== (guest ? 'A' : 'SPAN')) {
         var neo = document.createElement(guest ? 'a' : 'span');
         neo.className = el.className;
@@ -203,7 +198,7 @@
       }
     });
   }
-  // gate.js を読み込んでいないページ（資料保管庫・今週の論点・My Page・検索・
+  // gate.js を読み込んでいないページ（資料保管庫・今週の論点・MyPage・検索・
   // 活用ガイド等）では data-fl-state が確定せず、バッジが出なかった。
   // 判定専用モード（fl-gate-mode=state：ロック表示はしない）で gate.js を
   // 後から読み込み、全ページでログイン状態を表示できるようにする（2026-12-13）。
@@ -222,7 +217,7 @@
     }
     var loadGate = function () {
       var g = document.createElement('script');
-      g.src = abs('join/gate.js');
+      g.src = abs('join/gate.js?v=12');
       g.onerror = function () {
         document.documentElement.setAttribute('data-fl-state', 'guest');
       };
@@ -231,7 +226,7 @@
     var hasConfig = $all('script[src]').some(function (sc) { return /join\/config\.js(?:[?#]|$)/.test(sc.getAttribute('src') || ''); }) || window.FL_JOIN;
     if (hasConfig) { loadGate(); return; }
     var c = document.createElement('script');
-    c.src = abs('join/config.js');
+    c.src = abs('join/config.js?v=12');
     c.onload = loadGate; c.onerror = loadGate;
     document.head.appendChild(c);
   }
@@ -265,7 +260,7 @@
       { label: '論点', icon: ic('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>'), href: 'mock-design/themes-archive.html', k: 'themes' },
       { label: '注目企業', icon: ic('<path d="M3 21h18"/><path d="M6 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17"/><path d="M14 9h5a1 1 0 0 1 1 1v11"/><path d="M8 7h2M8 11h2M8 15h2"/>'), href: 'mock-design/company/index.html', k: 'map' },
       { label: '保管庫', icon: ic('<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>'), href: 'mock-design/archive.html', k: 'archive' },
-      { label: 'My Page', icon: ic('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'), href: 'mock-design/mypage.html', k: 'mypage' },
+      { label: 'MyPage', icon: ic('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'), href: 'mock-design/mypage.html', k: 'mypage' },
       { label: '検索', icon: ic('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'), href: 'mock-design/search.html', k: 'search' }
     ];
     var nav = document.createElement('nav');
@@ -312,7 +307,7 @@
       { kind: 'ページ', title: '活用ガイド', desc: '論点の読み方と企業情報の探し方', url: 'mock-design/guide.html', keys: 'ガイド 使い方 初回' },
       { kind: 'ページ', title: '注目企業', desc: '注目企業の一覧', url: 'mock-design/company/', keys: '注目企業 企業一覧 6社' },
       { kind: 'ページ', title: '資料保管庫', desc: '領域別の解説動画と関連企業', url: 'mock-design/archive.html', keys: '保管庫 動画 講座 領域解説 YouTube' },
-      { kind: 'ページ', title: 'My Page', desc: 'プラン・深掘り企業・あとで読む', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
+      { kind: 'ページ', title: 'MyPage', desc: '保存した論点と企業・いいね・会員情報', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
       { kind: 'ページ', title: '法務情報', desc: '特商法・利用規約・プライバシー・免責', url: 'mock-design/legal.html', keys: '法務 特商法 規約 免責 解約 返金' }
     ];
     pages.forEach(function (p) {
@@ -501,7 +496,7 @@
     });
   }
 
-  /* ============ 5. 深掘り企業 / あとで読む ============ */
+  /* ============ 5. 企業と論点の保存 ============ */
   // アイコン付きボタンではラベル部分（.fl-btn-label）だけを書き換え、アイコンを消さない
   function setBtnLabel(btn, text) {
     var l = btn.querySelector('.fl-btn-label');
@@ -512,25 +507,36 @@
     btn.setAttribute('aria-pressed',String(has));
     setBtnLabel(btn,has?onLabel:offLabel);
   }
+  function attachMark(btn,kind,id,label,activeLabel){
+    const api=window.FLSaved;
+    let busy=false;
+    function paint(){
+      const s=api && api.snapshot();
+      const on=s && (kind==='like'?s.likes:s.saved).some(item=>item.id===id);
+      const failed=!s||s.state==='error'||s.syncError;
+      btn.disabled=busy || !!(s&&(s.syncing||s.state==='loading'));
+      btn.setAttribute('aria-busy',String(btn.disabled));
+      syncSavedState(btn,!!on,activeLabel,label);
+      const action=failed?'保存情報を確認できません。再試行':on?(label+'を解除'):label;
+      btn.setAttribute('aria-label',action);btn.title=action;
+    }
+    paint();
+    window.addEventListener('fl-saved-change',paint);
+    btn.addEventListener('click',async e=>{
+      e.preventDefault();e.stopPropagation();
+      if(busy)return;
+      if(!api){location.reload();return}
+      const s=api.snapshot();
+      if(s.state==='error'||s.syncError){await api.retry();return}
+      const next=btn.getAttribute('aria-pressed')!=='true';
+      busy=true;paint();
+      try{await api.set(kind,id,next)}finally{busy=false;paint()}
+    });
+  }
   function toggles() {
     $all('[data-fl-later]').forEach(function(btn){
       btn.innerHTML=BOOKMARK+'<span class="fl-btn-label">保存</span>';
-      var id=btn.getAttribute('data-fl-later');
-      function paintSave(){
-        var has=read('fl-later',[]).some(function(x){return x.id===id;});
-        syncSavedState(btn,has,'保存済み','保存');
-      }
-      paintSave();
-      window.addEventListener('pageshow',paintSave);
-      window.addEventListener('storage',paintSave);
-      btn.addEventListener('click',function(){
-        var list=read('fl-later',[]), i=list.findIndex(function(x){return x.id===id;});
-        if(i===-1)list.push({id:id,title:btn.getAttribute('data-fl-title')||document.title,url:btn.getAttribute('data-fl-url')||location.href});
-        else list.splice(i,1);
-        if(!saveList(btn,'fl-later',list))return;
-        paintSave();
-        logAction('save',id,i===-1);
-      });
+      attachMark(btn,'save',btn.dataset.flLater,'保存','保存済み');
     });
     $all('[data-fl-print]').forEach(function (btn) {
       btn.addEventListener('click', function () { window.print(); });
@@ -538,18 +544,6 @@
   }
 
 
-  /* ============ 5.1 論点の「いいね」「保存（あとで読む）」 ============
-     保存は既存の fl-later（My Page「あとで読む」）に、いいねは fl-likes に入れる。
-     どちらも {id,title,url} 形式（id=記事ファイル名、url=My Page基準の相対パス）。
-     現状はこのブラウザの localStorage のみで、管理者側の集計はできない。
-     登録まわり（Cloudflare Worker）稼働後は、logAction の記録をアカウントに
-     紐づけて送り、件数を集計できるようにする（設計メモ参照）。 */
-  function logAction(type, id, on) {
-    var log = read('fl-action-log', []);
-    log.push({ type: type, id: id, on: !!on, ts: Date.now() });
-    if (log.length > 500) log = log.slice(log.length - 500);
-    store('fl-action-log', log);
-  }
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9C1.3 7.9 3.4 4.5 6.8 4.5c2 0 3.9 1.1 5.2 2.9 1.3-1.8 3.2-2.9 5.2-2.9 3.4 0 5.5 3.4 4.1 7-1.8 4.4-9.3 9-9.3 9z"/></svg>';
   var BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9a1 1 0 0 1 1 1v14.5l-5.5-4-5.5 4V5a1 1 0 0 1 1-1z"/></svg>';
   function themeActionBar(item) {
@@ -561,32 +555,7 @@
       b.className = 'fl-theme-btn fl-' + kind + '-btn';
       b.setAttribute('data-fl-theme-' + kind, item.id);
       b.innerHTML = '<span class="fl-ic" aria-hidden="true">' + icon + '</span><span class="fl-btn-label">' + label + '</span>';
-      function paint() {
-        var list = read(kind === 'like' ? 'fl-likes' : 'fl-later', []);
-        var has = list.some(function (x) { return x.id === item.id; });
-        b.classList.toggle('on', has);
-        b.setAttribute('aria-pressed', has ? 'true' : 'false');
-        setBtnLabel(b, has ? onLabel : label);
-      }
-      b.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        var key = kind === 'like' ? 'fl-likes' : 'fl-later';
-        var l = read(key, []);
-        var i = -1;
-        l.forEach(function (x, n) { if (x.id === item.id) i = n; });
-        if (i === -1) l.push({ id: item.id, title: item.title, url: item.url, ts: Date.now() });
-        else l.splice(i, 1);
-        if(!saveList(b,key,l))return;
-        logAction(kind === 'like' ? 'like' : 'save', item.id, i === -1);
-        $all('[data-fl-theme-' + kind + '="' + item.id + '"]').forEach(function (other) {
-          other.classList.toggle('on', i === -1);
-          other.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
-          setBtnLabel(other, i === -1 ? onLabel : label);
-        });
-      });
-      paint();
-      window.addEventListener('pageshow',paint);
-      window.addEventListener('storage',paint);
+      attachMark(b,kind,item.id,label,onLabel);
       return b;
     }
     bar.appendChild(makeBtn('like', HEART, 'いいね', 'いいね済み'));

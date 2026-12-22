@@ -1,512 +1,112 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Page ─ FRONTIER LAB</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L96 50 L50 96 L4 50 Z' fill='none' stroke='%230a4d8c' stroke-width='8'/%3E%3Cpath d='M50 30 L68 50 L50 70 L32 50 Z' fill='%23d4a24a'/%3E%3C/svg%3E">
-<meta name="description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、解約の手続きができます。">
-<meta name="robots" content="noindex,nofollow">
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="fl-gate-mode" content="state">
+<meta name="description" content="FRONTIER LABで保存した論点や企業、いいねした論点を見返せます。">
+<title>MyPage ─ FRONTIER LAB</title>
 <link rel="canonical" href="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
-<meta property="og:site_name" content="FRONTIER LAB">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:type" content="website">
-<meta property="og:title" content="My Page ─ FRONTIER LAB">
-<meta property="og:description" content="FRONTIER LABのMy Page。契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、解約の手続きができます。">
-<meta property="og:url" content="https://sssttw3-eng.github.io/frontier-lab/mock-design/mypage.html">
-<meta property="og:image" content="https://sssttw3-eng.github.io/frontier-lab/assets/ogp.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../fl-features.css?v=10">
-<style>
-:root{--ink:#17242f;--sub:#5a7185;--faint:#8ba3b8;--line:#dfe8ef;--blue:#0a4d8c;--blue2:#2f7fc4;--sky:#e8f3fb;--gold:#d4a24a;--navy:#0d2236;--paper:#f7fafc;--r:14px;--shadow:0 10px 30px rgba(13,34,54,.08)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}
-.wrap{max-width:820px;margin:0 auto;padding:0 28px}
-header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.top .in{display:flex;align-items:center;gap:12px;padding:14px 28px;max-width:1240px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:16px;color:var(--ink);text-decoration:none}
-.brand .mk{width:24px;height:24px;color:var(--blue)} .brand .mk svg{width:100%;height:100%;display:block}
-header.top nav{margin-left:auto;display:flex;gap:24px;font-size:13px;color:var(--sub);font-weight:700}
-header.top nav a{color:var(--sub);text-decoration:none}
-h1{font-family:'Shippori Mincho',serif;font-size:30px;font-weight:700;color:var(--navy);margin:44px 0 8px}
-.intro{font-size:14.5px;color:var(--sub);line-height:1.95}
-h2.sec{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:700;color:var(--navy);margin:44px 0 0}
-.card{border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:14px;background:var(--paper)}
-.card .fl-facts th{background:#fff}
-@media(min-width:840px){.fl-facts.plan th{width:86px}.fl-facts.plan td.nw{white-space:nowrap}}
-.card p{font-size:14px;line-height:1.95;color:#33506b}
-.card p+p{margin-top:8px}
-.card .big{font-family:'Inter',sans-serif;font-size:26px;font-weight:800;color:var(--navy)}
-.card .big small{font-size:13px;color:var(--sub);font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700}
-ul.mplist{list-style:none;margin-top:6px}
-ul.mplist li{padding:7px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
-ul.mplist li:last-child{border-bottom:none}
-ul.mplist a{font-weight:900;text-decoration:none}
-ul.mplist .sub{font-size:12.5px;color:var(--sub)}
-.invlist{margin-top:6px}
-.invlist .irow{display:flex;align-items:center;gap:12px;padding:13px 0 14px;border-top:1px solid var(--line)}
-.invlist .irow:last-child{padding-bottom:2px}
-.invlist .ic{width:36px;height:36px;border-radius:11px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
-.invlist .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.invlist .imain{flex:1;min-width:0;display:flex;align-items:center}
-.invlist .name{font-weight:800;font-size:14.5px;line-height:1.45}
-.invlist .name a{color:var(--navy);text-decoration:none}
-.invlist .name a:hover{text-decoration:underline}
-.invlist .note{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:3px}
-ul.mplist li{display:flex;align-items:baseline;gap:10px}
-ul.mplist li .grow{flex:1;min-width:0}
-.mpdel{flex:none;font:inherit;font-size:12px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer;line-height:1.6}
-.mpdel:hover{color:#b3261e;border-color:#e3b7b3}
-.mpadd{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
-.mpadd-label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
-.mpadd input[type=text],.mpadd select{width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.mpresults button{display:flex;width:100%;text-align:left;gap:8px;align-items:baseline;font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:6px;cursor:pointer;color:var(--ink)}
-.mpresults button:hover{border-color:var(--blue2)}
-.mpresults button .nm{font-weight:800;color:var(--navy)}
-.mpresults button .sub{font-size:12.5px;color:var(--sub)}
-.mpresults .none{font-size:12.5px;color:var(--sub);margin-top:8px}
-.mptheme{display:flex;gap:8px}
-.mptheme select{flex:1;min-width:0}
-.mpbtn{flex:none;font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--blue);border:none;border-radius:10px;padding:9px 18px;cursor:pointer}
-footer.site{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:56px}
-footer.site .in{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--sub)}
-footer.site .mk{width:18px;height:18px;color:var(--blue)} footer.site .mk svg{width:100%;height:100%;display:block}
-@media(min-width:621px){
-header.top .in{padding:10px 28px}
-.brand{font-size:15px}
-h1{font-size:25px;margin:32px 0 6px}
-.intro{font-size:13.5px;line-height:1.85}
-h2.sec{font-size:18.5px;margin:32px 0 0}
-.card{padding:16px 20px;margin-top:10px}
-.card p{font-size:13.5px;line-height:1.85}
-.card .big{font-size:22px}
-.card .big small{font-size:12px}
-.fl-facts{font-size:13px}
-.fl-facts th,.fl-facts td{padding:8px 12px}
-ul.mplist li{padding:6px 2px;font-size:13.5px;line-height:1.55}
-ul.mplist .sub{font-size:12px}
-.invlist .irow{gap:10px;padding:10px 0 11px}
-.invlist .ic{width:32px;height:32px;border-radius:10px}
-.invlist .ic svg{width:18px;height:18px}
-.invlist .name{font-size:13.5px}
-.invlist .note{font-size:12px;margin-top:2px}
-.mpdel{font-size:11.5px;padding:2px 10px}
-.mpadd{margin-top:12px;padding-top:10px}
-.mpadd-label{font-size:12px}
-.mpadd input[type=text],.mpadd select{font-size:13.5px;padding:7px 10px}
-.mpresults button{font-size:13.5px;padding:7px 10px}
-.mpresults button .sub{font-size:12px}
-.mpresults .none{font-size:12px}
-.mpbtn{font-size:12.5px;padding:7px 14px}
-footer.site{padding:18px 0 28px;margin-top:40px}
-footer.site .in{font-size:12px}}
-@media(max-width:620px){header.top nav{display:none}
-body{line-height:1.7}
-.wrap{padding:0 16px}
-header.top .in{padding:10px 16px}
-.brand{font-size:14px;gap:8px}
-.brand .mk{width:20px;height:20px}
-h1{font-size:23px;margin:26px 0 6px}
-.intro{font-size:12.5px;line-height:1.75}
-h2.sec{font-size:17px;margin:26px 0 0}
-.card{padding:14px 16px;margin-top:10px;border-radius:12px}
-.card p{font-size:12.5px;line-height:1.75}
-.card p+p{margin-top:6px}
-.card .big{font-size:21px}
-.card .big small{font-size:11.5px}
-.fl-facts{font-size:12.5px;margin-top:8px}
-.fl-facts th,.fl-facts td{padding:7px 10px;line-height:1.7}
-.fl-facts th{padding-bottom:1px}
-.fl-facts td{padding-top:1px}
-ul.mplist{margin-top:4px}
-ul.mplist li{padding:5px 2px;font-size:13px;line-height:1.5;gap:8px}
-ul.mplist .sub{font-size:11.5px}
-.fl-empty{padding:11px 12px;font-size:12.5px;line-height:1.6;margin-top:9px;border-radius:12px}
-.mpdel{font-size:11px;padding:2px 10px}
-.mpadd{margin-top:12px;padding-top:10px}
-.mpadd-label{font-size:11.5px;margin-bottom:4px}
-.mpadd input[type=text],.mpadd select{font-size:13px;padding:7px 10px;border-radius:8px}
-.mpresults button{font-size:13px;padding:7px 10px;margin-top:5px;border-radius:8px}
-.mpresults button .sub{font-size:11.5px}
-.mpresults .none{font-size:11.5px;margin-top:6px}
-.mpbtn{font-size:12px;padding:7px 14px;border-radius:8px}
-footer.site{padding:16px 0 26px;margin-top:36px}
-footer.site .in{font-size:11.5px;gap:8px}
-footer.site .mk{width:15px;height:15px}
-.card.mpcontents{padding:14px 16px}
-.invlist .irow{gap:10px;padding:9px 0 10px}
-.invlist .ic{width:30px;height:30px;border-radius:9px}
-.invlist .ic svg{width:17px;height:17px}
-.invlist .name{font-size:13px;line-height:1.6}
-.invlist .note{font-size:11.5px;line-height:1.6;margin-top:1px}}
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fl-features.css">
+<link rel="stylesheet" href="../join/gate.css">
+<link rel="stylesheet" href="../design.css">
+<link rel="stylesheet" href="mypage.css?v=12">
+<script src="../join/config.js?v=12"></script>
+<script src="../join/saved-index.js?v=12" defer></script>
+<script src="../join/saved.js?v=12" defer></script>
+<script src="../join/gate.js?v=12" defer></script>
+<script src="../join/flow.js?v=12" defer></script>
+<script src="../fl-features.js?v=12" defer></script>
+<script src="mypage.js?v=12" defer></script>
+</head>
+<body>
+<svg class="mp-icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mp-save" viewBox="0 0 24 24"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.5L5 21V4.5A1.5 1.5 0 0 1 6.5 3Z"/></symbol>
+  <symbol id="mp-like" viewBox="0 0 24 24"><path d="M12 21S2 14.5 2 8.6C2 3 9 1.8 12 6c3-4.2 10-3 10 2.6C22 14.5 12 21 12 21Z"/></symbol>
+  <symbol id="mp-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="mp-close-icon" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="mp-exit" viewBox="0 0 24 24"><path d="M11 3H4v18h7m-1-9h11m-4-4 4 4-4 4"/></symbol>
+</svg>
+<header class="top"><div class="in">
+  <a class="brand" href="../index.html"><svg class="mk" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg>FRONTIER LAB</a>
+  <nav aria-label="メイン"><a href="../index.html">TOP</a><a href="themes-archive.html">今週の論点</a><a href="company/index.html">注目企業</a><a href="archive.html">資料保管庫</a><a href="mypage.html">MyPage</a></nav>
+</div></header>
 
-/* 深掘り企業・あとで読む：小さめ表示 */
-h2.sec.mplist-sec{font-size:16px;margin:24px 0 0}
-.card.mplist-card{padding:12px 16px;margin-top:8px;border-radius:12px}
-.card.mplist-card p{font-size:12.5px;line-height:1.65}
-.card.mplist-card ul.mplist{margin-top:4px}
-.card.mplist-card ul.mplist li{padding:4px 2px;font-size:12.5px;line-height:1.5;gap:8px}
-.card.mplist-card ul.mplist .sub{font-size:11.5px}
-.card.mplist-card .mpdel{font-size:11px;padding:1px 9px}
-.card.mplist-card .mpadd{margin-top:10px;padding-top:9px}
-.card.mplist-card .mpadd-label{font-size:11.5px;margin-bottom:4px}
-.card.mplist-card .mpadd input[type=text],.card.mplist-card .mpadd select{font-size:12.5px;padding:6px 10px;border-radius:8px}
-.card.mplist-card .mpresults button{font-size:12.5px;padding:6px 10px;margin-top:5px;border-radius:8px}
-.card.mplist-card .mpresults button .sub{font-size:11.5px}
-.card.mplist-card .mpresults .none{font-size:11.5px;margin-top:6px}
-.card.mplist-card .mpbtn{font-size:12px;padding:6px 13px;border-radius:8px}
-.card.mplist-card .fl-empty{padding:9px 11px;font-size:12px;line-height:1.6;margin-top:7px}
-@media(max-width:620px){
-h2.sec.mplist-sec{font-size:15px;margin:20px 0 0}
-.card.mplist-card{padding:10px 12px;margin-top:7px;border-radius:10px}
-.card.mplist-card p{font-size:12px;line-height:1.6}
-.card.mplist-card ul.mplist li{padding:3px 2px;font-size:12px;line-height:1.45;gap:7px}
-.card.mplist-card ul.mplist .sub{font-size:11px}
-.card.mplist-card .mpdel{font-size:10.5px;padding:1px 8px}
-.card.mplist-card .mpadd{margin-top:9px;padding-top:8px}
-.card.mplist-card .mpadd-label{font-size:11px;margin-bottom:3px}
-.card.mplist-card .mpadd input[type=text],.card.mplist-card .mpadd select{font-size:12px;padding:6px 9px}
-.card.mplist-card .mpresults button{font-size:12px;padding:6px 9px}
-.card.mplist-card .mpbtn{font-size:11.5px;padding:6px 11px}
-.card.mplist-card .fl-empty{padding:8px 10px;font-size:11.5px;margin-top:6px}}
+<main class="mp">
+  <div class="mp-heading">
+    <h1 lang="en">MyPage</h1>
+    <button type="button" id="mp-account" aria-haspopup="dialog" aria-controls="mp-sheet"><svg class="mp-icon" aria-hidden="true"><use href="#mp-user"/></svg>会員情報</button>
+  </div>
+  <noscript>保存した項目や会員情報を表示するには、JavaScriptを有効にしてください。</noscript>
+  <div id="mp-warning" hidden>
+    <p role="alert" id="mp-warning-text"></p>
+    <button type="button" id="mp-retry">もう一度試す</button>
+  </div>
+  <div id="mp-library">
+    <div class="mp-tabs" role="tablist" aria-label="マイページ">
+      <button type="button" role="tab" id="mp-save-tab" aria-selected="true" aria-controls="mp-panel">
+        <svg class="mp-icon" aria-hidden="true"><use href="#mp-save"/></svg>保存<span id="mp-saved-count" class="mp-count"></span>
+      </button>
+      <button type="button" role="tab" id="mp-like-tab" aria-selected="false" aria-controls="mp-panel" tabindex="-1">
+        <svg class="mp-icon" aria-hidden="true"><use href="#mp-like"/></svg>いいね<span id="mp-liked-count" class="mp-count"></span>
+      </button>
+    </div>
+    <section id="mp-panel" role="tabpanel" aria-labelledby="mp-save-tab">
+      <div id="mp-filters" role="group" aria-label="保存した項目の絞り込み">
+        <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" data-filter="theme" aria-pressed="false">論点</button>
+        <button type="button" data-filter="company" aria-pressed="false">企業</button>
+      </div>
+      <p id="mp-progress" role="status">読み込んでいます…</p>
+      <ul id="mp-list" aria-label="保存した項目"></ul>
+      <div id="mp-empty" hidden>
+        <svg class="mp-icon" aria-hidden="true"><use href="#mp-save"/></svg>
+        <h2></h2>
+        <p></p>
+        <a class="mp-link" href="themes-archive.html">今週の論点を見る</a>
+      </div>
+      <p id="mp-local" hidden>ログイン前の保存といいねはこのブラウザにのみ残り、ログインすると削除されます。</p>
+    </section>
+  </div>
+</main>
 
-/* My Page: 契約まわりは会員判定が付いたときだけ表示（未ログインで「契約中」に見せない） */
-html:not([data-fl-state="member"]) .mp-member-only{display:none!important}
-html[data-fl-state="free"] .mp-guest-only,html[data-fl-state="member"] .mp-guest-only{display:none!important}
-.mp-guest-card p{margin:0 0 8px}
-.mp-guest-card p:last-child{margin-bottom:0}
-
-/* My Page redesign 2026-12-13: unified, compact, refined */
-body{background:#f7fafc}
-.wrap{max-width:960px;padding:0 24px}
-.mp-head{padding:34px 0 4px}
-.mp-eyebrow{font-size:11px;font-weight:900;letter-spacing:.22em;color:#0067b9}
-h1{margin:6px 0 6px;font-size:28px;letter-spacing:.02em}
-.intro{font-size:13px;line-height:1.8;max-width:680px}
-h2.sec{font-size:17px;margin:30px 0 0;display:flex;align-items:baseline;gap:10px}
-h2.sec::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px)}
-.card{background:#fff;border:1px solid #e3ebf2;border-radius:12px;padding:16px 18px;margin-top:10px;box-shadow:0 1px 2px rgba(13,34,54,.03)}
-.card p{font-size:13px;line-height:1.8}
-.mp-guest-card{border-color:#cfe0ee;background:#f2f8fc}
-.invlist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.invlist .irow{padding:9px 0;border-top:1px solid #edf2f6}
-.invlist .irow:nth-child(-n+2){border-top:none}
-.invlist .ic{width:30px;height:30px;border-radius:9px;background:#eef5fa}
-.invlist .ic svg{width:17px;height:17px}
-.invlist .name{font-size:13.5px}
-.invlist .name a{display:flex;align-items:center;gap:6px}
-.invlist .name a::after{content:"›";color:#9db4c6;font-weight:700}
-.mp-plan{display:grid;grid-template-columns:264px 1fr;gap:0;padding:0;overflow:hidden}
-.mp-plan-main{background:var(--navy);color:#fff;padding:18px 20px}
-.mp-plan-main .plan-name{font-size:12px;font-weight:900;letter-spacing:.12em;color:#bcd6ea}
-.mp-plan-main .big{color:#fff;font-size:23px;margin-top:8px;line-height:1.3;white-space:nowrap}
-.mp-plan-main .big small{color:#bcd6ea;white-space:nowrap}
-.mp-plan-main .plan-state{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:#d9ecfa;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px}
-.mp-plan-detail{padding:14px 18px}
-.mp-plan-detail .fl-facts{margin:0}
-.mp-plan-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:0;padding:14px 18px;margin-top:14px}
-.mp-plan-top .lbl{font-size:11px;font-weight:900;letter-spacing:.14em;color:#bcd6ea}
-.mp-plan-top .val{font-size:20px;font-weight:900;line-height:1.3}
-.mp-plan-top .sub{font-size:12px;color:#d9ecfa}
-.mp-note{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--sub);line-height:1.75}
-.mp-two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.mp-two>*{min-width:0}.mp-two input[type=text],.mp-two select{width:100%;box-sizing:border-box;min-width:0}
-.mp-two h2.sec{margin-top:30px}
-.fl-like-go{display:inline-block;margin-top:7px;text-decoration:none}
-h2.sec.mplist-sec{font-size:17px}
-.card.mplist-card{padding:14px 16px}
-.fl-facts th{color:var(--sub);font-weight:800}
-footer.site{margin-top:44px;background:#fff}
-.mp-sec-ic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:#eef5fa;color:#0067b9;flex:none;transform:translateY(3px)}
-.mp-sec-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:720px){.mp-sec-ic{width:26px;height:26px;border-radius:8px}.mp-sec-ic svg{width:15px;height:15px}}
-@media(max-width:720px){
-.wrap{padding:0 16px}.mp-head{padding-top:24px}h1{font-size:23px}
-.invlist{grid-template-columns:1fr}.invlist .irow:nth-child(2){border-top:1px solid #edf2f6}
-.mp-plan{grid-template-columns:1fr}.mp-plan-main{padding:14px 16px}.mp-plan-main .big{font-size:21px;margin-top:4px}
-.mp-two{grid-template-columns:1fr;gap:0}
-h2.sec{font-size:16px;margin-top:24px}.card{padding:13px 14px}
-}
-</style><meta name="fl-gate-mode" content="state"><link rel="stylesheet" href="../join/gate.css"><script src="../join/gate.js" defer></script><style>html:not([data-fl-state="free"]) .mp-free-only{display:none}</style></head><body>
-<header class="top"><div class="in"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><nav><a href="../index.html#themes">今週の論点</a><a href="company/index.html#calendar">決算カレンダー</a><a href="company/index.html">注目企業</a><a href="mypage.html">My Page</a></nav></div></header>
-<div class="wrap">
-<div class="mp-head"><div class="mp-eyebrow">MY PAGE</div><h1>My Page</h1>
-<p class="intro mp-member-only">契約中のプランと支払い履歴の確認、深掘り企業・あとで読むの一覧、解約の手続きができます。</p>
-<p class="intro mp-guest-only">深掘り企業・あとで読むの一覧を確認できます。プランや支払い履歴は、ログイン後に表示されます。</p>
-</div>
-<div class="mp-plan-top mp-member-only" id="fl-plan-top" aria-live="polite"><span class="lbl">あなたのプラン</span><span class="val" id="fl-plan-top-val">プラン確認中</span><span class="sub" id="fl-plan-top-sub">創設メンバー（累計10名まで）月額2,980円／11人目以降の月額のどちらかです</span></div>
-<div class="card mp-free-only">無料会員としてログイン中です。<a href="themes-archive.html">論点1を読む</a> ／ <a href="join.html">有料会員のご案内</a></div>
-<div class="card mp-guest-card mp-guest-only">
-<p><b style="color:var(--navy)">未ログインです</b></p>
-<p>この端末では、契約中のプランは確認できません。会員の方で表示されない場合は、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へご連絡ください。</p>
-<p>まだ参加していない方は、<a href="join.html">参加ページ</a>をご覧ください。<a href="free.html">無料登録（論点1まで無料）</a>もできます。</p><p>会員の方は<a href="free.html#login">ログイン用リンクを受け取る</a>から入ってください。</p>
+<div id="mp-toast" hidden>
+  <span role="status" id="mp-message"></span>
+  <button type="button" id="mp-undo" hidden>元に戻す</button>
 </div>
 
-<h2 class="sec">会員コンテンツ</h2>
-<div class="card mpcontents">
-<div class="invlist">
-<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><div class="imain"><div class="name"><a href="themes-archive.html">今週の論点</a></div></div></div>
-<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div class="imain"><div class="name"><a href="company/index.html">注目企業データベース115社</a></div></div></div>
-<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="imain"><div class="name"><a href="company/index.html#calendar">決算カレンダー</a></div></div></div>
-<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></div><div class="imain"><div class="name"><a href="archive.html">領域解説動画</a></div></div></div>
-<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9"/><path d="M10 13h4"/></svg></div><div class="imain"><div class="name"><a href="archive.html">資料保管庫</a></div></div></div>
-<div class="irow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21v-3h4v-4h4v-4h4V6h4"/></svg></div><div class="imain"><div class="name"><a href="guide.html">活用ガイド</a></div></div></div>
-</div>
-</div>
-
-<h2 class="sec mp-member-only">プランと支払い</h2>
-<div class="card mp-plan mp-member-only">
-<div class="mp-plan-main"><div class="plan-name" id="fl-plan-name">個人プラン</div><p class="big" id="fl-plan-amount">プラン確認中</p><span class="plan-state">契約中</span></div>
-<div class="mp-plan-detail">
-<table class="fl-facts plan">
-<tr><th>料金</th><td>創設メンバー（累計10名まで）は月額2,980円（税込）で、継続中は据え置きです。解約された方がいても、11人目以降の方が繰り上がることはありません。11人目以降は月額4,980円（税込）です。初回請求は入会日です。次回請求日は契約の管理ページで確認できます。</td></tr>
-<tr><th>管理</th><td><span data-fl-portal-live><a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で、次回更新日とカード情報を確認できます。</span><span data-fl-portal-preparing>契約の管理ページは準備中です。次回更新日やカード情報の確認は、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へご連絡ください。</span></td></tr>
-</table>
-<p class="mp-note"><span data-fl-portal-live>支払い履歴は<a data-fl-portal href="#">契約の管理ページ（Stripe）</a>で確認できます。</span><span data-fl-portal-preparing>支払い履歴の表示は準備中です。</span>請求について分からないことがあれば、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へご連絡ください。</p>
-</div>
-</div>
-
-<div class="mp-two"><div><h2 class="sec mplist-sec"><span class="mp-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>深掘り企業</h2>
-<div class="card mplist-card">
-<ul class="mplist" id="fl-follow-list"></ul>
-<p id="fl-follow-empty" class="fl-empty" style="display:none"><b>まだ深掘り企業がありません。</b><br><a href="company/index.html">企業一覧</a>から、気になる会社を1社選んでください。</p>
-<div class="mpadd">
-<label class="mpadd-label" for="fl-follow-q">企業名で探して追加</label>
-<input type="text" id="fl-follow-q" placeholder="例：NVIDIA、半導体" autocomplete="off">
-<div class="mpresults" id="fl-follow-results"></div>
-</div>
-</div>
-
-</div><div><h2 class="sec mplist-sec"><span class="mp-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span>あとで読む</h2>
-<div class="card mplist-card">
-<ul class="mplist" id="fl-later-list"></ul>
-<p id="fl-later-empty" class="fl-empty" style="display:none"><b>あとで読むはまだ空です。</b><br>気になる論点や見解で「あとで読む」を押すと、ここに残ります。</p>
-<div class="mpadd">
-<label class="mpadd-label" for="fl-later-theme">今週の論点から追加</label>
-<div class="mptheme"><select id="fl-later-theme"></select><button type="button" class="mpbtn" id="fl-later-theme-add">追加</button></div>
-</div>
-</div>
-
-</div><div><h2 class="sec mplist-sec"><span class="mp-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9C1.3 7.9 3.4 4.5 6.8 4.5c2 0 3.9 1.1 5.2 2.9 1.3-1.8 3.2-2.9 5.2-2.9 3.4 0 5.5 3.4 4.1 7-1.8 4.4-9.3 9-9.3 9z"/></svg></span>いいねしたもの</h2>
-<div class="card mplist-card">
-<ul class="mplist" id="fl-like-list"></ul>
-<p id="fl-like-empty" class="fl-empty" style="display:none"><b>いいねしたものはまだありません。</b><br>気になる論点で「いいね」を押すと、ここに残ります。<br><a class="mpbtn fl-like-go" href="themes-archive.html">今週の論点を見る</a></p>
-</div></div></div>
-<h2 class="sec">初回アンケートの結果</h2>
-<div class="card">
-<p id="fl-survey-result">まだアンケートに回答していません。申込み完了ページで、興味のある分野を3つまで選べます。</p>
-<p class="note">アンケートは申込みの完了後に表示されます（回答はこの端末に保存されます）。</p>
-</div>
-
-<h2 class="sec mp-member-only">解約</h2>
-<div class="card mp-member-only">
-<table class="fl-facts">
-<tr><th>解約</th><td>次回更新日の前日23:59（日本時間）までに手続きできます。<span data-fl-portal-live><a data-fl-portal href="#">契約の管理ページ（Stripe）</a>から手続きできます。申込みのメールアドレスがあれば、どの端末からでもログインできます。</span><span data-fl-portal-preparing>契約の管理ページは準備中です。解約は、申込みのメールアドレスを添えて <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> へのメールで受け付けます。</span>解約後も支払い済みの期間の終わりまで使えます。</td></tr>
-<tr><th>返金</th><td>支払い済みの料金は返金しません（日割りの返金もありません）。</td></tr>
-<tr><th>休会</th><td>休会の仕組みはありません。</td></tr>
-<tr><th>再入会</th><td>いつでもできます。料金は再入会した時点のものです。</td></tr>
-</table>
-<p style="margin-top:12px">詳しくは<a href="legal.html">法務情報</a>をご覧ください。</p>
-</div>
-</div>
-<footer class="site"><div class="wrap"><div class="in"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</div></div></footer>
-<script src="../join/config.js"></script><script src="../join/flow.js" defer></script>
-<script>
-(function(){
-  var api=(window.FL_JOIN&&window.FL_JOIN.WORKER_URL)||'';
-  document.querySelectorAll('[data-fl-portal-live]').forEach(function(el){el.style.display=api?'':'none';});
-  document.querySelectorAll('[data-fl-portal-preparing]').forEach(function(el){el.style.display=api?'none':'';});
-  var adminShown=false;
-  // プラン表示：金額は会員判定(/me)が返す実際のプランからだけ出す。分からなければ「プラン確認中」のまま（推測で2,980円等にしない）
-  function showPlan(d){
-    if(adminShown) return;
-    if(!d||!d.member||d.plan!=='paid') return;
-    var amt=d.plan_amount_yen||d.amount_yen||d.price_yen||d.monthly_amount_yen||d.monthly_amount||null;
-    if(typeof amt==='string') amt=parseInt(amt.replace(/[^0-9]/g,''),10);
-    var name=d.plan_name||d.plan_label||(d.founding_member||d.is_founding?'創設メンバープラン':null);
-    var topVal=document.getElementById('fl-plan-top-val'),topSub=document.getElementById('fl-plan-top-sub');
-    var cardAmt=document.getElementById('fl-plan-amount'),cardName=document.getElementById('fl-plan-name');
-    if(!amt&&!name){
-      if(topVal) topVal.textContent='有料会員';
-      if(topSub) topSub.textContent='料金は契約の管理ページで確認できます。';
-      if(cardAmt) cardAmt.textContent='契約の管理ページで確認';
-      if(cardName) cardName.textContent='個人プラン';
-    }else if(amt&&amt>0){
-      var label='月額'+amt.toLocaleString('ja-JP')+'円プラン';
-      if(topVal) topVal.textContent=label;
-      if(topSub) topSub.textContent=(name?name+'／':'')+'税込';
-      if(cardAmt) cardAmt.innerHTML='月額'+amt.toLocaleString('ja-JP')+'円 <small>（税込）</small>';
-      if(cardName&&name) cardName.textContent=name;
-    }else if(name){
-      if(topVal) topVal.textContent=name;
-      if(cardName) cardName.textContent=name;
-    }
-  }
-  // 管理者プレビュー（gate.jsが data-fl-admin="preview" を出す）では実プランと誤認しない表示にする
-  function showAdminPlan(){
-    if(adminShown) return; adminShown=true;
-    var topVal=document.getElementById('fl-plan-top-val'),topSub=document.getElementById('fl-plan-top-sub');
-    var cardAmt=document.getElementById('fl-plan-amount'),cardName=document.getElementById('fl-plan-name');
-    if(topVal) topVal.textContent='月額2,980円プラン（管理者プレビュー）';
-    if(topSub) topSub.textContent='管理者プレビュー表示です。実際の契約プランではありません。解除は ?fladmin=off を付けたURLで開いてください';
-    if(cardAmt) cardAmt.innerHTML='月額2,980円 <small>（管理者プレビュー）</small>';
-    if(cardName) cardName.textContent='管理者プレビュー';
-  }
-  function checkAdmin(){
-    if(document.documentElement.getAttribute('data-fl-admin')==='preview') showAdminPlan();
-  }
-  checkAdmin();
-  new MutationObserver(checkAdmin).observe(document.documentElement,{attributes:true,attributeFilter:['data-fl-admin']});
-  var tok=null; try{tok=localStorage.getItem('fl_member');}catch(e){}
-  if(api&&tok&&!adminShown){
-    window.FL_JOIN.request('me', {token:tok})
-      .then(showPlan).catch(function(){});
-  }
-})();
-</script>
-<script src="../fl-search-data.js?v=10"></script>
-<script src="../fl-features.js?v=10" defer></script>
-<script>
-(function(){
-  function read(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
-  function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  var D=window.FL_SEARCH||{companies:[],themes:[]};
-  var bySlug={}; D.companies.forEach(function(c){if(c.slug)bySlug[c.slug]=c;});
-  function delBtn(label){var b=document.createElement('button');b.type='button';b.className='mpdel';b.textContent='削除';b.setAttribute('aria-label',label+'を削除');return b;}
-  function matchCompanies(q,exclude){
-    q=String(q||'').trim().toLowerCase(); if(!q) return [];
-    var out=[];
-    D.companies.forEach(function(c){
-      if(!c.slug||exclude[c.slug]) return;
-      var hay=((c.name||'')+' '+(c.sector||'')+' '+(c.ticker||'')+' '+(c.note||'')).toLowerCase();
-      if(hay.indexOf(q)!==-1) out.push(c);
-    });
-    return out.slice(0,8);
-  }
-  function renderResults(box,list,fmt,onPick){
-    box.innerHTML='';
-    list.forEach(function(c){
-      var b=document.createElement('button'); b.type='button'; b.innerHTML=fmt(c);
-      b.addEventListener('click',function(){onPick(c);});
-      box.appendChild(b);
-    });
-  }
-  // 深掘り企業（保存形式は企業ページの「深掘りに追加」と同じ fl-follow = slug の配列）
-  var fl=document.getElementById('fl-follow-list');
-  var flEmpty=document.getElementById('fl-follow-empty');
-  var flQ=document.getElementById('fl-follow-q');
-  var flRes=document.getElementById('fl-follow-results');
-  function renderFollow(){
-    var follow=read('fl-follow',[]);
-    fl.innerHTML='';
-    flEmpty.style.display=follow.length?'none':'block';
-    follow.forEach(function(slug){
-      var c=bySlug[slug];
-      var li=document.createElement('li');
-      var grow=document.createElement('span'); grow.className='grow';
-      if(c){
-        grow.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(c.name)+'</a> <span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+(c.hasView?'':' ─ 準備中')+'</span>';
-      }else{
-        grow.innerHTML='<a href="company/'+esc(slug)+'.html">'+esc(slug)+'</a>';
-      }
-      var db=delBtn(c?c.name:slug);
-      db.addEventListener('click',function(){
-        var l=read('fl-follow',[]); var i=l.indexOf(slug);
-        if(i!==-1){l.splice(i,1); store('fl-follow',l);}
-        renderFollow(); renderFollowResults();
-      });
-      li.appendChild(grow); li.appendChild(db); fl.appendChild(li);
-    });
-  }
-  function renderFollowResults(){
-    var follow=read('fl-follow',[]);
-    var exclude={}; follow.forEach(function(s){exclude[s]=1;});
-    var list=matchCompanies(flQ.value,exclude);
-    renderResults(flRes,list,function(c){
-      return '<span class="nm">'+esc(c.name)+'</span><span class="sub">'+esc(c.sector||'')+(c.ticker?' ・ '+esc(c.ticker):'')+'</span>';
-    },function(c){
-      var l=read('fl-follow',[]);
-      if(l.indexOf(c.slug)===-1){l.push(c.slug); store('fl-follow',l);}
-      flQ.value=''; renderFollow(); renderFollowResults();
-    });
-    if(flQ.value.trim()&&!list.length){flRes.innerHTML='<p class="none">見つかりませんでした（登録済みの企業は候補に出ません）。</p>';}
-  }
-  flQ.addEventListener('input',renderFollowResults);
-  renderFollow();
-  // あとで読む（保存形式は各ページの「あとで読む」と同じ fl-later = {id,title,url} の配列）
-  var ll=document.getElementById('fl-later-list');
-  var llEmpty=document.getElementById('fl-later-empty');
-  var llTheme=document.getElementById('fl-later-theme');
-  function themeEntry(t){
-    var file=String(t.url||'').split('/').pop();
-    return {id:file.replace(/\.html$/,''),title:String(t.title||'').replace(/^THEME\s*\d+\s*/,''),url:file};
-  }
-  function renderLater(){
-    var later=read('fl-later',[]);
-    ll.innerHTML='';
-    llEmpty.style.display=later.length?'none':'block';
-    later.forEach(function(it,idx){
-      var li=document.createElement('li');
-      var grow=document.createElement('span'); grow.className='grow';
-      grow.innerHTML='<a href="'+esc(it.url)+'">'+esc(it.title)+'</a>';
-      var db=delBtn(it.title);
-      db.addEventListener('click',function(){
-        var l=read('fl-later',[]); l.splice(idx,1); store('fl-later',l);
-        renderLater(); renderThemeOptions();
-      });
-      li.appendChild(grow); li.appendChild(db); ll.appendChild(li);
-    });
-  }
-  function renderThemeOptions(){
-    var later=read('fl-later',[]);
-    var saved={}; later.forEach(function(it){saved[it.id]=1;});
-    llTheme.innerHTML='';
-    var any=false;
-    (D.themes||[]).forEach(function(t){
-      var e=themeEntry(t);
-      if(!e.id||saved[e.id]) return;
-      any=true;
-      var o=document.createElement('option'); o.value=e.id; o.textContent=e.title;
-      llTheme.appendChild(o);
-    });
-    if(!any){var o=document.createElement('option'); o.value=''; o.textContent='追加できる論点はありません'; llTheme.appendChild(o);}
-    document.getElementById('fl-later-theme-add').disabled=!any;
-  }
-  document.getElementById('fl-later-theme-add').addEventListener('click',function(){
-    var id=llTheme.value; if(!id) return;
-    var t=null;
-    (D.themes||[]).forEach(function(x){var e=themeEntry(x); if(e.id===id) t=e;});
-    if(!t) return;
-    var l=read('fl-later',[]);
-    if(!l.some(function(x){return x.id===t.id;})){l.push(t); store('fl-later',l);}
-    renderLater(); renderThemeOptions();
-  });
-  renderLater(); renderThemeOptions();
-  // いいねしたもの（fl-likes = {id,title,url} の配列。論点の「いいね」ボタンと共通）
-  var kl=document.getElementById('fl-like-list');
-  var klEmpty=document.getElementById('fl-like-empty');
-  function renderLikes(){
-    var likes=read('fl-likes',[]);
-    kl.innerHTML='';
-    klEmpty.style.display=likes.length?'none':'block';
-    likes.forEach(function(it,idx){
-      var li=document.createElement('li');
-      var grow=document.createElement('span'); grow.className='grow';
-      grow.innerHTML='<a href="'+esc(it.url)+'">'+esc(it.title)+'</a>';
-      var db=delBtn(it.title);
-      db.addEventListener('click',function(){
-        var l=read('fl-likes',[]); l.splice(idx,1); store('fl-likes',l);
-        renderLikes();
-      });
-      li.appendChild(grow); li.appendChild(db); kl.appendChild(li);
-    });
-  }
-  renderLikes();
-  // アンケート結果
-  var sv=read('fl-survey',null);
-  if(sv && sv.length){
-    document.getElementById('fl-survey-result').textContent='興味のある分野：'+sv.join('、')+'。深掘り企業の候補は企業一覧で確認できます。';
-  }
-})();
-</script>
-
-</body></html>
+<dialog id="mp-sheet" aria-labelledby="mp-sheet-title">
+  <div class="mp-sheet-head">
+    <h2 id="mp-sheet-title">会員情報</h2>
+    <button type="button" id="mp-close" aria-label="閉じる" autofocus><svg class="mp-icon" aria-hidden="true"><use href="#mp-close-icon"/></svg></button>
+  </div>
+  <div class="mp-sheet-body">
+    <p id="mp-plan"></p>
+    <p id="mp-amount" hidden></p>
+    <section id="mp-guest" hidden>
+      <p>会員の方は、ご登録のメールアドレスでログイン用のリンクをお受け取りください。</p>
+      <a href="free.html#login" class="mp-link">ログインのご案内</a>
+      <p><a href="free.html">無料会員のご案内</a></p>
+    </section>
+    <a id="mp-offer" href="join.html#price" hidden>有料会員のご案内</a>
+    <section id="mp-billing" hidden>
+      <h3>契約・支払い・解約</h3>
+      <div id="mp-portal" hidden>
+        <p>次回更新日と支払い履歴の確認、カードの変更、解約はStripeでお手続きいただけます。</p>
+        <a data-fl-portal class="mp-link" href="#">契約管理ページを開く</a>
+      </div>
+      <p id="mp-preparing" hidden>契約管理ページは準備中です。お支払いや解約については、下記のメールアドレスまでお問い合わせください。</p>
+      <p>解約の手続きは次回更新日の前日23時59分（日本時間）までです。解約後もお支払い済みの期間はご利用いただけます。</p>
+    </section>
+    <p id="mp-storage"></p>
+    <button type="button" id="mp-logout" hidden><svg class="mp-icon" aria-hidden="true"><use href="#mp-exit"/></svg>ログアウト</button>
+    <div class="mp-support">
+      <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a>
+      <a href="legal.html">法務情報</a>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

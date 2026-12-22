@@ -36,17 +36,17 @@
   }
   function decide(cb) {
     if (adminPreview) return cb('member'); // 管理者プレビューは有料会員状態で確認する
-    var tok = ls('fl_member');
-    if (!tok || !C.WORKER_URL) return cb(guestOrTrial());
-    window.FL_JOIN.request('me', {token:tok})
-      .then(function (d) {
-        if (!d || d.expired || d.revoked || d.active===false || ls('fl_member')!==tok) return cb('guest');
-        if (d && d.member === true && d.plan === 'paid') return cb('member');
-        if (d && d.member === true && d.plan === 'free') return cb('free');
-        if (d.member === false && ls('fl_member') === tok) { try { localStorage.removeItem('fl_member'); } catch (e) {} }
-        cb(guestOrTrial());
-      })
-      .catch(function () { cb(guestOrTrial()); });
+    const tok=ls('fl_member');
+    if(!tok)return cb(guestOrTrial());
+    const auth=C.identity;
+    C.request('me',{token:tok}).then(d=>{
+      if(tok!==ls('fl_member'))return;
+      if(!d.member){auth.end(tok);return}
+      cb(d.plan==='paid'?'member':'free');
+    }).catch(e=>{
+      if(tok!==ls('fl_member'))return;
+      if(auth.ended(e))auth.end(tok);else cb('error');
+    });
   }
 
   function lockMeta(name) { var m = document.querySelector('meta[name="' + name + '"]'); return m ? m.getAttribute('content') : null; }
@@ -167,6 +167,13 @@
     else root.removeAttribute('data-fl-admin');
     if (document.querySelector('meta[name="fl-gate-mode"][content="state"]')) return;
     var slot = document.querySelector('[data-fl-private]');
+    if (slot && state==='error'){
+      const retry=document.createElement('button');
+      retry.type='button';retry.className='fl-btn';retry.textContent='再試行';
+      retry.onclick=()=>location.reload();
+      slot.replaceChildren('会員情報を確認できませんでした。通信環境をご確認ください。',retry);
+      return;
+    }
     if (slot) return privateArticle(slot, state);
     var th = themeNo();
     if (th === 1) {
@@ -184,16 +191,9 @@
     if (state === 'trial') freeNote(); else lockPage();
   }
   function start() {
-    const protectedPage=document.querySelector('[data-fl-private]');
-    if(protectedPage){
-      const initial=ls('fl_member');
-      function changed(){
-        if(initial===ls('fl_member'))return;
-        document.body.replaceChildren();location.reload();
-      }
-      addEventListener('storage',e=>{if(!e.key||e.key==='fl_member')changed()});
-      addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-    }
- initAdmin(function () { decide(apply); }); }
+    // The saved-item client owns identity on MyPage and can retry without reloading.
+    if(document.getElementById('mp-account')&&window.FLSaved)return;
+    initAdmin(function () { decide(apply); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -108,7 +108,7 @@
     var show = function (d) {
       if (!d || typeof d.member_token !== 'string' || d.member_token.length < 64) return unconfirmed('ログイン情報を確認できません。');
       try {
-        localStorage.setItem('fl_member', d.member_token);
+        C.identity.login(d.member_token);
       } catch (e) {
         return unconfirmed('ログインを保存できません。サイトデータの保存を許可し、新しいリンクを取得してください。');
       }
@@ -120,7 +120,7 @@
       $('[data-fl-hello]').textContent = 'この端末で会員ページをご利用いただけます。';
       box.textContent = '';
       var a = document.createElement('a');
-      a.href = 'mypage.html'; a.textContent = 'My Pageを開く'; box.appendChild(a);
+      a.href = 'mypage.html'; a.textContent = 'MyPageを開く'; box.appendChild(a);
       document.documentElement.setAttribute('data-fl-state', 'member');
     };
     var unconfirmed = function (msg) {
@@ -202,7 +202,7 @@
       var tok = ''; try { tok = localStorage.getItem('fl_member') || ''; } catch (x) {}
       if (!tok) { location.href = C.LOGIN_URL; return; }
       C.request('portal', {token:tok})
-        .then(function (d) { location.href = d.url; })
+        .then(function(d){if(C.identity.token()===tok)location.href=d.url;})
         .catch(function () {
           var msg = document.getElementById('fl-portal-error') || document.createElement('p');
           msg.id = 'fl-portal-error';

@@ -21,10 +21,10 @@ a{color:#0067b9}
 <div class="wrap"><section class="card">
 <h1 id="fl-welcome-title">ログインの確認をしています</h1>
 <p id="fl-welcome-body">少しお待ちください。</p>
-<p><a class="btn" href="../index.html">トップへ</a><a class="btn sub" href="mypage.html">My Pageへ</a></p>
+<p><a class="btn" href="../index.html">トップへ</a><a class="btn sub" href="mypage.html">MyPageへ</a></p>
 <p class="note">うまく入れない場合は、<a href="free.html#login">ログイン用リンクをもう一度受け取る</a>か、frontierlab.jp@gmail.com までご連絡ください。</p>
 </section></div>
-<script src="../join/config.js"></script>
+<script src="../join/config.js?v=12"></script>
 <script>
 (function () {
   var title = document.getElementById('fl-welcome-title');
@@ -74,7 +74,7 @@ a{color:#0067b9}
   }
   window.FL_JOIN.request('me', {token:tok})
     .then(function (d) {
-      if (ft && d.member === true && ['paid','free'].includes(d.plan)) localStorage.setItem('fl_member', ft);
+      if (ft && d.member === true && ['paid','free'].includes(d.plan)) window.FL_JOIN.identity.login(ft);
       if (d && d.member === true && d.plan === 'paid') {
         title.textContent = 'ログインしました';
         body.textContent = '有料会員としてログインしています。論点1〜4、編集版動画、注目企業データベース115社をご利用いただけます。';
@@ -82,7 +82,7 @@ a{color:#0067b9}
         title.textContent = '無料登録が完了しました';
         body.textContent = '無料会員としてログインしています。論点1と週刊AIニュースの論点1が読めます。論点2〜4は有料会員向けです。';
       } else {
-        try { if (!ft) localStorage.removeItem('fl_member'); } catch (e) {}
+        try { if (!ft) window.FL_JOIN.identity.end(tok); } catch (e) {}
         title.textContent = 'ログインできませんでした';
         body.textContent = 'リンクの有効期限が切れているか、登録が確認できませんでした。ログイン用リンクをもう一度受け取ってください。';
       }

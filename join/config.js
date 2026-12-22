@@ -34,7 +34,7 @@ window.FL_JOIN = {
     if (url.origin !== 'https://script.google.com' || !url.pathname.endsWith('/exec')) throw new Error('invalid_endpoint');
     url.searchParams.set('route', route);
     var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 45000);
+    var timer = setTimeout(function () { controller.abort(); }, route==='logout'?9000:route==='me'?14000:45000);
     try {
       var options = {signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'};
       if (route === 'invite') {
@@ -45,6 +45,7 @@ window.FL_JOIN = {
         options.body = JSON.stringify(body);
       }
       var response = await fetch(url.href, options);
+      if (response.status===401) throw new Error('unauthorized');
       if (!response.ok) throw new Error('http_error');
       var data = await response.json();
       if (!data || data.error || data.ok === false) throw new Error(data && data.error || 'invalid_response');
@@ -56,4 +57,84 @@ window.FL_JOIN = {
       return data;
     } finally { clearTimeout(timer); }
   };
+})(window.FL_JOIN);
+
+// Keep the identity response within this document. All page consumers share it.
+(function(C){
+  'use strict';
+  const raw=C.request;
+  let memo=null;
+  const token=()=>{try{return localStorage.getItem('fl_member')||''}catch(_){return ''}};
+  const guestPrefix='fl-guest-v2:';
+  const oldKeys=['fl-later','fl-likes','fl-follow','fl-survey','fl-read','fl-action-log','fl_free_article','fl_admin_preview'];
+  function clearHistory(){
+    try{
+      for(const key of Object.keys(localStorage)){
+        if(key.startsWith(guestPrefix)||oldKeys.includes(key))localStorage.removeItem(key);
+      }
+    }catch(_){}
+  }
+  function reset(){
+    memo=null;
+    window.dispatchEvent(new Event('fl-session-change'));
+    if(!window.FLSaved || document.querySelector('meta[name="fl-theme"],[data-fl-private],.cohead[data-reader]')){
+      // Discard any rendered private data, including a completed reader or player.
+      if(!window.FLSaved && !document.documentElement.hasAttribute('data-fl-state'))return;
+      if(document.querySelector('[data-fl-private],.cohead[data-reader],.art'))document.body?.replaceChildren();
+      if(document.querySelector('.field-cover')){
+        // Let the archive player tear itself down before a navigation.
+        document.querySelectorAll('iframe.lesson-player').forEach(f=>f.remove());
+        document.documentElement.dataset.flState=token()?'loading':'guest';
+        if(!token())return;
+      }
+      location.reload();
+    }
+  }
+  function end(expected){
+    if(!expected||token()!==expected)return false;
+    clearHistory();
+    try{localStorage.removeItem('fl_member')}catch(_){}
+    if(token()===expected)return false;
+    reset();
+    return true;
+  }
+  const ended=e=>['inactive','unauthorized','unauthenticated','expired','invalid_token','invalid_session','revoked','session_expired','session_revoked'].includes(e.message);
+  C.identity={
+    token, end, clearHistory, guestPrefix, ended,
+    forget(){memo=null},
+    login(t){
+      if(!t||typeof t!=='string')throw Error('invalid_session');
+      if(t!==token())clearHistory();
+      memo=null;
+      localStorage.setItem('fl_member',t);
+    }
+  };
+  C.request=function(route,body){
+    if(route!=='me')return raw(route,body).catch(e=>{
+      if(['portal','content','play'].includes(route)&&ended(e))end(body?.token);
+      throw e;
+    });
+    const key=body?.token;
+    if(memo&&key&&key===memo.key)return memo.request;
+    const request=raw('me',body).then(d=>{
+      if(!d||typeof d.member!=='boolean'||(d.member&&!['paid','free'].includes(d.plan)))throw Error('invalid_response');
+      return d;
+    });
+    memo={key,request};
+    return request;
+  };
+  addEventListener('storage',e=>{
+    if(e.key!==null&&e.key!=='fl_member')return;
+    if(e.key==='fl_member'&&e.newValue!==token()&&(e.newValue||token()))return;
+    if(!token())clearHistory();
+    reset();
+  });
+  addEventListener('pageshow',e=>{
+    if(e.persisted){
+      memo=null;
+      if(!window.FLSaved&&document.documentElement.hasAttribute('data-fl-state')){
+        document.documentElement.style.visibility='hidden';location.reload();
+      }
+    }
+  });
 })(window.FL_JOIN);
