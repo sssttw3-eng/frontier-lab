@@ -58,21 +58,6 @@
 .enroll .en-hero h1 span+span{margin-left:.45em}
 .enroll .en-hero .lead{font-size:clamp(16px,1.3vw,18px);line-height:2;letter-spacing:.045em;color:#fff;margin-top:20px;text-shadow:0 1px 8px #021323c4}
 .en-hero .narrow{display:none}
-.en-intro{padding:44px var(--gutter) 48px;border-bottom:1px solid var(--rule)}
-.enroll .en-price{max-width:var(--width);margin:auto;display:grid;grid-template-columns:.96fr 1.1fr .92fr;gap:3.3%;align-items:center;grid-template-areas:'rate conditions action'}
-.en-rate{grid-area:rate}
-.en-start{grid-area:action;align-self:center}
-.en-contract{grid-area:conditions;font-size:14px;color:var(--sub);line-height:1.85;border-left:1px solid var(--rule);padding-left:9.5%}
-.en-contract p+p{margin-top:6px}
-.enroll .en-rate h2{font:700 19px/1.5 var(--copy);display:flex;align-items:center;gap:12px;letter-spacing:.02em}
-.enroll .en-rate h2 span{display:inline-block;padding:2px 8px;background:#f8f2e5;border-radius:3px;color:#795419;font:700 13px/1.6 var(--copy);letter-spacing:.02em;white-space:nowrap}
-.enroll .en-cost{display:flex;align-items:baseline;font:700 17px/1.2 var(--copy);white-space:nowrap;margin:7px 0 5px}
-.en-cost strong{font:700 clamp(42px,4.4vw,56px)/1.14 var(--num);letter-spacing:-.042em;margin:0 .15em 0 .13em;font-variant-numeric:tabular-nums;color:var(--navy)}
-.en-cost small{font:500 14px var(--copy);color:var(--sub)}
-.en-terms{font-size:15px;font-weight:700}
-.en-standard{font-size:14px;color:var(--sub);margin-top:3px!important}
-.en-standard b{font:700 16px var(--num);letter-spacing:.01em}
-.enroll [data-fl-sales]{text-align:center;white-space:pre-line;margin-bottom:15px;font:700 14px/1.7 var(--copy)}
 .enroll a.btn{padding:14px 45px;min-height:54px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1.5;font-weight:700;color:#fff;background:#094d85;border-radius:6px;position:relative;text-decoration:none;letter-spacing:.04em}
 .enroll a.btn:after,.enroll .en-gets a:after{content:'';width:8px;height:8px;border-style:solid;border-width:1.7px 1.7px 0 0;transform:rotate(45deg);position:absolute;right:24px}
 .enroll a.btn:hover{background:#063967}
@@ -89,8 +74,6 @@
 .enroll .en-detail summary{font-size:14px;color:var(--blue);padding:12px 0 0;min-height:40px}
 .enroll .en-detail[open] summary{padding-bottom:14px}
 .enroll .en-detail[open]{padding-bottom:0}
-.enroll .en-price:has(details[open]){align-items:start}
-.enroll .en-price:has(details[open]) .en-start{align-self:start}
 .enroll .en-section{width:min(var(--width),100% - 2 * var(--gutter));margin:auto;padding:68px 0}
 .enroll .en-section+.en-section{border-top:1px solid var(--rule)}
 .enroll .en-section h2{margin-bottom:26px}
@@ -129,16 +112,74 @@
 .enroll .en-last p{margin-top:14px;font-size:15px}
 .enroll .en-last .btn{background:#fff;color:var(--navy);max-width:356px;margin:26px auto 0}
 .enroll .en-last .btn:hover{background:#edf4fa}
+.en-intro{padding:clamp(24px,3vw,42px) var(--gutter) 22px;border-bottom:1px solid var(--rule)}
+.en-price{max-width:960px;margin:auto}
+.plan-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.plan{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:center;padding:26px clamp(20px,3vw,40px);border:1px solid #c0d1df;border-radius:14px;background:#fff}
+.plan.en-rate{background:#f3f8fd;border-color:#3975a7}
+.enroll .en-main .plan h2{display:flex;justify-content:center;align-items:center;gap:9px;font:700 1.25rem/1.5 var(--copy);color:var(--navy)}
+.plan h2 svg{width:1.12em;height:1.12em;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.enroll .plan-scope{margin:15px 0 5px;line-height:1.65;font-size:.9375rem;color:var(--sub)}
+.plan-scope span,.plan-copy span,.en-cycle span{display:inline-block;max-width:100%}
+.en-rate .plan-scope{color:#77531c;font-weight:700}
+.en-rate .plan-scope span+span{margin-left:.55em}
+.plan-amount{display:flex;align-items:center;justify-content:center;min-height:60px;font:700 2.125rem/1.2 var(--copy);letter-spacing:.04em;color:var(--navy)}
+.en-cost{align-items:baseline;font-size:1.0625rem;letter-spacing:0;white-space:nowrap}
+.en-cost strong{font:700 clamp(42px,4.4vw,50px)/1.2 var(--num);margin:0 .13em;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.en-cost small{font:500 .875rem var(--copy);color:var(--sub)}
+.plan-copy{margin:10px 0 20px;color:var(--sub);line-height:1.8;font-size:1rem}
+.enroll .plan-copy p{text-wrap:balance;word-break:auto-phrase}
+.en-standard span{margin-left:.35em}
+.en-standard b{font:700 1em var(--num)}
+.plan .cta{margin-top:auto}
+.enroll .plan .btn{padding:12px 6px;min-height:50px;border:1px solid var(--blue)}
+.enroll .plan .btn:after{display:none}
+.enroll .fl-org .btn{background:white;color:var(--blue)}
+.enroll .fl-org .btn:hover{background:#edf5fc}
+.en-contract{display:grid;grid-template-columns:1.65fr 1fr;gap:24px;align-items:start;font:.875rem/1.85 var(--copy);color:var(--sub);margin:24px 0 8px}
+.enroll .en-contract h3{font:700 1rem/1.6 var(--copy);color:var(--ink);letter-spacing:0}
+.enroll .en-contract [data-fl-sales]{font-weight:700;margin:4px 0;color:var(--blue)}
+@media(max-width:405px){.enroll .en-contract [data-fl-sales]{white-space:pre-line}}
+.enroll .en-contract .en-detail{margin:0;border-top:none}
+.enroll .en-contract .en-detail summary{padding:0}
+.enroll .en-contract .en-detail[open] summary{padding-bottom:10px}
+@media(max-width:750px){
+ .enroll .en-intro{padding:18px clamp(10px,3.5vw,22px) 12px}
+ .plan-pair{gap:clamp(8px,2.5vw,14px)}
+ .plan{padding:16px clamp(8px,2.4vw,15px) 12px;border-radius:10px}
+ .enroll .en-main .plan h2{font-size:1.0625rem!important;gap:6px}
+ .enroll .plan-scope{font-size:.875rem;line-height:1.5;margin:10px 0 5px}
+ .plan-scope span{display:block}
+ .en-rate .plan-scope span+span,.en-standard span{margin:0}
+ .plan-amount{font-size:clamp(1.375rem,6vw,1.75rem);min-height:48px}
+ .en-cost{font-size:.875rem;display:block}
+ .en-cost strong{font-size:clamp(1.625rem,7.4vw,2.25rem);margin:0 .07em}
+ .en-cost small{display:block;line-height:1.4}
+ .plan-copy{font-size:.875rem;line-height:1.65;margin:8px 0 14px}
+ .enroll .en-standard{margin-top:5px}
+ .en-standard span{display:block;white-space:nowrap}
+ .enroll .plan .btn{font-size:.9375rem;letter-spacing:0;padding:10px 2px;min-height:46px}
+ .en-contract{display:block;margin:20px 6px 0}
+ .enroll .en-contract .en-detail{border-block:1px solid var(--rule);margin-top:12px}
+ .enroll .en-contract .en-detail summary{min-height:48px}
+ .enroll .en-contract .en-detail[open]{padding-bottom:14px}
+ .enroll .en-contract h3{font-size:1rem!important}
+ .enroll .en-minor{margin-top:8px}
+}
+@media(max-width:365px){
+ .enroll .en-main .plan h2{font-size:1rem!important;gap:4px}
+ .plan{padding-inline:5px}
+ .enroll .plan .btn{font-size:.875rem}
+ .plan-copy{letter-spacing:-.025em}
+}
+@media(max-width:309px){
+ .plan-pair{grid-template-columns:1fr}
+ .en-cost,.en-standard span{white-space:normal}
+}
 .enroll .en-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:min(var(--width),100% - 2 * var(--gutter));padding:28px 0;margin:auto}
 .enroll .en-footer div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .enroll .en-footer a{display:inline-flex;align-items:center;font-size:14px;min-height:36px;text-decoration:none}
 @media(max-width:1099px){
- .enroll .en-price{max-width:790px;grid-template-columns:1fr 1fr;grid-template-areas:'rate action' 'conditions conditions';gap:22px 36px}
- .enroll .en-rate{justify-self:center}
- .enroll .en-contract{border-left:0;padding:16px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1.3fr 1fr;column-gap:30px;font-size:14px}
- .en-contract p br{display:none}
- .enroll .en-contract .en-detail{margin-top:0;grid-area:1/2/3/3;border-top:none}
- .enroll .en-contract .en-detail summary{padding-top:0}
  .enroll .en-gets{gap:24px}
  .enroll .en-gets h3{font-size:18px}
 }
@@ -174,22 +215,7 @@
  .enroll .en-hero .kicker span:after{width:22px}
  .enroll .en-hero .lead{font-size:clamp(13px,3.76vw,16px);line-height:1.82;letter-spacing:.005em;margin-top:14px}
  .enroll .en-hero img{object-position:40% 18%}
- .enroll .en-intro{padding:28px var(--gutter) 22px}
- .enroll .en-price{display:flex;flex-direction:column;align-items:stretch;max-width:445px;gap:0}
- .enroll .en-price:has(details[open]){align-items:stretch}
- .enroll .en-price .en-start,.enroll .en-price:has(details[open]) .en-start{align-self:stretch}
- .enroll .en-rate{text-align:center}
- .enroll .en-rate h2,.enroll .en-cost{justify-content:center}
- .enroll .en-rate .en-cost{margin:6px 0}
- .enroll .en-rate .en-cost strong{font-size:46px}
- .enroll .en-standard{margin-top:2px!important}
- .enroll .en-start{margin-top:16px}
- .enroll .en-start [data-fl-sales]{font-size:14px;margin-bottom:11px;white-space:normal;line-height:1.6}
  .enroll .en-minor{margin-top:4px}
- .enroll .en-contract{display:block;padding-top:14px;margin-top:8px;line-height:1.8}
- .enroll .en-contract p+p{margin-top:0}
- .enroll .en-contract .en-detail{margin-top:8px}
- .enroll .en-contract .en-detail summary{min-height:44px}
  .enroll .en-section{padding:36px 0}
  .enroll .en-section h2{margin-bottom:18px}
  .enroll .en-gets :is(p,a){grid-column:1/-1}
@@ -212,30 +238,17 @@
 }
 @media(max-width:359px){
  .enroll .en-hero .lead{letter-spacing:-.025em}
- .enroll .en-rate h2{font-size:17px}
- .enroll .en-standard{font-size:13px}
- .enroll .en-start [data-fl-sales]{white-space:pre-line}
  .enroll .en-main h2{font-size:22px}
- .enroll .en-rate h2{font-size:18px}
 }
 /* Override the smaller global article presets on this landing page. */
 .enroll .en-section>p:not(.note),.enroll .en-section details p,.enroll .profile p{font-size:16px;line-height:1.9}
-.enroll .en-cycle br{display:block}
 @media(max-width:820px){
  .enroll .en-section>p:not(.note),.enroll .en-section details p,.enroll .profile p{font-size:15px}
  .enroll .en-main h2{font-size:24px!important}
- .enroll .en-rate h2{font-size:18px!important}
  .enroll .en-main h3{font-size:18px!important}
  .enroll .en-hero h1{font-size:clamp(29px,8.5vw,37px)!important}
  .enroll .en-hero{padding-top:28px;padding-bottom:30px}
 }
-@media(max-width:359px){
- .enroll .en-cycle br{display:none}
- .enroll .en-cycle{font-size:13px}
-}
-</style><style>
-.enroll .fl-org{margin:20px auto 0;width:min(var(--width),100% - 2 * var(--gutter));display:flex;justify-content:center;text-align:center;align-items:center;flex-wrap:wrap;gap:0 1em;font-size:.9375rem;color:var(--sub);text-wrap:balance}
-.fl-org a{display:inline-flex;align-items:center;min-height:44px}
 </style><link rel="stylesheet" href="/frontier-lab/fonts-local.css?v=1"></head>
 <body class="enroll en-join">
 <header class="en-head"><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><div class="en-links" role="navigation" aria-label="会員募集ページ内"><a href="#gets">会員特典</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="free.html#login">ログイン</a></div></header><main class="en-main en-join">
@@ -249,28 +262,39 @@
     </div>
   </div>
   <div class="en-intro">
-    <section class="en-price" id="price" aria-label="個人プランの料金">
-      <div class="en-rate">
-        <h2>創設メンバー<span>累計10名まで</span></h2>
-        <div class="en-cost">月額<strong>2,980</strong>円<small>（税込）</small></div>
-        <p class="en-terms">契約を継続する限り、この料金です。</p>
-        <p class="en-standard">11人目以降は通常月額 <b>4,980</b>円（税込）</p>
-      </div>
-      <div class="en-start">
-        <p data-fl-sales>受付状況は申込画面でご確認ください。</p>
-        <div class="cta"><a class="btn" href="apply.html" data-event="join_cta_click" data-event-location="hero">入会手続きへ</a></div>
+    <section class="en-price" id="price" aria-label="個人プランと法人プランの料金">
+      <div class="plan-pair">
+        <section class="plan en-rate" aria-labelledby="individual-plan">
+          <h2 id="individual-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>個人プラン</h2>
+          <p class="plan-scope"><span>創設メンバー</span><span>累計10名まで</span></p>
+          <div class="plan-amount en-cost"><span>月額</span><strong>2,980</strong>円<small>（税込）</small></div>
+          <div class="plan-copy"><p class="en-terms"><span>契約の継続中は</span><span>この料金です。</span></p>
+          <p class="en-standard">11人目以降は<span>月額<b>4,980</b>円（税込）</span></p></div>
+          <div class="cta"><a class="btn" href="apply.html" data-event="join_cta_click" data-event-location="hero">入会手続きへ</a></div>
 
-        <div class="en-minor"><a href="themes-archive.html">無料で論点を読む</a><a href="free.html#login">ログイン</a></div>
+        </section>
+        <section class="plan fl-org" aria-labelledby="corporate-plan">
+          <h2 id="corporate-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V3h10v18m0-13h6v13M8 7h2M8 11h2M8 15h2M17 12h.1M17 16h.1"/></svg>法人プラン</h2>
+          <p class="plan-scope"><span>ご利用人数と</span><span>用途に合わせて</span></p>
+          <div class="plan-amount">個別相談</div>
+          <div class="plan-copy"><p><span>チームでの閲覧や</span><span>社内配布、研修に。</span></p>
+          <p><span>請求書払いも</span><span>ご相談いただけます。</span></p></div>
+          <div class="cta"><a class="btn" href="corporate.html">法人プランの相談</a></div>
+        </section>
       </div>
       <div class="en-contract">
-        <p class="en-cycle">無料期間はなく、申込日に初回請求。<br>解約するまで1か月ごとに自動更新されます。</p>
-        <p>適用額はStripeの決済画面でご確認ください。</p>
+        <div class="en-start">
+          <h3>個人プランの受付・お支払い</h3>
+          <p data-fl-sales>受付状況は申込画面でご確認ください。</p>
+          <p class="en-cycle"><span>無料期間はなく、申込日に初回請求。</span><span>解約するまで1か月ごとに自動更新されます。</span></p>
+          <p>適用額はStripeの決済画面でご確認ください。</p>
+        </div>
         <details class="en-detail"><summary>お支払い・解約・返金について</summary><p>クレジットカード（Stripe）で申込日に初回請求し、以後は毎月同じ日、その日がない月は月末日に請求します。</p><p>次回更新日の前日23時59分（日本時間）までに、MyPageの「会員情報」からStripeでお手続きいただくか、登録メールアドレスから <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> に解約希望とお知らせください。解約後もお支払い済みの期間は利用できます。</p><p>お客様のご都合による途中解約では日割り返金はありません。誤請求や法令に基づく返金等を除きます。</p><p><a href="legal.html#tokusho">特定商取引法に基づく表記</a></p></details>
       </div>
+      <div class="en-minor"><a href="themes-archive.html">無料で論点を読む</a><a href="free.html#login">ログイン</a></div>
     </section>
   </div>
 </div>
-<aside class="fl-org"><span>複数人での閲覧や資料の社内配布をご検討ですか？</span><a href="corporate.html">法人プランを見る</a></aside>
 <section id="gets" class="en-section">
   <span class="kicker" lang="en">MEMBER BENEFITS</span>
   <h2>会員になるとできること</h2>
@@ -331,7 +355,7 @@
 <details><summary>ライブで質問に答えてもらえますか？</summary><p>ご質問は、個人が特定されない形に編集し、公開ライブや収録動画で紹介することがあります。氏名や保有状況などは書かないでください。すべての質問への回答はお約束できません。</p></details>
 <details><summary>仕事で読む場合も法人契約が必要ですか？</summary><p>ご本人だけで調べたり、学んだことを自分の言葉で説明したりする場合は、個人プランでご利用いただけます。複数人での閲覧、記事やメールの社内配布、研修での上映、請求書払いは<a href="corporate.html">法人プラン</a>からご相談ください。</p></details>
 </section>
-<div class="en-last"><h2>個人プランのお申込み</h2><p>創設メンバーは累計10名まで、契約を継続する間は月額2,980円（税込）です。<br>11人目以降は通常月額4,980円（税込）です。</p><p><a href="#price">料金と契約条件を見直す</a></p><div class="cta"><a class="btn" href="apply.html" data-event="join_cta_click" data-event-location="final">入会手続きへ</a></div></div>
+<div class="en-last"><h2>個人プランのお申込み</h2><p>創設メンバーは累計10名まで、契約を継続する間は月額2,980円（税込）です。<br>11人目以降は通常月額4,980円（税込）です。</p><p><a href="#price">料金と契約条件を見直す</a></p><div class="cta"><a class="btn" href="apply.html" data-event="join_cta_click" data-event-location="final">入会手続きへ</a></div><p class="plan-return"><a href="corporate.html">法人プランのご相談</a></p></div>
 </main><footer class="en-footer"><div><a href="legal.html#tokusho">特定商取引法に基づく表記</a><a href="legal.html#terms">利用規約</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#disclaimer">免責事項</a></div><a href="../index.html">FRONTIER LAB トップへ</a></footer><script src="../join/attribution.js"></script>
 <script src="../fl-features.js?v=19" defer></script>
 <script src="../join/config.js?v=15"></script>

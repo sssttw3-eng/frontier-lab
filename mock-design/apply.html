@@ -176,11 +176,24 @@
 .enroll .en-main .en-cycle{font-size:13px}
 }
 
+</style><style>
+/* Plan entry stays above the personal availability notice and input fields. */
+.en-apply .plan-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.en-apply .plan-choice>*{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 12px;padding:11px 4px;border:1px solid #95b4ce;border-radius:9px;color:var(--blue);font:700 1rem/1.6 var(--copy);text-decoration:none}
+.en-apply .plan-choice [aria-current]{background:#edf6fe;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.en-apply .plan-choice small{font:500 .875rem/1.55 var(--copy);color:var(--dim)}
+.en-apply .plan-choice a small{font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.en-apply .plan-choice a:hover{background:#f5f8fb;border-color:var(--blue)}
+@media(max-width:540px){.en-apply .plan-choice>*{flex-direction:column;padding:8px 3px}}
 </style><link rel="stylesheet" href="/frontier-lab/fonts-local.css?v=1"></head>
 <body class="enroll en-apply">
 <header class="en-head"><div><a class="brand" href="../index.html"><span class="mk"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L96 50 L50 96 L4 50 Z" stroke="currentColor" stroke-width="7"/><path d="M50 30 L68 50 L50 70 L32 50 Z" fill="currentColor"/></svg></span>FRONTIER LAB</a><a href="join.html">有料会員のご案内</a></div></header><main class="en-main"><section class="card"><div class="steps" aria-label="入会の手順"><span class="on" aria-current="step">1. 入力</span><span>2. 確認</span><span>3. 決済</span><span>4. 完了</span></div>
 <noscript>手続きにはJavaScriptが必要です。</noscript>
 <h1 id="en-title">有料会員のお申込み</h1>
+<nav class="plan-choice fl-usage" aria-label="プランの選択">
+<span aria-current="page">個人プラン<small>ご本人用</small></span>
+<a href="corporate.html">法人プラン<small>個別相談</small></a>
+</nav>
 <div id="en-closed" hidden><div class="en-alert" aria-live="polite" id="en-opening"></div></div>
 <p id="en-explain" hidden><span class="unit">ニックネームとメールアドレスを</span><span class="unit">ご入力ください。</span></p>
 <section class="en-price" id="price" aria-label="個人プランの料金">
@@ -190,7 +203,6 @@
 <p class="en-terms">創設メンバーの料金は、<span class="unit">契約の継続中に限り適用されます。</span></p>
 <p class="en-cycle"><span class="unit">無料期間なし・申込日に初回請求</span><wbr><span class="unit">解約するまで1か月ごとに自動更新</span></p>
 </section>
-<p class="note fl-usage">個人プランはご本人専用です。<wbr>チームでの閲覧や社内研修には<a href="corporate.html">法人プラン</a>をご検討ください。</p>
 <div id="en-wait" hidden><p class="note">お申込みの際は、<span class="unit">Stripeの決済画面で</span><span class="unit">適用額をご確認ください。</span></p><details class="en-detail"><summary>お支払い・解約・返金について</summary><p>クレジットカード（Stripe）で申込日に初回請求し、以後は毎月同じ日、その日がない月は月末日に請求します。</p><p>次回更新日の前日23時59分（日本時間）までに、MyPageの「会員情報」からStripeでお手続きいただくか、登録メールアドレスから <a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> に解約希望とお知らせください。解約後もお支払い済みの期間は利用できます。</p><p>お客様のご都合による途中解約では日割り返金はありません。誤請求や法令に基づく返金等を除きます。</p><p><a href="legal.html#tokusho">特定商取引法に基づく表記</a></p></details><a class="btn" href="themes-archive.html">今週の論点を無料で読む</a>
 <div class="en-minor"><a href="join.html#gets">会員特典を見る</a><a href="free.html#login">ログイン</a></div></div>
 <form method="post" autocomplete="off" data-fl-apply data-fl-next="confirm.html" hidden novalidate>
