@@ -308,6 +308,7 @@
       { kind: 'ページ', title: '注目企業', desc: '注目企業の一覧', url: 'mock-design/company/', keys: '注目企業 企業一覧 6社' },
       { kind: 'ページ', title: '資料保管庫', desc: '領域別の解説動画と関連企業', url: 'mock-design/archive.html', keys: '保管庫 動画 講座 領域解説 YouTube' },
       { kind: 'ページ', title: 'MyPage', desc: '保存した論点と企業・いいね・会員情報', url: 'mock-design/mypage.html', keys: 'マイページ 設定 解約' },
+      { kind: 'ページ', title: '法人プラン', desc: 'チームでの閲覧、研修、社内配布のご相談', url: 'mock-design/corporate.html', keys: '法人契約 法人利用 会社 チーム 請求書払い 見積もり 社内共有 社内AI 生成AI' },
       { kind: 'ページ', title: '法務情報', desc: '特商法・利用規約・プライバシー・免責', url: 'mock-design/legal.html', keys: '法務 特商法 規約 免責 解約 返金' }
     ];
     pages.forEach(function (p) {

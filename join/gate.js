@@ -151,9 +151,22 @@
           if (body) body.style.maxHeight = open ? 'none' : '0px';
         });
       });
+if (typeof result.reference === 'string' && /^FL-[A-F0-9]{16}$/.test(result.reference)) {
+        var imprint = document.createElement('p');
+        imprint.className = 'fl-print-reference';
+        imprint.textContent = 'FRONTIER LAB　ご本人用　照合番号 ' + result.reference;
+        imprint.hidden = true;
+        var printCSS = document.createElement('style');
+        printCSS.textContent = '@media print{.fl-print-reference[hidden]{display:block!important;font:10pt/1.6 sans-serif;color:#27384a;border-bottom:1px solid #acbfd0;padding:6pt 0;break-after:avoid}}';
+        document.head.appendChild(printCSS);
+        template.content.prepend(imprint);
+      }
       slot.replaceWith(template.content);
-    }).catch(function () {
-      slot.textContent = '会員向けの内容を取得できませんでした。';
+    }).catch(function (err) {
+      if (current!==ls('fl_member')) return;
+      slot.textContent = err && err.message==='rate_limited'
+        ? '短時間に閲覧が集中しました。少し時間をおいてから、もう一度お試しください。'
+        : '会員向けの内容を取得できませんでした。';
       var retry = document.createElement('button');
       retry.type = 'button'; retry.textContent = '再読み込み';
       retry.onclick = function () { location.reload(); };

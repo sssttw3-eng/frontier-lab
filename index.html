@@ -267,7 +267,7 @@ section.blk{padding-top:36px}
 .bhright{margin-left:auto}
 .accdef{font-size:14px;color:var(--sub);line-height:1.7;margin-top:16px}
 </style>
-<meta name="fl-gate-mode" content="state"><script src="join/config.js?v=15"></script><link rel="stylesheet" href="join/gate.css"><script src="join/gate.js?v=12" defer></script>
+<meta name="fl-gate-mode" content="state"><script src="join/config.js?v=15"></script><link rel="stylesheet" href="join/gate.css"><script src="join/gate.js?v=19" defer></script>
 <link rel="stylesheet" href="fl-features.css?v=10">
 <style>/* 領域選択チップ小型化（スマホ） */@media(max-width:820px){.maptools{margin:10px 0 6px}.maptools input{padding:8px 14px;font-size:12.5px;min-width:0}.mapf{gap:5px}.mapf button{padding:5px 11px;min-height:30px;font-size:11.5px;border-width:1px}.mapf button .n{font-size:11px;margin-left:4px}}</style>
 <style>/* 月額案内小型化（2026-12-13） */
@@ -466,6 +466,10 @@ footer .flinks a{white-space:nowrap}
 #value .itop .name,#value .fl-cmp tbody th{word-break:keep-all;overflow-wrap:anywhere}
 #value .irow .note,#value .fl-ben-plus{font-size:14px;line-height:1.75;text-wrap:pretty}
 #value .fl-ben-plus{text-wrap:balance}
+</style><style>
+#membership .fl-org{display:flex;justify-content:center;align-items:center;grid-column:1/-1;gap:0 1em;flex-wrap:wrap;border-top:1px solid #c8daeb;margin-top:16px;padding-top:10px;font:500 .9375rem/1.65 var(--fl-font-body);color:var(--fl-sub)}
+#membership .fl-org a{color:var(--fl-blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:680px){#membership .fl-org{margin-top:2px;padding-top:14px;text-align:center}}
 </style></head>
 <body>
 <div class="hero">
@@ -655,7 +659,7 @@ html.fl-acc-js #value .irow:not(.fl-ben-open) .note{display:none}
 <p class="founder-rule">契約を継続する限り、この料金です。</p>
 <p class="founder-standard">11人目からは通常料金<br><span>月額4,980円（税込）</span></p>
 <a class="offer-action" href="mock-design/join.html">会員特典と料金を見る <span aria-hidden="true">→</span></a>
-</div></section>
+</div><aside class="fl-org"><span>チームでの閲覧や社内研修に</span><a href="mock-design/corporate.html">法人プランを見る</a></aside></section>
 
 <section class="blk fl-acc-open" id="special">
 <style id="fl-six">
@@ -795,7 +799,7 @@ a.fl6-card:hover{background:rgba(255,255,255,.11);border-color:rgba(212,162,74,.
 </div>
 </div>
 </div></section>
-<footer><div class="fin">FRONTIER LAB</div><div class="fmeta">運営：柏原迅（YouTube「柏原迅 | AIマーケティング戦略」登録者 約4.5万人） ─ 最終更新：2026年12月21日</div><div class="flinks"><a href="mock-design/legal.html#tokusho">特定商取引法に基づく表記</a><a href="mock-design/legal.html#privacy">プライバシーポリシー</a><a href="mock-design/legal.html#terms">利用規約</a><a href="mock-design/legal.html#disclaimer">免責事項</a><a href="mock-design/mypage.html">MyPage</a><a href="mock-design/search.html">検索</a></div></footer>
+<footer><div class="fin">FRONTIER LAB</div><div class="fmeta">運営：柏原迅（YouTube「柏原迅 | AIマーケティング戦略」登録者 約4.5万人） ─ 最終更新：2026年12月21日</div><div class="flinks"><a href="mock-design/corporate.html">法人プラン</a><a href="mock-design/legal.html#tokusho">特定商取引法に基づく表記</a><a href="mock-design/legal.html#privacy">プライバシーポリシー</a><a href="mock-design/legal.html#terms">利用規約</a><a href="mock-design/legal.html#disclaimer">免責事項</a><a href="mock-design/mypage.html">MyPage</a><a href="mock-design/search.html">検索</a></div></footer>
 <script>
 var mq=document.getElementById('mapq'),mt=(window.matchMedia&&window.matchMedia('(max-width:820px)').matches)?'ビッグテック':'all'; /* スマホ初期表示はビッグテック選択（2026-12-12） */
 document.querySelectorAll('#mapchips button').forEach(function(b){b.addEventListener('click',function(){mt=b.dataset.t;document.querySelectorAll('#mapchips button').forEach(function(x){x.classList.toggle('on',x===b);});mapFilter();});});
@@ -839,7 +843,7 @@ function apply(){
 apply();
 })();
 </script>
-<script src="fl-features.js?v=16" defer></script>
+<script src="fl-features.js?v=19" defer></script>
 <style>
 /* 注目企業グリッド：境界以降はぼかし＋エリア内スクロール（会員はぼかしなしのアコーディオン） */
 .fl-more{margin-top:0;position:relative}
