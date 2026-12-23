@@ -387,7 +387,7 @@
     const channel='UCYrbht7gNUX3xlbGRXjhrnQ';
     const official='https://raw.githubusercontent.com/sssttw3-eng/frontier-lab/youtube-notices/videos.json';
     const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
-    const isDate=d=>typeof d==='string' && /^\d{4}-\d\d-\d\d$/.test(d) && d<=today && Number.isFinite(Date.parse(d));
+    const isDate=d=>typeof d==='string' && /^\d{4}-\d\d-\d\d$/.test(d) && d<=today && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
     const validVideo=v=>v && isDate(v.date) && /^[A-Za-z0-9_-]{11}$/.test(v.id) && typeof v.title==='string' && v.title.trim().length>0 && v.title.length<=200;
     const itemsOf=x=>x && Array.isArray(x.items)?x.items:[];
     const desc=(a,b)=>b.date.localeCompare(a.date);
@@ -404,45 +404,40 @@
       const themeDate=$('[data-fl-new]')?.getAttribute('data-fl-new')||'';
       const live=res[3]?.channelId===channel ? itemsOf(res[3]).filter(validVideo).sort(desc) : [];
       let newest=live[0]?.date||uniq[0]?.date||'';
-      if(list && updates.some(u=>u.type==='theme')){
+      if(list){
+        // Merge by publication date, never pin older items above newer ones.
         const entries=[];
-        // Keep the last published snapshot when offline or if the feed is older.
-        const cached=list.querySelector('a[href^="https://www.youtube.com/watch?v="]');
-        const previous=cached && {id:cached.href.slice(youtube.length),title:cached.querySelector('.fl-news-tx').textContent,date:cached.dataset.videoDate};
-        const videos=[...live,...(validVideo(previous)?[previous]:[]),...uniq].sort(desc);
-        const seen=new Set();
-        for(const v of videos){
-          if(seen.has(v.id))continue;
-          seen.add(v.id);
+        for(const v of [...live,...uniq]){
           entries.push({date:v.date,kind:'YouTube',text:v.title,href:youtube+v.id,ext:true});
-          if(seen.size===4)break;
         }
         for(const u of updates){
           const href=u.href||'mock-design/themes-archive.html';
           if(!/^mock-design\/[a-zA-Z0-9_/.-]+(?:#[a-zA-Z0-9_-]+)?$/.test(href)||href.includes('..'))continue;
           const kind=u.type==='theme'?'今週の論点':u.type==='company'?'注目企業':u.kind||'お知らせ';
           const text=u.type==='theme'?'4本の論点を公開しました':u.text||(u.company?u.company+'の論点を更新しました':'');
-          if(text)entries.push({date:u.date,kind,text,href});
+          if(typeof text==='string' && text.trim() && typeof kind==='string')entries.push({date:u.date,kind,text,href});
         }
         for(const x of itemsOf(res[1])){
-          if(x && isDate(x.date) && /^\d+$/.test(x.id) && x.text)
+          if(x && isDate(x.date) && /^\d+$/.test(x.id) && typeof x.text==='string' && x.text.trim())
             entries.push({date:x.date,kind:'X',text:x.text,href:'https://x.com/web700marketing/status/'+x.id,ext:true});
         }
-        entries.sort(desc);
-        const selected=['YouTube','今週の論点'].map(k=>entries.find(e=>e.kind===k)).filter(Boolean).sort(desc);
-        if(selected.length===2){
-          newest=selected[0].date;
-          const all=[...selected,...entries.filter(e=>!selected.includes(e))].slice(0,10);
-          const button=$('#news-toggle');
-          const draw=()=>{
-            const rows=button?.getAttribute('aria-expanded')==='true' ? [...all].sort(desc) : all;
-            list.innerHTML=rows.map(function(it){
-              const d=it.date.split('-');
-              return '<li><a href="'+escapeHtml(it.href)+'"'+(it.ext?' target="_blank" rel="noopener noreferrer"':'')+'><span class="fl-news-date">'+(+d[1])+'/'+(+d[2])+'</span><span class="fl-news-kind">'+escapeHtml(it.kind)+'</span><span class="fl-news-tx">'+escapeHtml(it.text)+'</span><span class="fl-news-arrow" aria-hidden="true">'+(it.ext?'↗':'→')+'</span></a></li>';
-            }).join('');
-          };
-          draw();
-          if(button){button.hidden=all.length<=2;button.addEventListener('click',draw)}
+        // The static list keeps working offline and when a single feed times out.
+        for(const a of list.querySelectorAll('a[data-news-date]')){
+          if(isDate(a.dataset.newsDate))entries.push({date:a.dataset.newsDate,kind:a.querySelector('.fl-news-kind').textContent,
+            text:a.querySelector('.fl-news-tx').textContent,href:a.getAttribute('href'),ext:a.target==='_blank'});
+        }
+        const seen=new Set(),rows=[];
+        for(const it of entries.sort(desc)){
+          if(seen.has(it.href))continue;
+          seen.add(it.href);rows.push(it);
+          if(rows.length===3)break;
+        }
+        if(rows.length){
+          newest=rows[0].date;
+          list.innerHTML=rows.map(function(it){
+            const d=it.date.split('-');
+            return '<li><a data-news-date="'+it.date+'" href="'+escapeHtml(it.href)+'"'+(it.ext?' target="_blank" rel="noopener noreferrer"':'')+'><span class="fl-news-date">'+(+d[1])+'/'+(+d[2])+'</span><span class="fl-news-kind">'+escapeHtml(it.kind)+'</span><span class="fl-news-tx">'+escapeHtml(it.text)+'</span><span class="fl-news-arrow" aria-hidden="true">'+(it.ext?'↗':'→')+'</span></a></li>';
+          }).join('');
         }
       }
       // 資料保管庫サムネイル帯も videos.json の新しい順に組み直す
@@ -995,13 +990,6 @@
       if(el.dataset.report<today)el.textContent='日程確認中';
     });
     themeActions();
-    var news=document.querySelector('#news-toggle');
-    if(news)news.onclick=function(){
-      var open=news.getAttribute('aria-expanded')!=='true';
-      news.setAttribute('aria-expanded',String(open));
-      news.textContent=open?'閉じる −':'一覧 ＋';
-      document.getElementById('news').classList.toggle('expanded',open);
-    };
     unifyNav();
     noticeList();
     watchLoginStatus();

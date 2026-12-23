@@ -413,29 +413,26 @@ footer .flinks a{white-space:nowrap}
 @media(max-width:760px){#membership .offer-price{width:100%;max-width:none}}
 </style>
 <style>
-#news {grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px}
+#news {grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
 #news .fl-news-head{margin:0}
-#news #news-toggle[hidden]{display:none}
 #news #news-items{margin:0}
 #news #news-items li{display:list-item}
-#news:not(.expanded) #news-items li:nth-child(n+3){display:none}
+#news #news-items li:nth-child(n+4){display:none}
 #news #news-items a{min-width:0;display:grid;grid-template-columns:48px 88px minmax(0,1fr) auto;gap:10px;min-height:42px;align-items:center}
 #news .fl-news-kind{display:block;text-align:center;color:#0a4981;font-weight:700;font-size:12px;line-height:1.7;padding:1px 4px;white-space:nowrap}
 #news .fl-news-date{font-variant-numeric:tabular-nums;font-size:13px;color:#476077}
 #news .fl-news-tx{min-width:0;font-weight:500;color:#162e46}
-#news:not(.expanded) .fl-news-tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#news.expanded .fl-news-tx{overflow-wrap:anywhere;white-space:normal}
+#news .fl-news-tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){
- #news{grid-template-columns:1fr auto;padding:4px 10px 6px;gap:0 8px}
+ #news{grid-template-columns:minmax(0,1fr);padding:4px 10px 6px;gap:0 8px}
  #news .fl-news-head span:last-child{display:block}
- #news #news-toggle{grid-column:2;grid-row:1;min-height:40px;padding:5px 0}
  #news #news-items{grid-column:1/-1;grid-row:2}
  #news #news-items a{grid-template-columns:38px 71px minmax(0,1fr);gap:6px;padding:7px 0;min-height:44px}
  #news .fl-news-kind{font-size:11px}
  #news .fl-news-date{font-size:12px}
  #news .fl-news-arrow{display:none}
  #news .fl-news-tx{font-size:13px}
- #news:not(.expanded) .fl-news-tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+ #news .fl-news-tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere}
 }
 
 </style><style id="fl-featured-companies">#special .fl6-meta{color:#c2d9ea;font:500 13px/1.5 var(--fl-font-body)}
@@ -630,7 +627,7 @@ html.fl-acc-js #value .irow:not(.fl-ben-open) .note{display:none}
 <div class="top-shell"><div class="top-main">
 <div class="wrap">
 
-<div class="fl-news" id="news"><div class="fl-news-head"><span class="fl-news-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/></svg></span><span>お知らせ</span></div><button hidden id="news-toggle" aria-expanded="false" aria-controls="news-items">一覧 ＋</button><ul id="news-items" class="fl-news-list" data-fl-news-list><li><a href="https://www.youtube.com/watch?v=SlZjuUCBFaU" target="_blank" rel="noopener noreferrer" data-video-date="2026-12-22"><span class="fl-news-date">12/22</span><span class="fl-news-kind">YouTube</span><span class="fl-news-tx">【2027年AI予想】NVIDIAの売掛金は12.8兆円。Micronの売上は1年で4.7倍、粗利率87%の見込み｜注目9社（NVIDIA・Micron・Google・Palantir・Oracle）</span><span class="fl-news-arrow" aria-hidden="true">↗</span></a></li><li><a href="mock-design/themes-archive.html#issue-2026-12-21"><span class="fl-news-date">12/21</span><span class="fl-news-kind">今週の論点</span><span class="fl-news-tx">4本の論点を公開しました</span><span class="fl-news-arrow" aria-hidden="true">→</span></a></li></ul></div>
+<div class="fl-news" id="news"><div class="fl-news-head"><span class="fl-news-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/></svg></span><span>お知らせ</span></div><ul id="news-items" class="fl-news-list" data-fl-news-list><li><a data-news-date="2026-12-22" href="https://www.youtube.com/watch?v=SlZjuUCBFaU" target="_blank" rel="noopener noreferrer"><span class="fl-news-date">12/22</span><span class="fl-news-kind">YouTube</span><span class="fl-news-tx">【2027年AI予想】NVIDIAの売掛金は12.8兆円。Micronの売上は1年で4.7倍、粗利率87%の見込み｜注目9社（NVIDIA・Micron・Google・Palantir・Oracle）</span><span class="fl-news-arrow" aria-hidden="true">↗</span></a></li><li><a data-news-date="2026-12-21" href="mock-design/themes-archive.html#issue-2026-12-21"><span class="fl-news-date">12/21</span><span class="fl-news-kind">今週の論点</span><span class="fl-news-tx">4本の論点を公開しました</span><span class="fl-news-arrow" aria-hidden="true">→</span></a></li><li><a data-news-date="2026-12-18" href="https://www.youtube.com/watch?v=cwSkc7bKOZY" target="_blank" rel="noopener noreferrer"><span class="fl-news-date">12/18</span><span class="fl-news-kind">YouTube</span><span class="fl-news-tx">【Micron】メモリも汎用からカスタムへ。NVIDIAと業界初のカスタムHBM4Eを開発</span><span class="fl-news-arrow" aria-hidden="true">↗</span></a></li></ul></div>
 <section class="blk fl-acc-open" id="themes">
 <div class="blkhead"><div class="bhmain"><span class="kick2">THIS WEEK'S THEMES</span><h2 data-fl-new="2026-12-21"><a class="bhlink" href="mock-design/themes-archive.html">今週の論点<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="bhsub">2026年12月／最終更新 12月21日</span></h2></div></div>
 <div class="themes"><div class="theme"><a class="theme-photo" href="mock-design/theme-2026-12-21-01.html"><img src="assets/theme-1221-price.jpg" alt="AIモデルの開発競争、2027年は性能から価格の勝負に移る" style="object-position:50% 50%"></a>
@@ -843,7 +840,7 @@ function apply(){
 apply();
 })();
 </script>
-<script src="fl-features.js?v=19" defer></script>
+<script src="fl-features.js?v=21" defer></script>
 <style>
 /* 注目企業グリッド：境界以降はぼかし＋エリア内スクロール（会員はぼかしなしのアコーディオン） */
 .fl-more{margin-top:0;position:relative}
