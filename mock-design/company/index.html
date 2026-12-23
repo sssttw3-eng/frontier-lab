@@ -480,7 +480,7 @@ body .company-main .mapgrid{grid-template-columns:repeat(4,minmax(0,1fr));backgr
 <section class="blk fl-acc-open" id="calendar"><div class="wrap">
 <div class="blkhead"><div class="bhmain"><span class="kick2">EARNINGS CALENDAR</span><h2>決算カレンダー</h2></div></div>
 <div class="fl-next">
-<div class="fl-next-head"><h3>次の決算</h3><p id="nextLead">直近に決算を迎える会社です。</p></div>
+<div class="fl-next-head"><h3>次の決算</h3><p id="nextLead">発表日が分かる企業を掲載しています。</p></div>
 <div class="calrows" id="nextRows"></div>
 </div>
 <div class="calg">
@@ -490,7 +490,27 @@ body .company-main .mapgrid{grid-template-columns:repeat(4,minmax(0,1fr));backgr
 </div>
 <script>
 var CALD=[{"d": "2026-11-16", "n": "XPeng", "s": "xpeng", "st": "確定"}, {"d": "2026-11-18", "n": "Palo Alto", "s": "palo-alto", "st": "確定"}, {"d": "2026-11-23", "n": "Symbotic", "s": "symbotic", "st": "確定"}, {"d": "2026-11-24", "n": "Medtronic", "s": "medtronic", "st": "確定"}, {"d": "2026-11-25", "n": "John Deere", "s": "john-deere", "st": "確定"}, {"d": "2027-03-15", "n": "CrowdStrike", "s": "crowdstrike", "st": "見込み"}, {"d": "2026-12-01", "n": "Marvell", "s": "marvell", "st": "確定"}, {"d": "2026-12-02", "n": "C3.ai", "s": "c3ai", "st": "確定"}, {"d": "2026-12-08", "n": "AeroVironment", "s": "aerovironment", "st": "確定"}, {"d": "2026-12-09", "n": "Broadcom", "s": "broadcom", "st": "確定"}, {"d": "2026-12-09", "n": "Uranium Energy", "s": "uranium-energy", "st": "見込み"}, {"d": "2026-12-14", "n": "Oracle", "s": "oracle", "st": "確定"}, {"d": "2026-12-17", "n": "Micron", "s": "micron", "st": "確定"}, {"d": "2027-01-14", "n": "TSMC", "s": "tsmc", "st": "確定"}, {"d": "2027-01-21", "n": "Intuitive Surgical", "s": "intuitive-surgical", "st": "見込み"}, {"d": "2027-01-27", "n": "ASML", "s": "asml", "st": "確定"}, {"d": "2027-01-27", "n": "Corning", "s": "corning", "st": "見込み"}, {"d": "2027-01-27", "n": "IBM", "s": "ibm", "st": "見込み"}, {"d": "2027-01-27", "n": "Meta", "s": "meta", "st": "見込み"}, {"d": "2027-01-27", "n": "Microsoft", "s": "microsoft", "st": "見込み"}, {"d": "2027-01-27", "n": "Samsung", "s": "samsung", "st": "見込み"}, {"d": "2027-01-27", "n": "Teradyne", "s": "teradyne", "st": "見込み"}, {"d": "2027-01-27", "n": "Tesla", "s": "tesla", "st": "見込み"}, {"d": "2027-01-28", "n": "ABB", "s": "abb", "st": "見込み"}, {"d": "2027-01-28", "n": "Apple", "s": "apple", "st": "見込み"}, {"d": "2027-01-28", "n": "Hyundai", "s": "hyundai", "st": "見込み"}, {"d": "2027-01-28", "n": "Intel", "s": "intel", "st": "見込み"}, {"d": "2027-01-29", "n": "SoFi", "s": "sofi", "st": "見込み"}, {"d": "2027-02-01", "n": "Fabrinet", "s": "fabrinet", "st": "見込み"}, {"d": "2027-02-01", "n": "Palantir", "s": "palantir", "st": "見込み"}, {"d": "2027-02-02", "n": "AMD", "s": "amd", "st": "見込み"}, {"d": "2027-02-02", "n": "Lumentum", "s": "lumentum", "st": "見込み"}, {"d": "2027-02-03", "n": "Alphabet", "s": "alphabet", "st": "見込み"}, {"d": "2027-02-03", "n": "Coherent", "s": "coherent", "st": "見込み"}, {"d": "2027-02-03", "n": "Uber", "s": "uber", "st": "見込み"}, {"d": "2027-02-04", "n": "Amazon", "s": "amazon", "st": "見込み"}, {"d": "2027-02-04", "n": "Rockwell", "s": "rockwell", "st": "見込み"}, {"d": "2027-02-09", "n": "Centrus", "s": "centrus", "st": "見込み"}, {"d": "2027-02-09", "n": "Robinhood", "s": "robinhood", "st": "見込み"}, {"d": "2027-02-10", "n": "Aurora Innovation", "s": "aurora-innovation", "st": "見込み"}, {"d": "2027-02-10", "n": "GlobalFoundries", "s": "globalfoundries", "st": "見込み"}, {"d": "2027-02-10", "n": "Vertiv", "s": "vertiv", "st": "見込み"}, {"d": "2027-02-10", "n": "ハーモニック・ドライブ", "s": "harmonic-drive", "st": "見込み"}, {"d": "2027-02-11", "n": "Arista", "s": "arista", "st": "見込み"}, {"d": "2027-02-11", "n": "AutoStore", "s": "autostore", "st": "確定"}, {"d": "2027-02-11", "n": "Nebius", "s": "nebius", "st": "見込み"}, {"d": "2027-02-12", "n": "Cameco", "s": "cameco", "st": "確定"}, {"d": "2027-02-12", "n": "ナブテスコ", "s": "nabtesco", "st": "見込み"}, {"d": "2027-02-24", "n": "IonQ", "s": "ionq", "st": "見込み"}, {"d": "2027-02-24", "n": "NVIDIA", "s": "nvidia", "st": "見込み"}, {"d": "2027-02-25", "n": "CoreWeave", "s": "coreweave", "st": "見込み"}, {"d": "2027-02-25", "n": "D-Wave", "s": "d-wave", "st": "見込み"}, {"d": "2027-03-03", "n": "Rigetti", "s": "rigetti", "st": "見込み"}, {"d": "2027-03-11", "n": "Serve Robotics", "s": "serve-robotics", "st": "見込み"}, {"d": "2027-03-16", "n": "Oklo", "s": "oklo", "st": "見込み"}, {"d": "2027-03-25", "n": "Ouster", "s": "ouster", "st": "見込み"}, {"d": "2027-03-25", "n": "SEALSQ", "s": "sealsq", "st": "見込み"}, {"d": "2027-03-30", "n": "UBTECH", "s": "ubtech", "st": "見込み"}, {"d": "2027-04-05", "n": "USA Rare Earth", "s": "usa-rare-earth", "st": "見込み"}];
-var calToday=new Date();
+// Editorial dates are calendar days. Change the display at midnight in Japan.
+const earningsDay = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
+function onEarningsDayChange(callback) {
+  let current = earningsDay(), alarm;
+  function check() {
+    clearTimeout(alarm);
+    const today = earningsDay();
+    if (current !== today) {
+      current = today;
+      callback(today);
+    }
+    const midnight = Date.parse(today + 'T00:00:00+09:00') + 86400000;
+    alarm = setTimeout(check, Math.max(100,midnight - Date.now() + 50));
+  }
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) check()});
+  window.addEventListener('pageshow', check);
+  window.addEventListener('pagehide', () => clearTimeout(alarm));
+  check();
+}
+
+var calToday=new Date(earningsDay()+'T12:00:00');
 var firstFuture=CALD.filter(function(e){return e.d>=calKey(calToday)}).sort(function(a,b){return a.d.localeCompare(b.d)})[0];
 var initialDate=firstFuture?new Date(firstFuture.d+'T12:00:00'):calToday;
 var calCur=new Date(initialDate.getFullYear(),initialDate.getMonth(),1);
@@ -559,7 +579,7 @@ function renderNext(){
     if(picked.length>=6)break;
   }
   function fmt(d){var p=d.split('-');return Number(p[1])+'月'+Number(p[2])+'日';}
-  lead.textContent='発表日の見込みは変更になる場合があります。';
+  lead.textContent='発表日が分かる企業を掲載しています。';
   var wd=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
   rows.innerHTML=picked.map(function(x){
     var d=new Date(x.d+'T00:00:00');
@@ -568,11 +588,16 @@ function renderNext(){
     return '<div class="calrow"><span class="clogo2">'+logo+'</span>'
       +'<div class="cwhen">'+fmt(x.d)+'</div>'
       +'<div class="cmain"><div class="cwhat">'+x.n
-      +'<span style="font-size:12px;color:var(--sub);font-weight:700;margin-left:9px">'+wd[d.getDay()]+(x.st==='見込み'?'・見込み':'')+'</span></div>'
+      +'<span style="font-size:12px;color:var(--sub);font-weight:700;margin-left:9px">'+wd[d.getDay()]+(x.st==='見込み'?'・見込み':x.st==='確定'?'・確定':'')+'</span></div>'
       +'<div class="cvrow"><a class="cv" href="'+x.s+'.html">詳細 →</a></div></div></div>';
   }).join('');
 }
 renderNext();
+onEarningsDayChange(today => {
+  calToday = new Date(today+'T12:00:00');
+  renderCal();
+  renderNext();
+});
 </script>
 </div></section>
 <p class="fl-backtop"><a href="../../index.html">← サイトトップへ戻る</a></p>

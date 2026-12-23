@@ -3,6 +3,46 @@
   'use strict';
   const $ = id => document.getElementById('mp-' + id);
   const api = window.FLSaved;
+// Editorial dates are calendar days. Change the display at midnight in Japan.
+const earningsDay = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
+function onEarningsDayChange(callback) {
+  let current = earningsDay(), alarm;
+  function check() {
+    clearTimeout(alarm);
+    const today = earningsDay();
+    if (current !== today) {
+      current = today;
+      callback(today);
+    }
+    const midnight = Date.parse(today + 'T00:00:00+09:00') + 86400000;
+    alarm = setTimeout(check, Math.max(100,midnight - Date.now() + 50));
+  }
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) check()});
+  window.addEventListener('pageshow', check);
+  window.addEventListener('pagehide', () => clearTimeout(alarm));
+  check();
+}
+
+// Only explicit earnings dates expire. Preserve undated notes, listings and unknown formats.
+function earningsLabel(published, today=earningsDay()) {
+  const match = /^(\d{4})年(\d{1,2})月(\d{1,2}日|[上中下]旬)(?:[〜～](?:(\d{4})年)?(?:(\d{1,2})月)?(\d{1,2}日|[上中下]旬))?(?:（確定）|（見込み）)?$/.exec(published);
+  if (!match) return published;
+  const [,year,month,day,endYear,endMonth,endDay] = match;
+  const m = Number(endMonth || month);
+  const y = endYear ? Number(endYear) : Number(year) + (m < Number(month) ? 1 : 0);
+  const last = new Date(Date.UTC(y,m,0)).getUTCDate();
+  const part = endDay || day;
+  const d = ({'上旬':10,'中旬':20,'下旬':last})[part] || parseInt(part,10);
+  if (m<1 || m>12 || d<1 || d>last) return published;
+  const end = new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);
+  return end < today ? '日程確認中' : published;
+}
+
+  onEarningsDayChange(today => {
+    for (const label of document.querySelectorAll('.mp-schedule[data-announcement]')) {
+      label.textContent = earningsLabel(label.dataset.announcement, today);
+    }
+  });
   const sheet = $('sheet'), list = $('list'), tabs = [$('save-tab'), $('like-tab')];
   const filters = Array.from($('filters').querySelectorAll('[data-filter]'));
   let likes = false, filter = 'all', pending = false, undo = null, timer, session = 0;
@@ -83,7 +123,12 @@
       const earnings = element('span', 'earnings');
       const schedule = item.schedule.replace(/^次回決算[\s　]+/, '');
       if (item.schedule !== schedule) earnings.append('次回決算 ');
-      earnings.append(element('span', 'schedule', schedule));
+      const label = element('span', 'schedule', schedule);
+      if (item.schedule !== schedule) {
+        label.dataset.announcement = schedule;
+        label.textContent = earningsLabel(schedule);
+      }
+      earnings.append(label);
       text.append(earnings);
     }
     link.append(art, text);

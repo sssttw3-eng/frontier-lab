@@ -3,6 +3,48 @@
   'use strict';
   const target = document.getElementById('app');
   if(!target)return;
+// Editorial dates are calendar days. Change the display at midnight in Japan.
+const earningsDay = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
+function onEarningsDayChange(callback) {
+  let current = earningsDay(), alarm;
+  function check() {
+    clearTimeout(alarm);
+    const today = earningsDay();
+    if (current !== today) {
+      current = today;
+      callback(today);
+    }
+    const midnight = Date.parse(today + 'T00:00:00+09:00') + 86400000;
+    alarm = setTimeout(check, Math.max(100,midnight - Date.now() + 50));
+  }
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) check()});
+  window.addEventListener('pageshow', check);
+  window.addEventListener('pagehide', () => clearTimeout(alarm));
+  check();
+}
+
+// Only explicit earnings dates expire. Preserve undated notes, listings and unknown formats.
+function earningsLabel(published, today=earningsDay()) {
+  const match = /^(\d{4})年(\d{1,2})月(\d{1,2}日|[上中下]旬)(?:[〜～](?:(\d{4})年)?(?:(\d{1,2})月)?(\d{1,2}日|[上中下]旬))?(?:（確定）|（見込み）)?$/.exec(published);
+  if (!match) return published;
+  const [,year,month,day,endYear,endMonth,endDay] = match;
+  const m = Number(endMonth || month);
+  const y = endYear ? Number(endYear) : Number(year) + (m < Number(month) ? 1 : 0);
+  const last = new Date(Date.UTC(y,m,0)).getUTCDate();
+  const part = endDay || day;
+  const d = ({'上旬':10,'中旬':20,'下旬':last})[part] || parseInt(part,10);
+  if (m<1 || m>12 || d<1 || d>last) return published;
+  const end = new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);
+  return end < today ? '日程確認中' : published;
+}
+
+  const announcement = target.querySelector('.reader-schedule');
+  if (announcement && announcement.textContent.startsWith('次回決算　')) {
+    const original = announcement.textContent.slice('次回決算　'.length);
+    const show = today => {announcement.textContent = '次回決算　' + earningsLabel(original, today)};
+    show();
+    onEarningsDayChange(show);
+  }
   const slot = target.querySelector('[data-fl-private]');
   const save = target.querySelector('[data-reader="company"] button[data-fl-later]');
   if(save){
@@ -94,6 +136,14 @@
       target.querySelectorAll('a[href*="deck-"]').forEach(a=>a.remove());
       const back=target.querySelector('.reader-back');
       if(target.querySelector(':scope > p > a[href="index.html"]'))back?.remove();
+      for(const h of target.querySelectorAll(':scope > h2')){
+        const body=h.nextElementSibling;
+        if(h.textContent.trim()==='主要数字' && body?.tagName==='DIV' &&
+           body.textContent.trim()==='見解と主要数字は準備中です。掲載の準備ができたら、ここに表示します。' &&
+           !body.querySelector('img,svg,a,table,figure,video')){
+          h.remove();body.remove();
+        }
+      }
       sales();
     }else return;
     observer.disconnect();
