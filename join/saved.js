@@ -156,7 +156,9 @@
       try{
         if(saved)localStorage.setItem(localPrefix()+key,String(Date.now()));
         else localStorage.removeItem(localPrefix()+key);
-        localRead();changed();return !syncError;
+        localRead();changed();
+        if(saved && state==='guest' && !syncError)notice('このブラウザにだけ保存しました。ログインすると、この保存情報は消えます。');
+        return !syncError;
       }catch(_){notice('保存できませんでした。このブラウザのサイトデータ設定をご確認ください。',true);return false}
     }
     if(syncError||revision<0){notice('同期できませんでした。MyPageで再試行してください。',true);return false}

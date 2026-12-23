@@ -168,7 +168,7 @@
 </div>
 <div id="fl-welcome-actions"><a class="btn" href="../index.html">トップへ</a><a class="btn sub" href="mypage.html">MyPageへ</a></div>
 <p class="note">ログインできない場合は、<a href="free.html#login">ログイン用リンクをもう一度受け取る</a>か、<a href="mailto:frontierlab.jp@gmail.com">frontierlab.jp@gmail.com</a> までご連絡ください。</p>
-</section></main><footer class="en-footer"><div><a href="legal.html#tokusho">特定商取引法に基づく表記</a><a href="legal.html#terms">利用規約</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#disclaimer">免責事項</a></div><a href="../index.html">FRONTIER LAB トップへ</a></footer><script src="../join/config.js?v=15"></script>
+</section></main><footer class="en-footer"><div><a href="legal.html#tokusho">特定商取引法に基づく表記</a><a href="legal.html#terms">利用規約</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#disclaimer">免責事項</a></div><a href="../index.html">FRONTIER LAB トップへ</a></footer><script src="../join/config.js?v=20"></script>
 <script>(function(){
   'use strict';
   const C=window.FL_JOIN||{}, title=document.getElementById('fl-welcome-title'),
@@ -228,6 +228,7 @@
     if(!C.signupDraft.current())return location.replace('free.html#login');
     if(d&&d.member===true&&['paid','free'].includes(d.plan)){
       if(ft)C.identity.login(ft);
+      if(d.plan==='paid')C.resume(actions.firstElementChild);
       state('ログインしました',d.plan==='paid'?'有料会員としてログインしています。論点1〜4、公開済みの領域解説動画、約100社の企業情報をご利用いただけます。':'無料会員としてログインしています。週刊AIニュースで「論点1」の全文をお届けします。');
       return;
     }

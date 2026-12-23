@@ -30,16 +30,28 @@
     if (b && btnText) b.textContent = btnText;
   }
 
+  async function paidSteps(){
+    const offerPage=$('form[data-fl-apply],[data-fl-pay]');
+    if(!offerPage)return;
+    if(q.has('canceled')||q.has('cleared'))draft.discard();
+    const explain=$('#en-opening');
+    if(explain){
+      $('#en-closed').hidden=false;explain.textContent='受付状況を確認しています。';
+    }
+    let offer=await C.offer();
+    if(offer.ready&&explain)$('#en-closed').hidden=true;
+    if(!draft.current())return;
   // 入力
   var f = $('form[data-fl-apply]');
-  if (f && (beforeStart || !api)) {
+  if (f && !offer.ready) {
     $('#en-title').textContent='有料会員のご案内';
-    $('#en-opening').textContent=beforeStart ? '受付開始予定\n'+startLabel : '現在、入会受付の準備中です。';
+    $('#en-opening').textContent=offer.message;
+    if(offer.retry)C.offerRetry($('#en-opening'));
     $('#en-closed').hidden=false;$('#en-wait').hidden=false;
     $('.steps').hidden=true;
     disableForm(f, beforeStart ? '受付開始は' + startLabel + 'です' : '現在、入会受付の準備中です');
   }
-  if (f && api && !beforeStart) {
+  if (f && offer.ready) {
     if(q.has('canceled')||q.has('cleared')){
       draft.discard();
       prepNotice(f,q.has('canceled')?'決済画面から戻りました。入力情報を消去しました。再度お申し込みの前に、決済状況をご確認ください。':'入力情報を消去しました。必要な場合は入力し直してください。');
@@ -80,6 +92,13 @@
     if (!a.email) { location.replace(pay.getAttribute('data-fl-back') || 'apply.html'); return; }
     document.querySelectorAll('[data-fl-show]').forEach(function (el) { el.textContent = a[el.getAttribute('data-fl-show')] || ''; });
     var boxes = document.querySelectorAll('input[data-fl-agree]');
+    if(!offer.ready){
+      pay.disabled=true;pay.textContent='現在はお申し込みいただけません';
+      boxes.forEach(b=>{b.checked=false;b.disabled=true});
+      err(offer.message);if(offer.retry)C.offerRetry($('[data-fl-error]'));
+      return;
+    }
+    boxes.forEach(b=>b.checked=false);
     var pending = false;
     var upd = function () { pay.disabled = pending || !api || beforeStart || boxes.length < 2 || [].some.call(boxes, function (b) { return !b.checked; }); };
     [].forEach.call(boxes, function (b) { b.addEventListener('change', upd); }); upd();
@@ -97,9 +116,28 @@
       if(!get().email){location.replace('apply.html?cleared=1');return}
       pending = true;
       var label = pay.textContent; pay.disabled = true; pay.textContent = '決済画面を準備しています';
-      C.request('checkout', { nickname: a.nickname, email: a.email, source: window.labSource ? (window.labSource.video(a.ref) || window.labSource.survey(a.source) || window.labSource.survey(a.ref)) : '', survey_source: window.labSource ? window.labSource.survey(a.source) : '', agreed: true })
+      C.request('checkout', { nickname: a.nickname, email: a.email, source: window.labSource ? (window.labSource.video(a.ref) || window.labSource.survey(a.source) || window.labSource.survey(a.ref)) : '', survey_source: window.labSource ? window.labSource.survey(a.source) : '', agreed: true, agreedPriceYen:offer.priceYen })
         .then(function (d) { if(draft.current()){draft.discard();location.href=d.url;} })
         .catch(function (e) {
+          if(['price_changed','founding_pending','not_ready','not_started'].includes(e.message)){
+            boxes.forEach(b=>{b.checked=false;b.disabled=true});
+            pay.disabled=true;
+            err('最新の料金を確認しています。');
+            C.offer().then(next=>{
+              if(!draft.current())return;
+              if(!next.ready||e.message!=='price_changed'){
+                err(next.ready?'受付状況が変わりました。もう一度ご確認ください。':next.message);
+                C.offerRetry($('[data-fl-error]'));
+                pay.textContent='受付状況を再確認してください';
+                return;
+              }
+              offer=next;pending=false;pay.textContent=label;
+              boxes.forEach(b=>{b.checked=false;b.disabled=false});upd();
+              err('適用料金が変わりました。月額'+offer.priceYen.toLocaleString('ja-JP')+'円（税込）をご確認のうえ、改めて同意してください。');
+              $('.en-alert').scrollIntoView({block:'center'});
+            });
+            return;
+          }
           var messages = {
             already_member: '登録済みの方はログイン用リンクをお使いください。解決しない場合は窓口へご連絡ください。',
             not_started: 'まだ受付を開始していません。募集ページで最新情報をご確認ください。',
@@ -119,6 +157,8 @@
     });
   }
 
+  }
+  paidSteps().catch(()=>err('受付状況を確認できませんでした。ページを再読み込みしてください。'));
   // 完了：決済確認（ready）が取れたときだけ完了表示にする。直接アクセス・未確認では完了と断定しない
   var box = $('[data-fl-invite]');
   if (box) {
@@ -138,6 +178,10 @@
       $('[data-fl-hello]').textContent='この端末で会員ページをご利用いただけます。';
       const link=document.createElement('a');
       link.href='mypage.html'; link.textContent='MyPageを開く';box.replaceChildren(link);
+      if(isLogin){
+        const back=document.createElement('a');C.resume(back);
+        if(back.hasAttribute('href'))box.prepend(back,document.createElement('br'));
+      }else C.resume($('.fl-after a.btn'));
       document.documentElement.setAttribute('data-fl-state','member');
     }
     function receiptScope(){try{return localStorage.getItem('fl-apply-scope')}catch(_){return null}}
